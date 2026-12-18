@@ -2,6 +2,8 @@ import logging
 from fastapi import FastAPI, Response, status
 from pydantic import BaseModel
 from .config import get_settings
+from .ideas import router as ideas_router
+from .finance import FinancialInputs, Projection, project
 
 
 class Health(BaseModel):
@@ -23,6 +25,12 @@ def create_app() -> FastAPI:
         # Readiness must not claim database connectivity before integration.
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
         return Health(status='dependencies_not_verified')
+
+    app.include_router(ideas_router)
+
+    @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'])
+    def financial_projection(payload: FinancialInputs) -> Projection:
+        return project(payload)
 
     return app
 
