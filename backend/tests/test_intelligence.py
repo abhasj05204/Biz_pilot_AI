@@ -19,3 +19,18 @@ def test_provider_failure(monkeypatch):
     provider = CompatibleProvider('https://example.com','fake','test')
     with pytest.raises(ProviderError,match='Provider unavailable'):
         provider.analyze(AnalysisInput(idea='Local bakery business',geography='India'))
+
+
+def test_unconfigured_ai_endpoint(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.config import get_settings
+    from app.main import create_app
+    with monkeypatch.context() as m:
+        for name in ('BIZPILOT_LLM_BASE_URL','BIZPILOT_LLM_MODEL','BIZPILOT_LLM_API_KEY'):
+            m.delenv(name, raising=False)
+        get_settings.cache_clear()
+        try:
+            with TestClient(create_app()) as client:
+                assert client.post('/api/v1/intelligence/analyze',json={'idea':'Local bakery business','geography':'India'}).status_code == 503
+        finally:
+            get_settings.cache_clear()
