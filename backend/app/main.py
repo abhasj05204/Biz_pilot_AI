@@ -2,6 +2,9 @@ import logging
 from fastapi import FastAPI, Response, status
 from pydantic import BaseModel
 from .config import get_settings
+from .db import get_engine
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from .ideas import router as ideas_router
 from .finance import FinancialInputs, Projection, project
 from .strategy import StrategyInput, Candidate, recommend
@@ -23,9 +26,17 @@ def create_app() -> FastAPI:
 
     @app.get('/ready', response_model=Health, tags=['system'], responses={503: {'model': Health}})
     def ready(response: Response) -> Health:
-        # Readiness must not claim database connectivity before integration.
-        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-        return Health(status='dependencies_not_verified')
+        if not settings.database_url:
+            response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+            return Health(status='dependencies_not_verified')
+        try:
+            with get_engine().connect() as connection:
+                connection.execute(text('SELECT 1 FROM business_ideas LIMIT 1'))
+                connection.execute(text('SELECT 1 FROM analysis_runs LIMIT 1'))
+        except SQLAlchemyError:
+            response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+            return Health(status='database_unavailable')
+        return Health(status='ok')
 
     app.include_router(ideas_router)
 
