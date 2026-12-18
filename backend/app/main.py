@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from .config import get_settings
 from .ideas import router as ideas_router
 from .finance import FinancialInputs, Projection, project
+from .strategy import StrategyInput, Candidate, recommend
 
 
 class Health(BaseModel):
@@ -31,6 +32,10 @@ def create_app() -> FastAPI:
     @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'])
     def financial_projection(payload: FinancialInputs) -> Projection:
         return project(payload)
+
+    @app.post('/api/v1/strategies/recommend', response_model=list[Candidate], tags=['strategies'])
+    def strategy_recommendations(payload: StrategyInput):
+        return recommend(payload)
 
     return app
 
