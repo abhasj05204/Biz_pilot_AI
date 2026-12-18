@@ -14,5 +14,15 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  api:
+    build: ./backend
+    environment:
+      BIZPILOT_DATABASE_URL: ${BIZPILOT_DATABASE_URL:?Set container database URL in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
 volumes:
   postgres_data:
