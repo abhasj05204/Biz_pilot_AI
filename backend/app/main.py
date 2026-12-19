@@ -6,7 +6,7 @@ from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
 from .llm import CompatibleProvider, ProviderError
 from .rag_service import load_index
-from .grounded_analysis import analyze_with_retrieval
+from .grounded_analysis import GroundedResponse, analyze_with_retrieval
 from .db import get_engine
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -67,16 +67,31 @@ def create_app() -> FastAPI:
         except (ProviderError, ValueError):
             raise HTTPException(503, 'AI provider unavailable') from None
 
-    @app.post('/api/v1/intelligence/grounded', tags=['intelligence'])
+    @app.post(
+        '/api/v1/intelligence/grounded',
+        response_model=GroundedResponse,
+        tags=['intelligence'],
+        responses={429: {'description': 'LLM free-tier rate limit'}, 502: {'description': 'Invalid upstream generation'}, 503: {'description': 'RAG unavailable'}},
+    )
     def grounded(payload: AnalysisInput):
         if not (settings.rag_manifest and settings.llm_base_url and settings.llm_model and settings.llm_api_key):
             raise HTTPException(503, 'RAG corpus or provider not configured')
         try:
             index = load_index(settings.rag_manifest)
             provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model)
-            return analyze_with_retrieval(payload,index,provider)
-        except (ProviderError, ValueError, OSError, KeyError, TypeError):
-            raise HTTPException(503, 'Grounded analysis unavailable') from None
+            return analyze_with_retrieval(payload, index, provider)
+        except ProviderError as exc:
+            if exc.code == 'rate_limited':
+                raise HTTPException(429, 'AI provider rate limit reached') from None
+            if exc.code in ('invalid_structured_response', 'request_rejected', 'response_too_large'):
+                raise HTTPException(502, 'AI provider rejected schema or returned invalid JSON; check backend logs for safe error category') from None
+            if exc.code == 'authentication_failed':
+                raise HTTPException(503, 'AI provider rejected credentials') from None
+            raise HTTPException(503, 'AI provider temporarily unavailable') from None
+        except ValueError:
+            raise HTTPException(502, 'Retrieved context or citation references invalid') from None
+        except (OSError, KeyError, TypeError):
+            raise HTTPException(503, 'RAG knowledge corpus unavailable') from None
 
     return app
 
