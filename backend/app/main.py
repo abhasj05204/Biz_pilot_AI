@@ -5,6 +5,8 @@ from .config import get_settings
 from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
 from .llm import CompatibleProvider, ProviderError
+from .rag_service import load_index
+from .grounded_analysis import analyze_with_retrieval
 from .db import get_engine
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -64,6 +66,17 @@ def create_app() -> FastAPI:
             return provider.analyze(payload)
         except (ProviderError, ValueError):
             raise HTTPException(503, 'AI provider unavailable') from None
+
+    @app.post('/api/v1/intelligence/grounded', tags=['intelligence'])
+    def grounded(payload: AnalysisInput):
+        if not (settings.rag_manifest and settings.llm_base_url and settings.llm_model and settings.llm_api_key):
+            raise HTTPException(503, 'RAG corpus or provider not configured')
+        try:
+            index = load_index(settings.rag_manifest)
+            provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model)
+            return analyze_with_retrieval(payload,index,provider)
+        except (ProviderError, ValueError, OSError, KeyError, TypeError):
+            raise HTTPException(503, 'Grounded analysis unavailable') from None
 
     return app
 
