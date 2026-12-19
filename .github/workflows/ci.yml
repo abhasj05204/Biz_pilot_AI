@@ -53,3 +53,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose --env-file .env.example config --quiet
+  compose-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --env-file .env.example up -d --build
+      - run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/ready; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - if: failure()
+        run: docker compose --env-file .env.example logs
+      - if: always()
+        run: docker compose --env-file .env.example down -v
