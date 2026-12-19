@@ -9,6 +9,17 @@ class GroundedAnalysis(BaseModel):
     analysis: BusinessAnalysis
     citations: list[str] = Field(max_length=50)
 
+class EvidenceItem(BaseModel):
+    evidence_id: str
+    source_id: str
+    title: str
+    url: str
+    word_offset: int
+    excerpt: str
+
+class GroundedResponse(GroundedAnalysis):
+    evidence: list[EvidenceItem]
+
 class GroundedProvider(Protocol):
     def analyze_grounded(self, request: AnalysisInput, evidence: list[dict]) -> GroundedAnalysis: ...
 
