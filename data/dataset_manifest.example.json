@@ -1,0 +1,17 @@
+{
+  "datasets": [
+    {
+      "id": "example-not-acquired",
+      "status": "candidate",
+      "source_url": null,
+      "version": null,
+      "license": null,
+      "retrieved_at": null,
+      "task": "industry_classification",
+      "target": "industry",
+      "row_count": null,
+      "redistribution_allowed": null,
+      "limitations": []
+    }
+  ]
+}
