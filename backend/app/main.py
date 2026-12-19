@@ -1,7 +1,10 @@
 import logging
-from fastapi import FastAPI, Response, status
+from fastapi import FastAPI, Response, status, HTTPException
 from pydantic import BaseModel
 from .config import get_settings
+from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
+from .intelligence import AnalysisInput, BusinessAnalysis
+from .llm import CompatibleProvider, ProviderError
 from .db import get_engine
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -47,6 +50,20 @@ def create_app() -> FastAPI:
     @app.post('/api/v1/strategies/recommend', response_model=list[Candidate], tags=['strategies'])
     def strategy_recommendations(payload: StrategyInput):
         return recommend(payload)
+
+    @app.post('/api/v1/financials/scenarios', response_model=list[ScenarioResult], tags=['financials'])
+    def scenarios(payload: ScenarioInput):
+        return compare_scenarios(payload)
+
+    @app.post('/api/v1/intelligence/analyze', response_model=BusinessAnalysis, tags=['intelligence'])
+    def analyze(payload: AnalysisInput):
+        if not (settings.llm_base_url and settings.llm_model and settings.llm_api_key):
+            raise HTTPException(503, 'AI provider not configured')
+        try:
+            provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model)
+            return provider.analyze(payload)
+        except (ProviderError, ValueError):
+            raise HTTPException(503, 'AI provider unavailable') from None
 
     return app
 
