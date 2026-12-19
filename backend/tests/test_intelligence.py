@@ -17,8 +17,10 @@ def test_provider_failure(monkeypatch):
         raise URLError('private detail')
     monkeypatch.setattr('app.llm.urlopen',fail)
     provider = CompatibleProvider('https://example.com','fake','test')
-    with pytest.raises(ProviderError,match='Provider unavailable'):
+    with pytest.raises(ProviderError) as exc:
         provider.analyze(AnalysisInput(idea='Local bakery business',geography='India'))
+    assert exc.value.code == 'network_unavailable'
+    assert 'private detail' not in str(exc.value)
 
 
 def test_unconfigured_ai_endpoint(monkeypatch):
