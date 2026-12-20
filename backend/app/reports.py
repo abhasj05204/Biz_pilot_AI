@@ -1,0 +1,84 @@
+"""Local English-language PDF export."""
+from io import BytesIO
+from xml.sax.saxutils import escape
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from .plans import BusinessPlan
+
+def render_plan(plan: BusinessPlan) -> bytes:
+    buffer = BytesIO()
+    styles = getSampleStyleSheet()
+    story = []
+    def add(value, style='BodyText'):
+        # Escape user/provider markup; replace unsupported control characters.
+        safe = ''.join(c if c.isprintable() or c in '\n\t' else ' ' for c in str(value))
+        story.append(Paragraph(escape(safe), styles[style]))
+        story.append(Spacer(1, 5))
+    def heading(value):
+        add(value, 'Heading2')
+    a = plan.grounded.analysis
+    add('BIZPILOT AI | BUSINESS PLAN', 'Heading3')
+    add(plan.title, 'Title')
+    add('Draft for validation | ' + plan.request.geography)
+    heading('Business idea and constraints')
+    add(plan.request.idea)
+    add(plan.request.constraints or 'No constraints supplied.')
+    heading('Executive summary')
+    add(a.summary)
+    heading('Assumptions')
+    for item in a.assumptions: add(item)
+    heading('Target customers')
+    for item in a.audiences:
+        add(item.segment, 'Heading3')
+        add('; '.join(item.needs))
+        add('Validation: ' + item.validation_method)
+    heading('Business model comparison')
+    for item in plan.strategies:
+        add(f'{item.model} | Rule score: {item.score}', 'Heading3')
+        add('; '.join(item.reasons))
+    heading('Monetization and pricing')
+    for item in a.monetization:
+        add(item.revenue_model, 'Heading3')
+        add(item.pricing_approach)
+        add('Assumptions: ' + '; '.join(item.assumptions))
+    heading('Risks and mitigations')
+    for item in a.risks:
+        add(f'{item.category} | likelihood: {item.likelihood} | impact: {item.impact}', 'Heading3')
+        add(item.description)
+        add('Mitigation: ' + item.mitigation)
+    heading('Go-to-market')
+    for i, item in enumerate(a.launch_steps, 1):
+        add(f'{i}. {item.action} | Channel: {item.channel} | Measure: {item.success_metric}')
+    heading('Financial assumptions (' + plan.currency + ')')
+    for key, value in plan.financial_inputs.model_dump().items():
+        add(f'{key.replace("_", " ")}: {value}')
+    heading('12-month cash projection')
+    rows = [['Month','Units','Revenue','Cash flow','Closing cash']]
+    for m in plan.projection.months:
+        rows.append([str(m.month),str(m.units),str(m.revenue),str(m.operating_cash_flow),str(m.closing_cash)])
+    # Paragraph cells wrap even for large valid projections.
+    table = Table([[Paragraph(escape(v),styles['BodyText']) for v in row] for row in rows],
+                  colWidths=[45,90,115,115,115], repeatRows=1)
+    table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dce8f5')),
+        ('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f3f6fa')]),
+        ('VALIGN',(0,0),(-1,-1),'TOP'),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+    story.append(table)
+    add(f'Total revenue: {plan.projection.total_revenue} {plan.currency}')
+    add(f'Closing cash: {plan.projection.closing_cash} {plan.currency}')
+    heading('Validation questions')
+    for q in a.validation_questions: add(q)
+    heading('Evidence supplied with analysis')
+    for item in plan.grounded.evidence:
+        add(f'{item.evidence_id} | {item.title} | cited: {item.evidence_id in plan.grounded.citations}')
+        add(item.url)
+    heading('Limitations')
+    for item in plan.limitations: add(item)
+    def footer(canvas, doc):
+        canvas.setFont('Helvetica', 9)
+        canvas.drawString(54, 30, 'BizPilot AI | Draft business plan')
+        canvas.drawRightString(A4[0]-54, 30, str(doc.page))
+    SimpleDocTemplate(buffer,pagesize=A4,leftMargin=54,rightMargin=54,topMargin=48,bottomMargin=48,
+                      title='BizPilot AI business plan').build(story,onFirstPage=footer,onLaterPages=footer)
+    return buffer.getvalue()
