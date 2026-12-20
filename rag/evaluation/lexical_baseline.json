@@ -1,0 +1,101 @@
+{
+  "revision": "b6e798743cd30d6a3f7849a8d2d4fdfdf6664181",
+  "method": "JavaScript reproduction of repository TF-IDF cosine algorithm, not Python CLI execution",
+  "documents": 11,
+  "chunks": 12,
+  "metrics": [
+    {
+      "k": 1,
+      "recall": 0.26666666666666666,
+      "mrr": 0.26666666666666666
+    },
+    {
+      "k": 3,
+      "recall": 0.4,
+      "mrr": 0.3222222222222222
+    },
+    {
+      "k": 5,
+      "recall": 0.4666666666666667,
+      "mrr": 0.33888888888888885
+    }
+  ],
+  "rows": [
+    {
+      "query": "How can I check whether students will actually pay before launching?",
+      "expected": "bizpilot-customer-validation",
+      "rank": 1
+    },
+    {
+      "query": "What happens if every sale loses money before rent?",
+      "expected": "bizpilot-unit-economics",
+      "rank": 0
+    },
+    {
+      "query": "How should I measure the cost of getting a paying customer?",
+      "expected": "bizpilot-market-entry",
+      "rank": 3
+    },
+    {
+      "query": "How can I estimate the number of potential buyers without inventing statistics?",
+      "expected": "bizpilot-competitive-position",
+      "rank": 7
+    },
+    {
+      "query": "What should I do if my only supplier stops delivering?",
+      "expected": "bizpilot-operations-risk",
+      "rank": 7
+    },
+    {
+      "query": "How do I choose between charging once and charging every month?",
+      "expected": "bizpilot-pricing",
+      "rank": 4
+    },
+    {
+      "query": "How can I reduce wasted ingredients and late lunch deliveries?",
+      "expected": "bizpilot-food-service",
+      "rank": 6
+    },
+    {
+      "query": "How do I know whether users keep paying for my online tool?",
+      "expected": "bizpilot-software-service",
+      "rank": 7
+    },
+    {
+      "query": "How should I account for returned merchandise and unsold stock?",
+      "expected": "bizpilot-retail-commerce",
+      "rank": 2
+    },
+    {
+      "query": "How do I prevent unpaid extra work on client projects?",
+      "expected": "bizpilot-business-services",
+      "rank": 1
+    },
+    {
+      "query": "What costs should I include when setting a monthly membership price?",
+      "expected": "bizpilot-pricing",
+      "rank": 7
+    },
+    {
+      "query": "How do I find when my cash balance becomes negative?",
+      "expected": "bizpilot-unit-economics",
+      "rank": 1
+    },
+    {
+      "query": "How should I compare selling through a marketplace with my own store?",
+      "expected": "bizpilot-retail-commerce",
+      "rank": 6
+    },
+    {
+      "query": "How do I identify the person who approves a corporate purchase?",
+      "expected": "bizpilot-business-services",
+      "rank": 6
+    },
+    {
+      "query": "What should I measure during a small paid meal delivery trial?",
+      "expected": "bizpilot-food-service",
+      "rank": 1
+    }
+  ],
+  "limitations": "Assistant-authored labels, tiny corpus, no independent relevance review; dense and hybrid not measured."
+}
