@@ -1,0 +1,3 @@
+Operational risk and resilience
+
+Maintain a risk register with a specific event, cause, potential impact, likelihood evidence, mitigation, owner and review date. Use unknown ratings where evidence is missing. For physical businesses assess supplier concentration, inventory spoilage, delivery reliability, capacity and quality control. For digital services assess outages, access controls, privacy, vendor dependence and recovery. Test contingency plans and monitor leading indicators. Identify applicable local permits and obligations with qualified sources rather than assuming requirements. Mitigation reduces exposure but does not eliminate risk.

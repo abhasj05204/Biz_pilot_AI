@@ -1,0 +1,3 @@
+Food service and meal subscription planning
+
+For a meal subscription or tiffin service, test meal preferences, dietary requirements, delivery windows, portion sizes and willingness to pay with a small paid pilot. Calculate ingredient, packaging, kitchen labor, delivery, spoilage and refund costs per meal. Monitor on-time delivery, repeat orders, complaints and food waste. Match production capacity to confirmed demand and maintain food safety procedures. Check applicable food business registration, hygiene and labeling requirements with local authorities. Subscription renewal depends on consistent quality and convenience, not merely initial signups.

@@ -1,0 +1,3 @@
+Unit economics and cash planning
+
+Contribution margin per unit equals selling price minus variable cost per unit. With positive contribution margin, fixed operating costs divided by contribution margin gives approximate break-even volume, rounded upward for indivisible units. Negative or zero contribution margin cannot cover positive fixed costs through volume alone. Build monthly cash projections using explicit starting cash, startup expenditure, sales volume, price and costs. Include taxes, working capital, debt payments and collection delays separately when relevant. Compare downside, base and upside scenarios and identify the first cash shortfall. Projections are conditional assumptions, not forecasts of guaranteed outcomes.
