@@ -1,0 +1,3 @@
+Customer discovery and validation
+
+Customer discovery begins by defining a specific customer segment and the problem it experiences. Interview potential buyers about recent behavior, current alternatives, frequency of the problem and actual spending rather than asking whether they like an idea. Separate the buyer from the end user. Test willingness to pay with a transparent pilot offer or preorder where appropriate. Track interview evidence, objections, conversion and repeat use. A small convenience sample cannot establish population demand. Define a decision threshold before running the experiment and revise the segment or offer when evidence contradicts assumptions.
