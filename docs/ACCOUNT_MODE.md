@@ -1,0 +1,3 @@
+# Account mode (experimental)
+
+Apply Alembic migrations, then set BIZPILOT_AUTH_REQUIRED=true for backend account mode. Register and login using /api/v1/auth/register and /login; use Authorization: Bearer TOKEN on stored idea and plan endpoints. Sessions expire after eight hours and logout revokes the token. Passwords use salted scrypt; only token hashes are stored. Legacy null-owner records are visible only in local mode; no automatic ownership transfer. Account mode is not public-release ready: frontend login, authentication for stateless AI routes, rate limits, email verification, recovery, expired session cleanup, TLS and comprehensive isolation tests remain required. Never expose local mode to untrusted networks.
