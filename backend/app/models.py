@@ -5,8 +5,21 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 from .db import Base
 
+class UserAccount(Base):
+    __tablename__ = 'user_accounts'
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(256))
+
+class LoginSession(Base):
+    __tablename__ = 'login_sessions'
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey('user_accounts.id', ondelete='CASCADE'), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
 class BusinessIdea(Base):
     __tablename__ = 'business_ideas'
+    owner_id: Mapped[UUID | None] = mapped_column(ForeignKey('user_accounts.id'), index=True)
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     title: Mapped[str] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(Text)
@@ -25,6 +38,7 @@ class AnalysisRun(Base):
 
 class SavedPlan(Base):
     __tablename__ = 'saved_plans'
+    owner_id: Mapped[UUID | None] = mapped_column(ForeignKey('user_accounts.id'), index=True)
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     title: Mapped[str] = mapped_column(String(200))
     geography: Mapped[str] = mapped_column(String(200))
