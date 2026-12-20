@@ -110,7 +110,8 @@ def test_grounded_endpoint_with_mock_llm(monkeypatch):
         get_settings.cache_clear()
         try:
             def fake_analyze(self, request, evidence):
-                assert evidence and evidence[0]["source_id"] == "bizpilot-original-basics"
+                assert evidence and evidence[0]["evidence_id"] == "E1"
+                assert "bizpilot-food-service" in {item["source_id"] for item in evidence}
                 return GroundedAnalysis.model_validate({"analysis": ANALYSIS, "citations": ["E1"]})
             m.setattr(CompatibleProvider, "analyze_grounded", fake_analyze)
             with TestClient(create_app()) as client:
@@ -121,7 +122,8 @@ def test_grounded_endpoint_with_mock_llm(monkeypatch):
                 assert response.status_code == 200, response.text
                 data = response.json()
                 assert data["citations"] == ["E1"]
-                assert data["evidence"][0]["source_id"] == "bizpilot-original-basics"
+                assert data["evidence"][0]["evidence_id"] == "E1"
+                assert "bizpilot-food-service" in {item["source_id"] for item in data["evidence"]}
                 assert data["analysis"]["monetization"][0]["revenue_model"] == "Subscriptions"
         finally:
             get_settings.cache_clear()
