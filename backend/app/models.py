@@ -1,6 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 from sqlalchemy import String, Text, DateTime, ForeignKey, func, CheckConstraint
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 from .db import Base
 
@@ -21,3 +22,13 @@ class AnalysisRun(Base):
     status: Mapped[str] = mapped_column(String(16), default='queued')
     schema_version: Mapped[str] = mapped_column(String(20), default='1')
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+class SavedPlan(Base):
+    __tablename__ = 'saved_plans'
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    title: Mapped[str] = mapped_column(String(200))
+    geography: Mapped[str] = mapped_column(String(200))
+    currency: Mapped[str] = mapped_column(String(3))
+    schema_version: Mapped[str] = mapped_column(String(20), default='1')
+    snapshot: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
