@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     auth_required: bool = False
     database_url: str | None = None
     llm_base_url: str | None = None
+    rag_retrieval_mode: Literal['lexical', 'dense', 'hybrid'] = 'lexical'
+    rag_embedding_model_path: str | None = None
     rag_manifest: str | None = None
     llm_model: str | None = None
     llm_api_key: SecretStr | None = None
