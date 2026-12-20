@@ -1,0 +1,3 @@
+Retail and e-commerce planning
+
+For retail and e-commerce, test product assortment, supplier reliability, purchase intent and fulfillment economics. Include landed inventory cost, shipping, payment fees, returns, damaged stock and customer support in margin estimates. Track stock turnover, conversion, repeat purchase and return rates. Avoid purchasing large inventory before validating demand. Compare marketplace distribution against direct storefront economics and consider dependency on platform rules. Confirm consumer protection and product labeling obligations for the target jurisdiction.
