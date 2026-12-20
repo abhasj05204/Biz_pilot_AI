@@ -2,6 +2,7 @@ import logging
 from fastapi import FastAPI, Response, status, HTTPException
 from pydantic import BaseModel
 from .config import get_settings
+from .security import RequestBoundary
 from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
 from .llm import CompatibleProvider, ProviderError
@@ -26,6 +27,8 @@ def create_app() -> FastAPI:
     settings = get_settings()
     logging.getLogger('bizpilot').setLevel(settings.log_level)
     app = FastAPI(title='BizPilot AI', version='0.1.0', description='Business strategy platform foundation')
+
+    app.add_middleware(RequestBoundary)
 
     @app.get('/health', response_model=Health, tags=['system'])
     def health() -> Health:
