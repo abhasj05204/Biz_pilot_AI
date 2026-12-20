@@ -1,0 +1,3 @@
+Software and digital service planning
+
+For software as a service, validate a recurring workflow problem and identify the budget holder. Test a minimal usable product with a narrow group before expanding features. Track activation, time to first value, paid conversion, renewal and churn. Estimate hosting, inference, support and payment processing costs per account. Apply access controls, backups and privacy safeguards. A free tier should have explicit usage limits and a plausible upgrade path. Avoid promising automation accuracy without testing representative inputs.
