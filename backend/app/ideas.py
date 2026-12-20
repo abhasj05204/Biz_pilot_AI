@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy.orm import Session
 from .db import get_session
+from .auth import owner
 from .models import BusinessIdea
 
 router = APIRouter(prefix='/api/v1/ideas', tags=['ideas'])
@@ -22,16 +23,16 @@ class IdeaOutput(IdeaInput):
     created_at: datetime
 
 @router.post('', response_model=IdeaOutput, status_code=201)
-def create_idea(payload: IdeaInput, session: Session = Depends(get_session)):
-    idea = BusinessIdea(**payload.model_dump())
+def create_idea(payload: IdeaInput, session: Session = Depends(get_session), owner_id: UUID | None = Depends(owner)):
+    idea = BusinessIdea(owner_id=owner_id, **payload.model_dump())
     session.add(idea)
     session.commit()
     session.refresh(idea)
     return idea
 
 @router.get('/{idea_id}', response_model=IdeaOutput)
-def read_idea(idea_id: UUID, session: Session = Depends(get_session)):
+def read_idea(idea_id: UUID, session: Session = Depends(get_session), owner_id: UUID | None = Depends(owner)):
     idea = session.get(BusinessIdea, idea_id)
-    if idea is None:
+    if idea is None or idea.owner_id != owner_id:
         raise HTTPException(404, 'Business idea not found')
     return idea
