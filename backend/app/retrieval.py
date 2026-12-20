@@ -39,6 +39,13 @@ class LexicalIndex:
         self.counts = [Counter(tokens(c.text)) for c in chunks]
         df = Counter(term for counts in self.counts for term in counts)
         self.idf = {term: math.log((1+len(chunks))/(1+n))+1 for term,n in df.items()}
+        self.postings = {}
+        for i, counts in enumerate(self.counts):
+            weights = {t:n*self.idf[t] for t,n in counts.items()}
+            norm = math.sqrt(sum(v*v for v in weights.values()))
+            if norm:
+                for term, weight in weights.items():
+                    self.postings.setdefault(term, []).append((i, weight/norm))
 
     def search(self, query: str, k: int = 5) -> list[tuple[Chunk,float]]:
         if k < 1:
@@ -47,11 +54,9 @@ class LexicalIndex:
         qnorm = math.sqrt(sum(v*v for v in q.values()))
         if not qnorm:
             return []
-        hits = []
-        for chunk,counts in zip(self.chunks,self.counts):
-            weights = {t:n*self.idf[t] for t,n in counts.items()}
-            norm = math.sqrt(sum(v*v for v in weights.values()))
-            dot = sum(v*weights.get(t,0) for t,v in q.items())
-            if dot and norm:
-                hits.append((chunk,dot/(norm*qnorm)))
+        scores = {}
+        for term, weight in q.items():
+            for i, normalized in self.postings[term]:
+                scores[i] = scores.get(i, 0.0) + weight*normalized/qnorm
+        hits = [(self.chunks[i],score) for i,score in scores.items()]
         return sorted(hits,key=lambda h:(-h[1],h[0].source_id,h[0].offset))[:k]
