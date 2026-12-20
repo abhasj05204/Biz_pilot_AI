@@ -1,0 +1,3 @@
+Monetization and pricing experiments
+
+Choose a revenue mechanism consistent with customer behavior: direct sales for discrete purchases, subscriptions for recurring value, service fees for delivered work, or commissions for facilitated transactions. Estimate contribution margin after variable fulfillment costs, payment fees, refunds and discounts. Compare willingness to pay against alternatives and test multiple clearly disclosed price points. For subscriptions monitor activation, renewal, churn and support cost. Avoid claiming an optimal price without observations. Distinguish revenue from cash collected and account for payment delays.
