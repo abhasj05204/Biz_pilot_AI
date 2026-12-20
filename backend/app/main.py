@@ -11,6 +11,7 @@ from .db import get_engine
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from .ideas import router as ideas_router
+from .plan_routes import router as plan_router
 from .finance import FinancialInputs, Projection, project
 from .strategy import StrategyInput, Candidate, recommend
 
@@ -44,6 +45,7 @@ def create_app() -> FastAPI:
         return Health(status='ok')
 
     app.include_router(ideas_router)
+    app.include_router(plan_router)
 
     @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'])
     def financial_projection(payload: FinancialInputs) -> Projection:
