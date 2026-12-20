@@ -1,0 +1,92 @@
+[
+  {
+    "query": "How can I check whether students will actually pay before launching?",
+    "relevant_source_ids": [
+      "bizpilot-customer-validation"
+    ]
+  },
+  {
+    "query": "What happens if every sale loses money before rent?",
+    "relevant_source_ids": [
+      "bizpilot-unit-economics"
+    ]
+  },
+  {
+    "query": "How should I measure the cost of getting a paying customer?",
+    "relevant_source_ids": [
+      "bizpilot-market-entry"
+    ]
+  },
+  {
+    "query": "How can I estimate the number of potential buyers without inventing statistics?",
+    "relevant_source_ids": [
+      "bizpilot-competitive-position"
+    ]
+  },
+  {
+    "query": "What should I do if my only supplier stops delivering?",
+    "relevant_source_ids": [
+      "bizpilot-operations-risk"
+    ]
+  },
+  {
+    "query": "How do I choose between charging once and charging every month?",
+    "relevant_source_ids": [
+      "bizpilot-pricing"
+    ]
+  },
+  {
+    "query": "How can I reduce wasted ingredients and late lunch deliveries?",
+    "relevant_source_ids": [
+      "bizpilot-food-service"
+    ]
+  },
+  {
+    "query": "How do I know whether users keep paying for my online tool?",
+    "relevant_source_ids": [
+      "bizpilot-software-service"
+    ]
+  },
+  {
+    "query": "How should I account for returned merchandise and unsold stock?",
+    "relevant_source_ids": [
+      "bizpilot-retail-commerce"
+    ]
+  },
+  {
+    "query": "How do I prevent unpaid extra work on client projects?",
+    "relevant_source_ids": [
+      "bizpilot-business-services"
+    ]
+  },
+  {
+    "query": "What costs should I include when setting a monthly membership price?",
+    "relevant_source_ids": [
+      "bizpilot-pricing"
+    ]
+  },
+  {
+    "query": "How do I find when my cash balance becomes negative?",
+    "relevant_source_ids": [
+      "bizpilot-unit-economics"
+    ]
+  },
+  {
+    "query": "How should I compare selling through a marketplace with my own store?",
+    "relevant_source_ids": [
+      "bizpilot-retail-commerce"
+    ]
+  },
+  {
+    "query": "How do I identify the person who approves a corporate purchase?",
+    "relevant_source_ids": [
+      "bizpilot-business-services"
+    ]
+  },
+  {
+    "query": "What should I measure during a small paid meal delivery trial?",
+    "relevant_source_ids": [
+      "bizpilot-food-service"
+    ]
+  }
+]
