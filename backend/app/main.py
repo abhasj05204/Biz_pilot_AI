@@ -89,7 +89,7 @@ def create_app() -> FastAPI:
         if not (settings.rag_manifest and settings.llm_base_url and settings.llm_model and settings.llm_api_key):
             raise HTTPException(503, 'RAG corpus or provider not configured')
         try:
-            index = load_index(settings.rag_manifest)
+            index = load_index(settings.rag_manifest, settings.rag_retrieval_mode, settings.rag_embedding_model_path)
             provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model)
             return analyze_with_retrieval(payload, index, provider)
         except ProviderError as exc:
@@ -102,7 +102,7 @@ def create_app() -> FastAPI:
             raise HTTPException(503, 'AI provider temporarily unavailable') from None
         except ValueError:
             raise HTTPException(502, 'Retrieved context or citation references invalid') from None
-        except (OSError, KeyError, TypeError):
+        except (OSError, KeyError, TypeError, ImportError):
             raise HTTPException(503, 'RAG knowledge corpus unavailable') from None
 
     return app
