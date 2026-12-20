@@ -12,10 +12,10 @@ def test_https_required():
         CompatibleProvider('http://example.com','fake','test')
 
 def test_provider_failure(monkeypatch):
-    from urllib.error import URLError
+    from httpx import ConnectError
     def fail(*args, **kwargs):
-        raise URLError('private detail')
-    monkeypatch.setattr('app.llm.urlopen',fail)
+        raise ConnectError('private detail')
+    monkeypatch.setattr('app.llm.httpx.Client.stream',fail)
     provider = CompatibleProvider('https://example.com','fake','test')
     with pytest.raises(ProviderError) as exc:
         provider.analyze(AnalysisInput(idea='Local bakery business',geography='India'))
@@ -29,7 +29,7 @@ def test_unconfigured_ai_endpoint(monkeypatch):
     from app.main import create_app
     with monkeypatch.context() as m:
         for name in ('BIZPILOT_LLM_BASE_URL','BIZPILOT_LLM_MODEL','BIZPILOT_LLM_API_KEY'):
-            m.delenv(name, raising=False)
+            m.setenv(name, '')
         get_settings.cache_clear()
         try:
             with TestClient(create_app()) as client:
