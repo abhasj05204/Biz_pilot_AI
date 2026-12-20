@@ -65,7 +65,7 @@ def create_app() -> FastAPI:
     def strategy_recommendations(payload: StrategyInput):
         return recommend(payload)
 
-    @app.post('/api/v1/financials/scenarios', response_model=list[ScenarioResult], tags=['financials'])
+    @app.post('/api/v1/financials/scenarios', response_model=list[ScenarioResult], tags=['financials'], dependencies=[Depends(require_account_if_enabled)])
     def scenarios(payload: ScenarioInput):
         return compare_scenarios(payload)
 
