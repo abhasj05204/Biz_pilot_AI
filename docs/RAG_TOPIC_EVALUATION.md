@@ -1,0 +1,3 @@
+# Topic evaluation suite
+
+Fifteen paraphrased questions with expected source IDs for the original topic corpus. These labels are assistant-authored with knowledge of the corpus, not independently reviewed or exhaustive relevance judgments. Run from backend: python -m app.evaluate_retrieval ../rag/knowledge/manifest.json ../rag/evaluation/topic_cases.json --mode lexical --k 5. Repeat with dense and hybrid using a reviewed local model. The regression test checks evaluation wiring and label validity, not a quality threshold. Report results only after execution. Independent blind labeling, unanswerable cases, chunk-level labels and claim-level citation verification remain separate release gates.
