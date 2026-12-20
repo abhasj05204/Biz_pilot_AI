@@ -1,0 +1,61 @@
+{
+  "run_id": 50629783560,
+  "revision": "9e9d017c560809035e429f4134536b33cf8c1de1",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "queries": 15,
+  "metrics": {
+    "lexical": [
+      {
+        "k": 1,
+        "recall_at_k": 0.26666666666666666,
+        "mrr_at_k": 0.26666666666666666
+      },
+      {
+        "k": 3,
+        "recall_at_k": 0.4,
+        "mrr_at_k": 0.3222222222222222
+      },
+      {
+        "k": 5,
+        "recall_at_k": 0.4666666666666667,
+        "mrr_at_k": 0.33888888888888885
+      }
+    ],
+    "dense": [
+      {
+        "k": 1,
+        "recall_at_k": 0.6,
+        "mrr_at_k": 0.6
+      },
+      {
+        "k": 3,
+        "recall_at_k": 0.8,
+        "mrr_at_k": 0.7
+      },
+      {
+        "k": 5,
+        "recall_at_k": 0.9333333333333333,
+        "mrr_at_k": 0.7266666666666667
+      }
+    ],
+    "hybrid": [
+      {
+        "k": 1,
+        "recall_at_k": 0.3333333333333333,
+        "mrr_at_k": 0.3333333333333333
+      },
+      {
+        "k": 3,
+        "recall_at_k": 0.7333333333333333,
+        "mrr_at_k": 0.4777777777777778
+      },
+      {
+        "k": 5,
+        "recall_at_k": 0.8666666666666667,
+        "mrr_at_k": 0.5111111111111112
+      }
+    ]
+  },
+  "provenance": "Verified GitHub Actions logs; resolved model revision and dependencies in workflow artifact.",
+  "limitations": "Small assistant-authored topic suite; no independent relevance judgments, latency benchmark or answer faithfulness evaluation."
+}
