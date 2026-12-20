@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { post, type Grounded } from './api';
-export default function AnalysisPanel(){
+import { post, type Grounded, type AnalysisRequest } from './api';
+export default function AnalysisPanel({onComplete}:{onComplete:(value:{request:AnalysisRequest;grounded:Grounded}|null)=>void}){
  const [idea,setIdea]=useState(''),[geography,setGeography]=useState('India'),[constraints,setConstraints]=useState('');
  const [result,setResult]=useState<Grounded|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  return <section><h2>Business intelligence</h2><p>Generate hypotheses grounded in the configured knowledge corpus.</p>
- <form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');setResult(null);try{setResult(await post<Grounded>('intelligence/grounded',{idea,geography,constraints}));}catch(e){setError(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}}}>
- <label>Business idea<textarea required minLength={10} maxLength={10000} value={idea} onChange={e=>setIdea(e.target.value)} placeholder="Describe your business and customer problem"/></label>
- <label>Target geography<input required maxLength={200} value={geography} onChange={e=>setGeography(e.target.value)}/></label>
- <label>Constraints<textarea maxLength={3000} value={constraints} onChange={e=>setConstraints(e.target.value)} placeholder="Budget, resources, timeline"/></label>
+ <form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');setResult(null);onComplete(null);try{const request={idea,geography,constraints};const grounded=await post<Grounded>('intelligence/grounded',request);setResult(grounded);onComplete({request,grounded});}catch(e){setError(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}}}>
+ <label>Business idea<textarea required minLength={10} maxLength={10000} value={idea} disabled={busy} onChange={e=>{setIdea(e.target.value);setResult(null);onComplete(null);}} placeholder="Describe your business and customer problem"/></label>
+ <label>Target geography<input required maxLength={200} value={geography} disabled={busy} onChange={e=>{setGeography(e.target.value);setResult(null);onComplete(null);}}/></label>
+ <label>Constraints<textarea maxLength={3000} value={constraints} disabled={busy} onChange={e=>{setConstraints(e.target.value);setResult(null);onComplete(null);}} placeholder="Budget, resources, timeline"/></label>
  <button disabled={busy}>{busy?'Analyzing…':'Generate grounded analysis'}</button></form>
  {error&&<p role="alert" className="error">{error}</p>}
  {result&&<div className="results" aria-live="polite"><h3>Executive summary</h3><p>{result.analysis.summary}</p>
