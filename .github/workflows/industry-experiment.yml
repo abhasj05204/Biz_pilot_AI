@@ -1,0 +1,35 @@
+name: Industry training experiment
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+    paths:
+      - '.github/workflows/industry-experiment.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r ml/requirements.txt pytest
+      - run: python -m pytest ml/test_prepare_industry_labels.py
+      - run: mkdir experiment
+      - run: python ml/fetch_wikidata.py experiment/raw.csv --contact https://github.com/abhasj05204/Biz_pilot_AI
+      - run: python ml/prepare_industry_labels.py experiment/raw.csv ml/industry_label_mapping.json experiment/clean.csv
+      - run: python ml/train_industry.py experiment/clean.csv experiment/model
+      - name: Record provisional gate without publishing model
+        run: |
+          python ml/evaluate_release.py experiment/model/metrics.json > experiment/gate.json || test "$?" = 1
+          cat experiment/gate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: industry-experiment-metrics
+          path: |
+            experiment/raw.csv.metadata.json
+            experiment/model/metrics.json
+            experiment/gate.json
