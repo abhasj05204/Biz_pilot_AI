@@ -1,0 +1,27 @@
+{
+  "workflow_run": 50627993212,
+  "revision": "0aade0dfafbc8311ba7abad019395a9ba3c1e1dd",
+  "cases_sha256": "7bcc2f2f77c00620c3fafca03f70d47ddfc6b4b4e98c9cbee55b24ecadd29a23",
+  "manifest_sha256": "309f5be228822221a254fb3caa5aeac2d22b82a63e27cc07016dea3be880d6f0",
+  "metrics": [
+    {
+      "k": 1,
+      "queries": 15,
+      "recall_at_k": 0.26666666666666666,
+      "mrr_at_k": 0.26666666666666666
+    },
+    {
+      "k": 3,
+      "queries": 15,
+      "recall_at_k": 0.4,
+      "mrr_at_k": 0.3222222222222222
+    },
+    {
+      "k": 5,
+      "queries": 15,
+      "recall_at_k": 0.4666666666666667,
+      "mrr_at_k": 0.33888888888888885
+    }
+  ],
+  "limitations": "Actual Python CI logs; assistant-authored labels, small corpus; no dense or hybrid results."
+}
