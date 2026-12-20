@@ -1,0 +1,9 @@
+SELECT DISTINCT ?company ?description ?industry ?industryLabel WHERE {
+  ?company wdt:P31 wd:Q783794 ;
+           wdt:P452 ?industry ;
+           schema:description ?description .
+  FILTER(LANG(?description) = "en")
+  ?industry rdfs:label ?industryLabel .
+  FILTER(LANG(?industryLabel) = "en")
+}
+LIMIT 10000
