@@ -2,8 +2,7 @@
 import json
 import logging
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError, URLError
+import httpx
 
 from pydantic import ValidationError
 from .intelligence import AnalysisInput, BusinessAnalysis
@@ -100,28 +99,31 @@ class CompatibleProvider:
                 " JSON Schema: " + json.dumps(schema.model_json_schema())
             )
 
-        req = Request(
-            self.url,
-            data=json.dumps(body).encode("utf-8"),
-            headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"},
-            method="POST",
-        )
         try:
-            with urlopen(req, timeout=self.timeout) as response:
-                raw = response.read(1000001)
-        except HTTPError as exc:
-            # Do not expose raw provider responses (they may include prompt details).
-            if exc.code in (401, 403):
+            with httpx.Client(timeout=self.timeout, follow_redirects=False) as client:
+                with client.stream(
+                    "POST", self.url, json=body,
+                    headers={"Authorization": "Bearer " + self.key},
+                ) as response:
+                    response.raise_for_status()
+                    raw = bytearray()
+                    for chunk in response.iter_bytes():
+                        if len(raw) + len(chunk) > 1000000:
+                            raise ProviderError("response_too_large")
+                        raw.extend(chunk)
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
+            if status in (401, 403):
                 code = "authentication_failed"
-            elif exc.code == 429:
+            elif status == 429:
                 code = "rate_limited"
-            elif exc.code == 400:
+            elif status == 400:
                 code = "request_rejected"
             else:
                 code = "provider_http_error"
-            log.warning("LLM provider HTTP status %s; category %s", exc.code, code)
+            log.warning("LLM provider HTTP status %s; category %s", status, code)
             raise ProviderError(code) from None
-        except (URLError, TimeoutError, OSError):
+        except httpx.RequestError:
             raise ProviderError("network_unavailable") from None
 
         if len(raw) > 1000000:
