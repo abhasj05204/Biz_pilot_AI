@@ -1,8 +1,8 @@
 import logging
-from fastapi import FastAPI, Response, status, HTTPException
+from fastapi import FastAPI, Response, status, HTTPException, Depends
 from pydantic import BaseModel
 from .config import get_settings
-from .auth import router as auth_router
+from .auth import router as auth_router, require_account_if_enabled
 from .security import RequestBoundary
 from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
@@ -54,22 +54,22 @@ def create_app() -> FastAPI:
 
     app.include_router(auth_router)
     app.include_router(ideas_router)
-    app.include_router(plan_router)
+    app.include_router(plan_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(saved_plan_router)
 
-    @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'])
+    @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'], dependencies=[Depends(require_account_if_enabled)])
     def financial_projection(payload: FinancialInputs) -> Projection:
         return project(payload)
 
-    @app.post('/api/v1/strategies/recommend', response_model=list[Candidate], tags=['strategies'])
+    @app.post('/api/v1/strategies/recommend', response_model=list[Candidate], tags=['strategies'], dependencies=[Depends(require_account_if_enabled)])
     def strategy_recommendations(payload: StrategyInput):
         return recommend(payload)
 
-    @app.post('/api/v1/financials/scenarios', response_model=list[ScenarioResult], tags=['financials'])
+    @app.post('/api/v1/financials/scenarios', response_model=list[ScenarioResult], tags=['financials'], dependencies=[Depends(require_account_if_enabled)])
     def scenarios(payload: ScenarioInput):
         return compare_scenarios(payload)
 
-    @app.post('/api/v1/intelligence/analyze', response_model=BusinessAnalysis, tags=['intelligence'])
+    @app.post('/api/v1/intelligence/analyze', response_model=BusinessAnalysis, tags=['intelligence'], dependencies=[Depends(require_account_if_enabled)])
     def analyze(payload: AnalysisInput):
         if not (settings.llm_base_url and settings.llm_model and settings.llm_api_key):
             raise HTTPException(503, 'AI provider not configured')
@@ -83,6 +83,7 @@ def create_app() -> FastAPI:
         '/api/v1/intelligence/grounded',
         response_model=GroundedResponse,
         tags=['intelligence'],
+        dependencies=[Depends(require_account_if_enabled)],
         responses={429: {'description': 'LLM free-tier rate limit'}, 502: {'description': 'Invalid upstream generation'}, 503: {'description': 'RAG unavailable'}},
     )
     def grounded(payload: AnalysisInput):

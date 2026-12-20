@@ -108,3 +108,16 @@ def logout(credentials: HTTPAuthorizationCredentials | None=Depends(bearer),sess
             session.delete(row)
             session.commit()
     return Response(status_code=204)
+
+@router.get('/mode')
+def mode():
+    return {'required':get_settings().auth_required}
+
+async def require_account_if_enabled(credentials: HTTPAuthorizationCredentials | None=Depends(bearer)):
+    if get_settings().auth_required:
+        from .db import get_engine
+        from starlette.concurrency import run_in_threadpool
+        def check():
+            with Session(get_engine()) as session:
+                authenticated(credentials,session)
+        await run_in_threadpool(check)
