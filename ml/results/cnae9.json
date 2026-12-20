@@ -1,0 +1,139 @@
+{
+  "source": "Project member local PowerShell benchmark output, 2026-12-20; not independently rerun",
+  "code_revision": "4552e4a5933ae41d43d12db738795cc508044539",
+  "dataset_sha256": "fec557bade36db8d35b29596d73eab7fd88c26f75f0ba07ee69636614c5d6055",
+  "rows": 1080,
+  "features": 856,
+  "classes": 9,
+  "folds": 5,
+  "seed": 42,
+  "versions": {
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "models": {
+    "majority": {
+      "accuracy": 0.1111111111111111,
+      "macro_f1": 0.022222222222222223,
+      "correct": 120
+    },
+    "logistic": {
+      "accuracy": 0.9407407407407408,
+      "macro_f1": 0.9412379172647672,
+      "correct": 1016,
+      "macro_precision": 0.9423273732663195,
+      "confusion_matrix": [
+        [
+          119,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          116,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          114,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          109,
+          0,
+          1,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          117,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          5,
+          0,
+          112,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          111,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          114,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          8,
+          1,
+          0,
+          104
+        ]
+      ]
+    },
+    "linear_svm": {
+      "accuracy": 0.937962962962963,
+      "macro_f1": 0.9382413901131633,
+      "correct": 1013,
+      "macro_precision": 0.9391509035012638
+    }
+  },
+  "limitations": [
+    "Row-level cross-validation; organization groups unavailable",
+    "Numeric features only; no raw English text inference",
+    "No independent external test or persisted model"
+  ]
+}
