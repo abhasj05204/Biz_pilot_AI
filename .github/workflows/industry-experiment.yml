@@ -26,10 +26,14 @@ jobs:
         run: |
           python ml/evaluate_release.py experiment/model/metrics.json > experiment/gate.json || test "$?" = 1
           cat experiment/gate.json
+      - name: Evaluate startup-domain transfer
+        run: |
+          python ml/validate_startup.py experiment/model/industry.joblib experiment/clean.csv ml/evaluation/startup_cases.csv --trusted-local-model | tee experiment/startup-metrics.json
       - uses: actions/upload-artifact@v4
         with:
           name: industry-experiment-metrics
           path: |
-            experiment/raw.csv.metadata.json
+            experiment/raw.metadata.json
             experiment/model/metrics.json
             experiment/gate.json
+            experiment/startup-metrics.json

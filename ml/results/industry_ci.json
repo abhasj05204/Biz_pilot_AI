@@ -1,0 +1,90 @@
+{
+  "run_id": 50630812129,
+  "dataset_sha256": "e50250494510823b917639e2f2a8d6c01087c1adaf281cea5e80c06cbacb9380",
+  "train_rows": 928,
+  "test_rows": 232,
+  "accuracy": 0.8017241379310345,
+  "macro_f1": 0.796729054747831,
+  "baseline_macro_f1": 0.06402293358815098,
+  "selected_model": "linear_svm",
+  "validation_macro_f1": {
+    "logistic_regression": 0.720434713595271,
+    "linear_svm": 0.7315650483077011
+  },
+  "labels": [
+    "Energy & Resources",
+    "Financial Services",
+    "Food & Hospitality",
+    "Manufacturing",
+    "Media & Entertainment",
+    "Retail & E-commerce",
+    "Technology & Software"
+  ],
+  "confusion_matrix": [
+    [
+      16,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      21,
+      0,
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      2,
+      24,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      17,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      2,
+      0,
+      18,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      5,
+      1,
+      0,
+      28,
+      7
+    ],
+    [
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      62
+    ]
+  ],
+  "gate_passed": true,
+  "limitations": "Company descriptions, not startup ideas; construction excluded by minimum class count; no production model published."
+}
