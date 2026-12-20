@@ -1,3 +1,4 @@
+import { StrategyChart } from './ComparisonCharts';
 import { useState } from 'react';
 import { post, type Candidate, type StrategyRequest } from './api';
 export default function StrategyPanel({onComplete}:{onComplete:(value:StrategyRequest|null)=>void}){
@@ -8,5 +9,5 @@ export default function StrategyPanel({onComplete}:{onComplete:(value:StrategyRe
  <label>Delivery type<select value={delivery} disabled={busy} onChange={e=>{setDelivery(e.target.value);setResult([]);onComplete(null);}}><option value="physical">Physical</option><option value="digital">Digital</option><option value="hybrid">Hybrid</option></select></label>
  {(Object.keys(flags) as (keyof typeof flags)[]).map(k=><label className="check" key={k}><input type="checkbox" checked={flags[k]} disabled={busy} onChange={e=>{setFlags({...flags,[k]:e.target.checked});setResult([]);onComplete(null);}}/>{labels[k]}</label>)}
  <button disabled={busy}>{busy?'Comparing…':'Compare models'}</button></form>{error&&<p role="alert" className="error">{error}</p>}
- <div aria-live="polite">{result.map((r,i)=><article key={r.model}><h3>{i+1}. {r.model}</h3><strong>Rule score: {r.score} points</strong><ul>{r.reasons.map((v,j)=><li key={j}>{v}</li>)}</ul></article>)}</div></section>;
+ <div aria-live="polite">{result.length>0&&<StrategyChart models={result}/>}{result.map((r,i)=><article key={r.model}><h3>{i+1}. {r.model}</h3><strong>Rule score: {r.score} points</strong><ul>{r.reasons.map((v,j)=><li key={j}>{v}</li>)}</ul></article>)}</div></section>;
 }
