@@ -1,0 +1,35 @@
+from fastapi.testclient import TestClient
+from app.main import app
+
+def payload():
+    return dict(title='Test <business>',currency='INR',
+        request=dict(idea='A local meal subscription service',geography='India'),
+        grounded=dict(analysis=dict(summary='Test summary',assumptions=['Demand unknown'],
+            risks=[dict(category='market',description='Demand',likelihood='unknown',impact='unknown',mitigation='Pilot')],
+            audiences=[dict(segment='Students',needs=['Meals'],validation_method='Interview')],
+            monetization=[dict(revenue_model='Subscription',pricing_approach='Pilot',assumptions=['Price unknown'])],
+            launch_steps=[dict(action='Pilot',channel='Campus',success_metric='Orders')],
+            validation_questions=['Will customers pay?']),citations=['E1'],
+            evidence=[dict(evidence_id='E1',source_id='s1',title='Notes',url='https://example.org',word_offset=0,excerpt='Test')]),
+        strategy=dict(delivery='physical',recurring_need=True,has_inventory=True,serves_businesses=False,low_capital=True),
+        financials=dict(monthly_units=100,unit_price='100',unit_cost='60',monthly_fixed_cost='2000',initial_cash='10000',startup_cost='5000'))
+
+def test_plan_composition():
+    r=TestClient(app).post('/api/v1/plans',json=payload())
+    assert r.status_code==200
+    result=r.json()
+    assert len(result['strategies'])==5
+    assert len(result['projection']['months'])==12
+    assert result['projection']['closing_cash']=='29000.00'
+
+def test_pdf_export():
+    r=TestClient(app).post('/api/v1/plans/pdf',json=payload())
+    assert r.status_code==200
+    assert r.headers['content-type']=='application/pdf'
+    assert r.content.startswith(b'%PDF-')
+    assert b'%%EOF' in r.content[-100:]
+
+def test_invalid_citation():
+    p=payload()
+    p['grounded']['citations']=['unknown']
+    assert TestClient(app).post('/api/v1/plans',json=p).status_code==422
