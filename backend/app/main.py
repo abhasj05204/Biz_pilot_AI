@@ -25,6 +25,8 @@ class Health(BaseModel):
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    if settings.environment == 'production':
+        raise RuntimeError('Production release blocked until authentication and record ownership are implemented')
     logging.getLogger('bizpilot').setLevel(settings.log_level)
     app = FastAPI(title='BizPilot AI', version='0.1.0', description='Business strategy platform foundation')
 
