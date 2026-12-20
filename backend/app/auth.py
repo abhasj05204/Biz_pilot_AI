@@ -3,7 +3,7 @@ import hmac
 import secrets
 from datetime import datetime, timezone, timedelta
 from uuid import UUID
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Response, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
@@ -12,6 +12,16 @@ from sqlalchemy.orm import Session
 from .config import get_settings
 from .db import get_session
 from .models import UserAccount, LoginSession
+
+from .rate_limit import RateLimiter
+
+login_limit=RateLimiter(10,60)
+register_limit=RateLimiter(5,60)
+
+def throttle(request, limiter):
+    key=request.client.host if request.client else 'unknown'
+    if not limiter.allow(key):
+        raise HTTPException(429,'Too many account requests',headers={'Retry-After':'60'})
 
 router=APIRouter(prefix='/api/v1/auth',tags=['authentication'])
 bearer=HTTPBearer(auto_error=False)
@@ -69,9 +79,10 @@ def owner(credentials: HTTPAuthorizationCredentials | None=Depends(bearer),sessi
     return authenticated(credentials,session).id
 
 @router.post('/register',response_model=Account,status_code=201)
-def register(payload: Credentials,session: Session=Depends(get_session)):
+def register(payload: Credentials,request: Request,session: Session=Depends(get_session)):
     if not get_settings().auth_required:
         raise HTTPException(403,'Account mode disabled')
+    throttle(request,register_limit)
     user=UserAccount(email=payload.email,password_hash=hash_password(payload.password))
     session.add(user)
     try:
@@ -83,9 +94,10 @@ def register(payload: Credentials,session: Session=Depends(get_session)):
     return Account(id=user.id,email=user.email)
 
 @router.post('/login',response_model=Token)
-def login(payload: Credentials,session: Session=Depends(get_session)):
+def login(payload: Credentials,request: Request,session: Session=Depends(get_session)):
     if not get_settings().auth_required:
         raise HTTPException(403,'Account mode disabled')
+    throttle(request,login_limit)
     user=session.scalar(select(UserAccount).where(UserAccount.email==payload.email))
     stored=user.password_hash if user else '00'*16+':'+'00'*64
     valid=verify_password(payload.password,stored)
