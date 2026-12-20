@@ -7,6 +7,86 @@
       "path": "business_basics.txt",
       "license": "Original project-authored notes; internal project use",
       "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-customer-validation",
+      "title": "Customer discovery and validation",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "customer-validation.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-pricing",
+      "title": "Monetization and pricing experiments",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "pricing.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-unit-economics",
+      "title": "Unit economics and cash planning",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "unit-economics.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-market-entry",
+      "title": "Go-to-market and distribution",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "market-entry.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-operations-risk",
+      "title": "Operational risk and resilience",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "operations-risk.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-competitive-position",
+      "title": "Competitive positioning and market sizing",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "competitive-position.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-food-service",
+      "title": "Food service and meal subscription planning",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "food-service.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-software-service",
+      "title": "Software and digital service planning",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "software-service.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-retail-commerce",
+      "title": "Retail and e-commerce planning",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "retail-commerce.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
+    },
+    {
+      "source_id": "bizpilot-business-services",
+      "title": "Business-to-business service planning",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "business-services.txt",
+      "license": "Original assistant-authored project notes; internal project use",
+      "approved_for_use": true
     }
   ]
 }
