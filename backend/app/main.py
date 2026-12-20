@@ -2,6 +2,7 @@ import logging
 from fastapi import FastAPI, Response, status, HTTPException
 from pydantic import BaseModel
 from .config import get_settings
+from .auth import router as auth_router
 from .security import RequestBoundary
 from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
@@ -51,6 +52,7 @@ def create_app() -> FastAPI:
             return Health(status='database_unavailable')
         return Health(status='ok')
 
+    app.include_router(auth_router)
     app.include_router(ideas_router)
     app.include_router(plan_router)
     app.include_router(saved_plan_router)

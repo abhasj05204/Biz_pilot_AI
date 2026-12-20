@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix='BIZPILOT_', extra='ignore', env_file='.env', env_file_encoding='utf-8')
     environment: Literal['development', 'test', 'production'] = 'development'
     log_level: Literal['DEBUG', 'INFO', 'WARNING', 'ERROR'] = 'INFO'
+    auth_required: bool = False
     database_url: str | None = None
     llm_base_url: str | None = None
     rag_manifest: str | None = None
