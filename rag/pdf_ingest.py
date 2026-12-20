@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -15,6 +16,8 @@ def digest(path):
 
 
 def eligible(entry, mode):
+    if mode not in ("commercial", "academic"):
+        raise ValueError("Unknown corpus mode")
     allowed = COMMERCIAL if mode == "commercial" else ACADEMIC
     return (
         entry.get("approved") is True
@@ -22,6 +25,8 @@ def eligible(entry, mode):
         and all(isinstance(entry.get(k), str) and entry[k].strip()
                 for k in ("title", "author", "url", "sha256", "review_note"))
         and urlparse(entry["url"]).scheme == "https"
+        and bool(urlparse(entry["url"]).hostname)
+        and bool(re.fullmatch(r"[0-9a-fA-F]{64}", entry["sha256"]))
     )
 
 
@@ -42,7 +47,7 @@ def build(registry, source_dir, output, mode):
         if not path.is_relative_to(source_dir) or path.suffix.lower() != ".pdf":
             raise ValueError("Invalid source path")
         checksum = digest(path)
-        if checksum != entry["sha256"]:
+        if checksum != entry["sha256"].lower():
             raise ValueError("Source hash differs from reviewed copy")
         if checksum in seen:
             continue
