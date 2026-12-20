@@ -1,7 +1,7 @@
 """Provider mock tests: no secret, paid API, or network calls."""
 import json
 from pathlib import Path
-from urllib.error import HTTPError
+import httpx
 
 import pytest
 from fastapi.testclient import TestClient
@@ -44,16 +44,19 @@ class FakeResponse:
         return self
     def __exit__(self, *args):
         return False
-    def read(self, size):
-        return self.data[:size]
+    def raise_for_status(self):
+        pass
+    def iter_bytes(self):
+        yield self.data
 
 
 def test_groq_strict_format_and_valid_output(monkeypatch):
     sent = {}
-    def fake_urlopen(req, timeout):
-        sent.update(json.loads(req.data))
+    def fake_urlopen(self, method, url, **kwargs):
+        sent.update(kwargs['json'])
+        assert kwargs['headers']['Authorization'] == 'Bearer secret-do-not-display'
         return FakeResponse({"analysis": ANALYSIS, "citations": ["E1"]})
-    monkeypatch.setattr("app.llm.urlopen", fake_urlopen)
+    monkeypatch.setattr("app.llm.httpx.Client.stream", fake_urlopen)
     provider = CompatibleProvider("https://api.groq.com/openai/v1", "secret-do-not-display", "openai/gpt-oss-120b")
     result = provider.analyze_grounded(AnalysisInput(idea="College tiffin subscription business", geography="India"), [{
         "evidence_id": "E1", "source_id": "seed", "title": "Notes",
@@ -77,7 +80,7 @@ def test_groq_schema_requires_all_properties():
 
 
 def test_provider_rejects_invalid_response_without_leaking(monkeypatch):
-    monkeypatch.setattr("app.llm.urlopen", lambda *a, **kw: FakeResponse({"invalid": "payload"}))
+    monkeypatch.setattr("app.llm.httpx.Client.stream", lambda *a, **kw: FakeResponse({"invalid": "payload"}))
     provider = CompatibleProvider("https://api.groq.com/openai/v1", "not-for-logs", "openai/gpt-oss-120b")
     with pytest.raises(ProviderError) as exc:
         provider.analyze(AnalysisInput(idea="Small bakery start-up", geography="India"))
@@ -87,8 +90,10 @@ def test_provider_rejects_invalid_response_without_leaking(monkeypatch):
 
 def test_provider_http_error_categorized(monkeypatch):
     def reject(*args, **kwargs):
-        raise HTTPError("https://api.groq.com/", 429, "rate limited", None, None)
-    monkeypatch.setattr("app.llm.urlopen", reject)
+        request = httpx.Request("POST", "https://api.groq.com/")
+        response = httpx.Response(429, request=request)
+        raise httpx.HTTPStatusError("rate limited", request=request, response=response)
+    monkeypatch.setattr("app.llm.httpx.Client.stream", reject)
     provider = CompatibleProvider("https://api.groq.com/openai/v1", "fake", "openai/gpt-oss-120b")
     with pytest.raises(ProviderError) as exc:
         provider.analyze(AnalysisInput(idea="Small bakery start-up", geography="India"))
