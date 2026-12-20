@@ -1,0 +1,105 @@
+{
+  "review_date": "2026-12-20",
+  "sources": [
+    {
+      "id": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "license": "CC0-1.0",
+      "purpose": "industry classification",
+      "status": "candidate",
+      "review_note": "Review entity labels and leakage",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "uci-retail-ii",
+      "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+      "license": "CC-BY-4.0",
+      "purpose": "retail segmentation",
+      "status": "candidate",
+      "review_note": "Historical UK single retailer; not startup forecasts",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "uci-bank",
+      "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+      "license": "CC-BY-4.0",
+      "purpose": "marketing benchmark",
+      "status": "candidate",
+      "review_note": "Exclude post-contact leakage; narrow domain",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "uci-shoppers",
+      "url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+      "license": "CC-BY-4.0",
+      "purpose": "conversion benchmark",
+      "status": "candidate",
+      "review_note": "Check prediction-time feature availability",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "world-bank",
+      "url": "https://datacatalog.worldbank.org/public-licenses",
+      "license": "CC-BY-4.0 plus terms",
+      "purpose": "market evidence",
+      "status": "candidate",
+      "review_note": "Check indicator-specific third-party rights",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "india-ogd",
+      "url": "https://www.meity.gov.in/static/uploads/2024/02/Gazette-Notification_OpenDataLicense_13.02.2017.pdf",
+      "license": "GODL-India",
+      "purpose": "India market evidence",
+      "status": "candidate",
+      "review_note": "Check resource-specific applicability",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "enterprise-surveys",
+      "url": "https://microdata.worldbank.org/collections/enterprise_surveys",
+      "license": "separate agreement",
+      "purpose": "firm-level research",
+      "status": "hold",
+      "review_note": "Review microdata agreement",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "sec-edgar",
+      "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+      "license": "public access only",
+      "purpose": "financial evidence",
+      "status": "hold",
+      "review_note": "Review underlying filing rights and fair access",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "finqa",
+      "url": "https://huggingface.co/datasets/ibm-research/finqa",
+      "license": "CC-BY-4.0 dataset card",
+      "purpose": "financial reasoning evaluation",
+      "status": "hold",
+      "review_note": "Review original dataset and report rights",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    },
+    {
+      "id": "openstax",
+      "url": "https://openstax.org/books/entrepreneurship/pages/preface",
+      "license": "CC-BY-NC-SA-4.0 plus AI restriction",
+      "purpose": "business knowledge",
+      "status": "blocked",
+      "review_note": "Written permission required for current edition AI ingestion",
+      "approved_for_training": false,
+      "approved_for_rag": false
+    }
+  ]
+}
