@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-21T17:32:12.975365+00:00",
+  "files": {
+    "campaigns.csv": {
+      "rows": 45211,
+      "input": 45211,
+      "repeated_full_rows": 0,
+      "unknown_tokens": {
+        "contact": 13020,
+        "poutcome": 36959
+      },
+      "outcomes": {
+        "no": 39922,
+        "yes": 5289
+      },
+      "target": "y",
+      "fields": [
+        "contact",
+        "day",
+        "month",
+        "previous",
+        "poutcome",
+        "y"
+      ],
+      "attribution": "Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. UCI Machine Learning Repository.",
+      "source": "https://doi.org/10.24432/C5K306",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "raw": {
+        "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+        "retrieved_at": "2026-12-21T17:29:46.713881+00:00"
+      },
+      "metadata_sha256": "4bc4da9f854ad7b5e5de7b6b8a23c175679467b6b5229f6c5c678fb97bd19284",
+      "download": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+      "changes": "Selected bank-full only. Removed client attributes, call duration, balance and campaign count.",
+      "scope": "Portuguese bank calls, May 2008 to November 2010. Historical campaign benchmark only.",
+      "sha256": "38a8b7ccba58b23fc550289e78bd7c94f2a4e47dce52e4fe90fe6f965abec21b",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false
+    },
+    "sessions.csv": {
+      "rows": 12330,
+      "input": 12330,
+      "repeated_full_rows": 125,
+      "unknown_tokens": {},
+      "outcomes": {
+        "FALSE": 10422,
+        "TRUE": 1908
+      },
+      "target": "Revenue",
+      "fields": [
+        "Month",
+        "VisitorType",
+        "Weekend",
+        "TrafficType",
+        "SpecialDay",
+        "Revenue"
+      ],
+      "attribution": "Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset [Dataset]. UCI Machine Learning Repository.",
+      "source": "https://doi.org/10.24432/C5F88Q",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "raw": {
+        "sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14",
+        "retrieved_at": "2026-12-21T17:29:45.693923+00:00"
+      },
+      "metadata_sha256": "015fad0a43ae2bba872f45a962cfbb38c3d26733aa753bdd444e4ccbb1cc2a55",
+      "download": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+      "changes": "Limited to session context and label. Removed PageValues and behavioral aggregates.",
+      "scope": "One e-commerce website over one year. Geography and exact year unverified. Descriptive use only.",
+      "sha256": "9cb07fba4f6bba090637e4656037fe5ac0c157503b0af861807a981536fe0be0",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false
+    },
+    "retail.csv": {
+      "input": 1067371,
+      "negative_quantity": 22557,
+      "nonpositive_price": 6029,
+      "cancelled": 19165,
+      "missing_customer_before_removal": 235287,
+      "missing_description_before_removal": 4275,
+      "rows": 1044848,
+      "overlapping_lines_removed": 22523,
+      "orders": 53628,
+      "start": "2009-12-01",
+      "end": "2011-12-09",
+      "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+      "sha256": "cebd3a7c062b90700d56be90301145abee6f886176b00c24738789c615851afc",
+      "attribution": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository.",
+      "source": "https://doi.org/10.24432/C5CG6D",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "raw": {
+        "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+        "retrieved_at": "2026-12-21T17:29:47.797837+00:00"
+      },
+      "metadata_sha256": "ada567e65f3d9481518ad7228da51860c2d5f45dfa6c7efebee8196853735c78",
+      "download": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+      "changes": "Removed customer IDs, text, invoice IDs and time of day. Matched overlapping annual lines by full row and multiplicity.",
+      "scope": "UK single retailer, GBP. Negative quantities, cancellations and adjustments retained. Never equate lines with purchases.",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false
+    },
+    "companies.jsonl": {
+      "rows": 8532,
+      "input": 9168,
+      "unique_companies": 6972,
+      "pages": [
+        {
+          "source": "https://query.wikidata.org/sparql",
+          "license": "CC0",
+          "retrieved_at": "2026-12-21T17:10:57.898489+00:00",
+          "response_sha256": "fdc39c023c2c233c2b86bce5547e85b717d74570526c90f988322255632e1514",
+          "rows": 5000,
+          "sha256": "dc3a575634f75dddc9866ade0e74fa8ed95f2cb6348e154a027d82ef5dada059",
+          "query_sha256": "c67be40b40bc356d9717a98a35406be66cb561ba5de55b9686426147cca38b3b",
+          "reviewed": false
+        },
+        {
+          "source": "https://query.wikidata.org/sparql",
+          "license": "CC0",
+          "retrieved_at": "2026-12-21T17:11:19.711364+00:00",
+          "response_sha256": "c77dcde637d0c60400d02cfecb10c934c00c9923a522bf2ad2ee0d210da3f3b4",
+          "rows": 4168,
+          "sha256": "953af80302c8de47437efbcafe86a5918b33fa0f122b412e4639f39442d024a5",
+          "query_sha256": "2ee102b2fc399100dd9f41e5f8ca8dc58cffd64dd2a4e4a29d82d9753f3f771d",
+          "reviewed": false
+        }
+      ],
+      "attribution": "Wikidata contributors, structured entity facts only",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "changes": "Union of two pages with exact duplicate removal and QID normalization",
+      "scope": "Historical company descriptions. Group by company before splitting. Not founder labels.",
+      "sha256": "ec67f8cc5b4f12616a0800e1579fef135fa39425527d161002ca960bd297cbca",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false
+    },
+    "india.csv": {
+      "series": {
+        "NY.GDP.MKTP.CD": {
+          "label": "GDP (current US$)",
+          "attribution": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+          "source": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "51cec1e144a5bad8d92238630c0a305e20116e86d34ad95c7c315ed166255b28",
+          "sha256": "37db2347bb3b8480855c6d79afe7c4f5e4d6089bafbb297865576027a4728190",
+          "retrieved_at": "2026-12-21T17:29:43.691471+00:00"
+        },
+        "NY.GDP.PCAP.CD": {
+          "label": "GDP per capita (current US$)",
+          "attribution": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+          "source": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "96520c3a22b1f9da1c7456349a6e70b1643db88d427671faced17cb8b9eaf907",
+          "sha256": "55a4030c01566e504a33c3816d9a5729a43c86005b7c93fa540ee78491898543",
+          "retrieved_at": "2026-12-21T17:29:47.375071+00:00"
+        },
+        "SP.POP.TOTL": {
+          "label": "Population, total",
+          "attribution": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+          "source": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+          "sha256": "03fa34a41187a6235f586550fff40fbd892c1e444d923a20bb667cb9d3b9cd46",
+          "retrieved_at": "2026-12-21T17:29:50.071360+00:00"
+        },
+        "IT.NET.USER.ZS": {
+          "label": "Individuals using the Internet (% of population)",
+          "attribution": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+          "source": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "6e6fc76f94bda17bd30c3303f1e8965698c93d344c26a556ea6ee18a86c3cc32",
+          "sha256": "de7fad1a4ea159533a3390dc2e75152e1b2a0d69171b36da0296bba9209e39dd",
+          "retrieved_at": "2026-12-21T17:29:52.824118+00:00"
+        },
+        "FP.CPI.TOTL.ZG": {
+          "label": "Inflation, consumer prices (annual %)",
+          "attribution": "International Financial Statistics database, International Monetary Fund (IMF)",
+          "source": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "df9371a3b6c01e55a3f28991e62e1b1ebbe0cd2a7da94456be9938c7a2962233",
+          "sha256": "00660cebb821efef45b1ed4ce461ba9074b46768089658b4442fdd3549e98037",
+          "retrieved_at": "2026-12-21T17:29:55.586113+00:00"
+        },
+        "SP.URB.TOTL.IN.ZS": {
+          "label": "Urban population (% of total population)",
+          "attribution": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+          "source": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "ada77d666a1469f69379933d0597cdd420299806163905af52de79d538da95e6",
+          "sha256": "ffe228d64e6fca0a34facecf8a9491728a15f39c291b2320646bd1c4a3b7078d",
+          "retrieved_at": "2026-12-21T17:30:05.569237+00:00"
+        },
+        "IC.BUS.NREG": {
+          "label": "New businesses registered (number)",
+          "attribution": "Entrepreneurship Database, World Bank (WB), uri: https://www.worldbank.org/en/programs/entrepreneurship",
+          "source": "https://data.worldbank.org/indicator/IC.BUS.NREG",
+          "edition": "2026-12-16",
+          "nulls": 7,
+          "metadata_sha256": "0977199e831ae788bb35fcf5b9af4b59893a75955f64cdf1fcfb8e9ff4320134",
+          "sha256": "6f37e9604b24725e438c6f38c82e41fb61cc2370d3e9dc9ecb6eb782da5cbd62",
+          "retrieved_at": "2026-12-21T17:30:37.107348+00:00"
+        },
+        "IC.BUS.NDNS.ZS": {
+          "label": "New business density (new registrations per 1,000 people ages 15-64)",
+          "attribution": "Entrepreneurship Database, World Bank (WB), uri: https://www.worldbank.org/en/programs/entrepreneurship",
+          "source": "https://data.worldbank.org/indicator/IC.BUS.NDNS.ZS",
+          "edition": "2026-12-16",
+          "nulls": 7,
+          "metadata_sha256": "0fe51cdb7c87a80e540abc49ef18e670d93452dd95fc0f18297e1d5918221d37",
+          "sha256": "ed4b35e80e6b7953323909bad7f5f739aac73a4a335b3f0d48c88f456a399277",
+          "retrieved_at": "2026-12-21T17:30:36.957368+00:00"
+        },
+        "NV.SRV.TOTL.ZS": {
+          "label": "Services, value added (% of GDP)",
+          "attribution": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+          "source": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "55d203ff83eb44bd8a39d3fd48042f3473c75f3ce2c6364cfb44da0454661fb6",
+          "sha256": "dae79d78b3fc74ae461a9638883aa78c71fe59e787f2965fae28fdd1d954808e",
+          "retrieved_at": "2026-12-21T17:30:37.220214+00:00"
+        },
+        "NV.IND.MANF.ZS": {
+          "label": "Manufacturing, value added (% of GDP)",
+          "attribution": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
+          "source": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS",
+          "edition": "2026-12-16",
+          "nulls": 0,
+          "metadata_sha256": "54b1274c98563e9ffc9c80f402b8986a1433d3ca1bc9ce54b6922ce7749bb0a8",
+          "sha256": "f3b216a885785283cbb7c26f3739f58c6ad11f4683548fa2cbc5603cee352ff9",
+          "retrieved_at": "2026-12-21T17:30:33.107763+00:00"
+        }
+      },
+      "rows": 260,
+      "missing": 14,
+      "attribution": "World Development Indicators, World Bank and named source organizations",
+      "changes": "India only, 2000–2025. Blank values remain missing.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "terms": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "scope": "National context only. No local demand inference or third-party endorsement.",
+      "sha256": "76338ee4496e906762cff9cc2d47c3f7b043eff8fc73225c98fb064df1159f49",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false
+    }
+  },
+  "urls": {
+    "222.zip": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+    "meta/uci222.json": "https://archive.ics.uci.edu/api/dataset?id=222",
+    "468.zip": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+    "meta/uci468.json": "https://archive.ics.uci.edu/api/dataset?id=468",
+    "502.zip": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "meta/uci502.json": "https://archive.ics.uci.edu/api/dataset?id=502",
+    "wdi/NY.GDP.MKTP.CD.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.MKTP.CD?format=json&date=2000:2025&per_page=100",
+    "meta/NY.GDP.MKTP.CD.json": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?format=json",
+    "wdi/NY.GDP.PCAP.CD.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.PCAP.CD?format=json&date=2000:2025&per_page=100",
+    "meta/NY.GDP.PCAP.CD.json": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.CD?format=json",
+    "wdi/SP.POP.TOTL.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&date=2000:2025&per_page=100",
+    "meta/SP.POP.TOTL.json": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?format=json",
+    "wdi/IT.NET.USER.ZS.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/IT.NET.USER.ZS?format=json&date=2000:2025&per_page=100",
+    "meta/IT.NET.USER.ZS.json": "https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?format=json",
+    "wdi/FP.CPI.TOTL.ZG.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/FP.CPI.TOTL.ZG?format=json&date=2000:2025&per_page=100",
+    "meta/FP.CPI.TOTL.ZG.json": "https://api.worldbank.org/v2/indicator/FP.CPI.TOTL.ZG?format=json",
+    "wdi/SP.URB.TOTL.IN.ZS.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/SP.URB.TOTL.IN.ZS?format=json&date=2000:2025&per_page=100",
+    "meta/SP.URB.TOTL.IN.ZS.json": "https://api.worldbank.org/v2/indicator/SP.URB.TOTL.IN.ZS?format=json",
+    "wdi/IC.BUS.NREG.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/IC.BUS.NREG?format=json&date=2000:2025&per_page=100",
+    "meta/IC.BUS.NREG.json": "https://api.worldbank.org/v2/indicator/IC.BUS.NREG?format=json",
+    "wdi/IC.BUS.NDNS.ZS.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/IC.BUS.NDNS.ZS?format=json&date=2000:2025&per_page=100",
+    "meta/IC.BUS.NDNS.ZS.json": "https://api.worldbank.org/v2/indicator/IC.BUS.NDNS.ZS?format=json",
+    "wdi/NV.SRV.TOTL.ZS.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/NV.SRV.TOTL.ZS?format=json&date=2000:2025&per_page=100",
+    "meta/NV.SRV.TOTL.ZS.json": "https://api.worldbank.org/v2/indicator/NV.SRV.TOTL.ZS?format=json",
+    "wdi/NV.IND.MANF.ZS.raw.json": "https://api.worldbank.org/v2/country/IND/indicator/NV.IND.MANF.ZS?format=json&date=2000:2025&per_page=100",
+    "meta/NV.IND.MANF.ZS.json": "https://api.worldbank.org/v2/indicator/NV.IND.MANF.ZS?format=json"
+  },
+  "notice": "Preserve attribution, changes and license links. No endorsement. Review rights and privacy before release."
+}
