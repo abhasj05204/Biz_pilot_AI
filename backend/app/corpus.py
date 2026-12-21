@@ -1,5 +1,6 @@
 """Load explicitly reviewed UTF-8 documents from a local manifest."""
 import json
+import hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 from .retrieval import Document, chunk_document
@@ -23,7 +24,10 @@ def load_corpus(manifest: Path):
             raise ValueError('Only local corpus text files permitted')
         if path.stat().st_size > 2_000_000:
             raise ValueError('Document too large')
-        body = path.read_text(encoding='utf-8')
+        data_bytes = path.read_bytes().replace(b'\r\n', b'\n')
+        if 'sha256' in item and hashlib.sha256(data_bytes).hexdigest() != item['sha256']:
+            raise ValueError('Corpus hash mismatch')
+        body = data_bytes.decode('utf-8')
         if not body.strip():
             raise ValueError('Empty document')
         yield Document(source,item['title'],item['url'],body)

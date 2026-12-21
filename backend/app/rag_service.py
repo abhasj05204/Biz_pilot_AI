@@ -4,9 +4,14 @@ from pathlib import Path
 from .corpus import load_corpus
 from .retrieval import LexicalIndex, chunk_document
 
-@lru_cache(maxsize=4)
 def load_index(manifest: str, mode: str = 'lexical', model_path: str | None = None):
-    chunks = [chunk for doc in load_corpus(Path(manifest)) for chunk in chunk_document(doc)]
+    # Recheck rights and file contents before reusing an index.
+    return _index(tuple(load_corpus(Path(manifest))), mode, model_path)
+
+
+@lru_cache(maxsize=4)
+def _index(documents, mode, model_path):
+    chunks = [chunk for doc in documents for chunk in chunk_document(doc)]
     if not chunks:
         raise ValueError('No reviewed corpus documents')
     if mode == 'lexical':

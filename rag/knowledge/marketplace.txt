@@ -1,0 +1,1 @@
+A two-sided marketplace needs enough buyers and sellers to match requests in a narrow area. Start with manual matching. Track requests, successful matches, time to match, disputes and transactions completed outside the platform. Model revenue as commission retained per completed transaction, excluding the seller payout.

@@ -1,0 +1,10 @@
+{
+  "source": "https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "retrieved_at": "2026-12-21T17:11:19.711364+00:00",
+  "response_sha256": "c77dcde637d0c60400d02cfecb10c934c00c9923a522bf2ad2ee0d210da3f3b4",
+  "rows": 4168,
+  "sha256": "953af80302c8de47437efbcafe86a5918b33fa0f122b412e4639f39442d024a5",
+  "query_sha256": "2ee102b2fc399100dd9f41e5f8ca8dc58cffd64dd2a4e4a29d82d9753f3f771d",
+  "reviewed": false
+}

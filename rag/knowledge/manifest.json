@@ -6,7 +6,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "business_basics.txt",
       "license": "Original project-authored notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "443100a5527ad72ea18c9dd826a19116ab512efff0f6dee6ac8245353d795392",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-customer-validation",
@@ -14,7 +19,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "customer-validation.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "927e8de9848db2b5ef619baef5916dab0655a54698f27ae0e17fcc96496675ea",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-pricing",
@@ -22,7 +32,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "pricing.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "84caad68ab66cadbfb2ea0e52bca0488e442f483a02880a7197f0b05bffd6b6a",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-unit-economics",
@@ -30,7 +45,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "unit-economics.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "32922df96ec70f77717b039bfc80015e7865e65c53522d69e91531c0de663333",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-market-entry",
@@ -38,7 +58,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "market-entry.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "fb13dc497f0862fb913b4b7433998493fbda72ace6a0b0a2112d8e079fb39a6e",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-operations-risk",
@@ -46,7 +71,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "operations-risk.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "68838a4b6ec23d96a6650105cc56382c9d170cc0bf8bd9a2c267a1a4a8bbb025",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-competitive-position",
@@ -54,7 +84,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "competitive-position.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "8eb441ab055dc4c326a407fe8be49d531218473154654975b9f6c3ba27518281",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-food-service",
@@ -62,7 +97,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "food-service.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "f8e80da14191065ccd76e1c6df70a53fa92e485e55b3a174f83550bc087b770a",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-software-service",
@@ -70,7 +110,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "software-service.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "23aefe21388ba51a62c7c447a216f1a94cb51f3b66228814ad49c5b1def88599",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-retail-commerce",
@@ -78,7 +123,12 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "retail-commerce.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "65d3b4c71052d5fa0ba3326bc2a9c920726449b553d0897cbf70a5f8c1863e45",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     },
     {
       "source_id": "bizpilot-business-services",
@@ -86,7 +136,77 @@
       "url": "https://github.com/abhasj05204/Biz_pilot_AI",
       "path": "business-services.txt",
       "license": "Original assistant-authored project notes; internal project use",
-      "approved_for_use": true
+      "approved_for_use": true,
+      "sha256": "9f2ca45a01168f612137e8f29a5c73810f37632f6d48d0f84e149897652ee9a8",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
+    },
+    {
+      "source_id": "bizpilot-scale",
+      "title": "Expansion readiness",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "scale.txt",
+      "license": "Original assistant-authored project notes for internal use",
+      "approved_for_use": true,
+      "sha256": "2d3f1e1ca38f3bef5f324dc37be438aa4d160ef84f109b4396a788e5a9865f7a",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
+    },
+    {
+      "source_id": "bizpilot-marketplace",
+      "title": "Marketplace liquidity",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "marketplace.txt",
+      "license": "Original assistant-authored project notes for internal use",
+      "approved_for_use": true,
+      "sha256": "1ce310459feed5e90aac30084717fe8b4c48e71c572c5d19e9f10dbb41f11ed9",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
+    },
+    {
+      "source_id": "bizpilot-learning",
+      "title": "Education pilot",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "learning.txt",
+      "license": "Original assistant-authored project notes for internal use",
+      "approved_for_use": true,
+      "sha256": "d8a6cd4ce518926fcdb252b4cebd413c06813a2aa2d3ecdc05b07f1c5d8ef0c1",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
+    },
+    {
+      "source_id": "bizpilot-clinic",
+      "title": "Clinic workflow discovery",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "clinic.txt",
+      "license": "Original assistant-authored project notes for internal use",
+      "approved_for_use": true,
+      "sha256": "36111cee076a2b83d91431c84804923a6c8c16d395fc8e8a4afdeca0aea14fdb",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
+    },
+    {
+      "source_id": "bizpilot-wholesale",
+      "title": "Working capital in wholesale",
+      "url": "https://github.com/abhasj05204/Biz_pilot_AI",
+      "path": "wholesale.txt",
+      "license": "Original assistant-authored project notes for internal use",
+      "approved_for_use": true,
+      "sha256": "916c77d904f95d4aaa1c70bce8b97e1796c761d3cc996f8007920e973eb088dc",
+      "approved_for_training": false,
+      "commercial_review": "pending",
+      "publisher": "BizPilot project",
+      "inventory_date": "2026-12-21"
     }
   ]
 }
