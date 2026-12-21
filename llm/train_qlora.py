@@ -22,9 +22,13 @@ def main():
         raise ValueError('Only training split allowed')
     tok=AutoTokenizer.from_pretrained(model_id,revision=revision,trust_remote_code=False)
     model=AutoModelForCausalLM.from_pretrained(model_id,revision=revision,trust_remote_code=False,device_map={'':0},quantization_config=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=torch.float16))
-    model=prepare_model_for_kbit_training(model)
+    model=prepare_model_for_kbit_training(model, gradient_checkpointing_kwargs={'use_reentrant': False})
     model=get_peft_model(model,LoraConfig(r=16,lora_alpha=32,lora_dropout=0.05,target_modules=['q_proj','k_proj','v_proj','o_proj'],task_type='CAUSAL_LM'))
     model.config.use_cache=False
+    model.enable_input_require_grads()
+    model.print_trainable_parameters()
+    if not any(p.requires_grad for p in model.parameters()):
+        raise RuntimeError('No trainable adapter parameters')
     examples=[]
     for row in rows:
         prefix=tok.apply_chat_template(row['messages'][:-1],tokenize=True,add_generation_prompt=True)
@@ -35,7 +39,7 @@ def main():
     def collate(batch):
         n=max(len(x['input_ids']) for x in batch)
         return {k:torch.tensor([x[k]+[pad]*(n-len(x[k])) for x in batch]) for k,pad in [('input_ids',tok.pad_token_id),('attention_mask',0),('labels',-100)]}
-    args=TrainingArguments(output_dir=str(a.output),max_steps=a.steps,per_device_train_batch_size=2,gradient_accumulation_steps=8,learning_rate=2e-4,fp16=True,gradient_checkpointing=True,logging_steps=10,save_steps=25,save_total_limit=2,report_to='none',seed=42,optim='paged_adamw_8bit')
+    args=TrainingArguments(output_dir=str(a.output),max_steps=a.steps,per_device_train_batch_size=2,gradient_accumulation_steps=8,learning_rate=2e-4,fp16=True,gradient_checkpointing=True,gradient_checkpointing_kwargs={'use_reentrant': False},logging_steps=10,save_steps=25,save_total_limit=2,report_to='none',seed=42,optim='paged_adamw_8bit')
     trainer=Trainer(model=model,args=args,train_dataset=examples,data_collator=collate)
     trainer.train(resume_from_checkpoint=a.resume)
     trainer.save_model(str(a.output/'adapter'))
