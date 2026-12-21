@@ -1,6 +1,6 @@
 # Commercial-first data acquisition
 
-All entries in data/source_registry.json are discovery records, not release approvals. Review exact version, upstream rights, attribution, privacy, geographic relevance, allowed AI processing and redistribution before ingestion. Keep raw data outside the public repository. Record checksums, retrieval dates and transformations. Do not send restricted content to external providers.
+See [the phase 2 snapshot](../data/PHASE2.md) for acquired sources. Registry status records acquisition separately from release approval. Review exact version, upstream rights, attribution, privacy, geographic relevance, allowed AI processing and redistribution before ingestion. Keep raw data outside the public repository. Record checksums, retrieval dates and transformations. Do not send restricted content to external providers.
 
 ## Priority
 1. Wikidata: expand industry taxonomy and independent startup labels. Existing company classifier scored 80.17% accuracy but only 64.29% on 28 assistant-authored startup cases (run 50631086266, macro F1 0.6212454212454211). Do not deploy as authoritative classifier.
