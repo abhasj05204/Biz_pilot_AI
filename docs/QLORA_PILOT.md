@@ -1,0 +1,3 @@
+# First QLoRA pilot
+
+Train on 2,000 synthetic finance examples only. 125 optimizer steps, effective batch 16, rank 16, NF4. Assistant-only loss. Checkpoints every 25 steps. Use a persistent Google Drive output directory; resume from a specific checkpoint if interrupted. Never publish adapters automatically. Evaluate the same 60 validation examples in FP16 using the original model revision. The held-out test remains untouched. Improvement on these templates is not independent business reasoning validation. GPU compatibility and training results are pending. Baseline exact accuracy 0/60, schema compliance 36/60. No production change.
