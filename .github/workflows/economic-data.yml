@@ -1,0 +1,27 @@
+name: Economic evidence acquisition
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'data/fetch_world_bank.py'
+      - 'data/test_world_bank.py'
+      - '.github/workflows/economic-data.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s data -p test_world_bank.py
+      - run: python data/fetch_world_bank.py evidence-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wdi-india-review
+          path: evidence-output/
+          retention-days: 7
