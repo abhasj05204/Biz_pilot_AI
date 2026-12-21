@@ -1,26 +1,55 @@
 # BizPilot AI
 
-AI-powered business strategy and decision-support platform (AIML major project).
+A founder describes a business, adjusts assumptions, compares five revenue models and tests a launch plan against a year of cash flows. The studio runs locally with an optional external model. This branch is for development and evaluation.
 
-## V1 scope
+## Run locally with Docker Desktop
 
-- Business idea analysis
-- Top five business model recommendations
-- Monetization and pricing strategy
-- Financial analysis and 12-month projections
-- Risk analysis
-- Target audience analysis
-- Go-to-market strategy
-- AI-generated business plan
-- Strategy comparison dashboard
-- PDF report export
+From a fresh checkout in PowerShell, create a local configuration if needed.
 
-## Architecture
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
 
-Planned: React frontend, Python/FastAPI backend, PostgreSQL, pretrained LLM integration, custom RAG, ML where validated datasets permit, and deterministic Python financial calculations. Exact AI providers and libraries will be selected during implementation under a zero-budget constraint.
+Set a unique local password in POSTGRES_PASSWORD and the matching database URL. Use a URL-safe value. Keep the file private. With Docker running, start the stack.
 
-## Status
+```powershell
+docker compose up --build -d
+docker compose logs -f api
+```
 
-Project initialization in progress. No application features implemented yet.
+Open [the studio](http://127.0.0.1:5173) after [readiness](http://127.0.0.1:8000/ready) returns ok. Compose enables accounts. Register with a password of at least 12 characters. Sessions stay in memory, so sign in again after refreshing. Stop with `docker compose down` to retain the database volume. Keep ports bound to loopback.
 
-Do not commit credentials, private datasets or confidential academic documents. Public visibility does not grant a software license; licensing remains undecided.
+## First walkthrough
+
+1. Select Meal subscription. Edit the description and geography.
+2. Open Assumptions. Confirm the delivery method, business buyer, inventory and recurring demand flags. Enter a plan name, goals, operating constraints and your own price, costs and starting cash. The initial figures are examples.
+3. Choose Analyze idea. Look at Models and the trade-offs before selecting a different model. A unit must reflect the model, such as a paid account-month or commission received per booking. Edit the inputs if the unit changes.
+4. Review audience, pricing tests, launch gates and risks. In Financials, compare starting demand and inspect negative balances. With the unmodified sample the three closing balances are INR 14,600, 29,000 and 43,400.
+5. Save the plan, reopen it from Saved plans, or export the full English PDF. Editing a brief clears its current report. Earlier saved snapshots remain available until deleted.
+
+## Intelligence and privacy
+
+Local mode uses explicit rules and retrieves related project notes. It cannot measure real demand. For provider interpretation, configure BIZPILOT_LLM_API_KEY privately and check the provider option under Assumptions. Compose defaults to the Groq compatible endpoint and openai/gpt-oss-120b. Verify your entitlement and privacy terms first. The provider receives the brief, tool outputs and retrieved excerpts. The separate Manual tools AI analysis calls the configured provider directly. Local fallback is labeled. No user ideas are used for training.
+
+## Development
+
+See [verification and release gaps](docs/STUDIO.md), [architecture](docs/ARCHITECTURE.md) and [API schema](http://127.0.0.1:8000/docs). Historical setup docs describe earlier milestones. For host development, use Python 3.13, Node 22 and a disposable PostgreSQL database. Set BIZPILOT_DATABASE_URL to a host-accessible postgresql+psycopg URL, not the container hostname. Run in separate terminals.
+
+```powershell
+cd backend
+python -m pip install -r requirements-dev.txt
+python -m alembic upgrade head
+python -m pytest
+$env:BIZPILOT_AUTH_REQUIRED="true"
+python -m uvicorn app.main:app
+```
+
+```powershell
+cd frontend
+npm ci
+npm run build
+npm run dev
+```
+
+The two Playwright tests require a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.

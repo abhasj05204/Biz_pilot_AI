@@ -6,6 +6,7 @@ test('compose, save, retrieve and export a plan',async({page,request})=>{
  analysis:{summary:'Fixture analysis',assumptions:['Demand unknown'],risks:[{category:'market',description:'Demand',likelihood:'unknown',impact:'unknown',mitigation:'Pilot'}],audiences:[{segment:'Students',needs:['Meals'],validation_method:'Interview'}],monetization:[{revenue_model:'Subscription',pricing_approach:'Pilot',assumptions:['Price unknown']}],launch_steps:[{action:'Pilot',channel:'Campus',success_metric:'Orders'}],validation_questions:['Will customers pay?']},citations:['E1'],evidence:[{evidence_id:'E1',source_id:'s1',title:'Notes',url:'https://example.org',word_offset:0,excerpt:'Fixture evidence'}]}}));
  try{
   await page.goto('/');
+  await page.getByRole('button',{name:'Manual tools'}).click();
   await page.getByRole('button',{name:'Business plan',exact:true}).click();
   await expect(page.getByRole('button',{name:'Preview business plan'})).toBeDisabled();
   await page.getByRole('button',{name:'AI analysis',exact:true}).click();
@@ -29,7 +30,7 @@ test('compose, save, retrieve and export a plan',async({page,request})=>{
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Download PDF'}).click();
   expect((await download).suggestedFilename()).toBe('bizpilot-plan.pdf');
-  await page.getByRole('button',{name:'Saved plans',exact:true}).click();
+  await page.getByRole('navigation').getByRole('button',{name:'Saved plans',exact:true}).click();
   await page.getByRole('button',{name:'Refresh history'}).click();
   const record=page.locator('article').filter({has:page.getByRole('heading',{name:title,exact:true})});
   await expect(record).toBeVisible();
