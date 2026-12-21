@@ -26,3 +26,4 @@ generated_reports/
 /data/private/
 *.pem
 *.key
+/frontend/test-results/

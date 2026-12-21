@@ -1,0 +1,1 @@
+For appointment scheduling and clinic administration, map reception, intake, queue management and staff handoffs. Use fictional records to test privacy and escalation paths. Observe staff time per appointment and track missed bookings. Confirm local permissions before using patient data.

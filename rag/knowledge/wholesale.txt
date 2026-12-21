@@ -1,0 +1,1 @@
+For wholesale distribution, calculate the cash tied up between supplier payment and buyer collection. Ask for minimum order quantities, deposits, return windows and payment terms. The immediate settlement forecast omits these delays. Stress test late invoices separately before accepting volume orders.

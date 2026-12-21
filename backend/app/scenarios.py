@@ -18,7 +18,8 @@ def compare_scenarios(request: ScenarioInput) -> list[ScenarioResult]:
     results = []
     for name, factor in [('downside',request.downside_sales_factor),('base',Decimal(1)),('upside',request.upside_sales_factor)]:
         units = int((request.base.monthly_units * factor).to_integral_value(rounding=ROUND_HALF_UP))
-        inputs = FinancialInputs.model_validate(request.base.model_dump() | {'monthly_units':units})
+        # Derived demand may exceed the cap on user-entered starting units.
+        inputs = request.base.model_copy(update={'monthly_units': units})
         p = project(inputs)
         margin = inputs.unit_price - inputs.unit_cost
         threshold = int((inputs.monthly_fixed_cost / margin).to_integral_value(rounding=ROUND_CEILING)) if margin > 0 else None

@@ -1,0 +1,141 @@
+{
+  "rows": 28,
+  "labels": [
+    "Energy & Resources",
+    "Financial Services",
+    "Food & Hospitality",
+    "Manufacturing",
+    "Media & Entertainment",
+    "Retail & E-commerce",
+    "Technology & Software"
+  ],
+  "accuracy": 0.6071428571428571,
+  "macro_f1": 0.5632367632367632,
+  "report": {
+    "Energy & Resources": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1-score": 0.4,
+      "support": 4.0
+    },
+    "Financial Services": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 4.0
+    },
+    "Food & Hospitality": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1-score": 0.4,
+      "support": 4.0
+    },
+    "Manufacturing": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1-score": 0.3333333333333333,
+      "support": 4.0
+    },
+    "Media & Entertainment": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 4.0
+    },
+    "Retail & E-commerce": {
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1-score": 0.7272727272727273,
+      "support": 4.0
+    },
+    "Technology & Software": {
+      "precision": 0.4444444444444444,
+      "recall": 1.0,
+      "f1-score": 0.6153846153846154,
+      "support": 4.0
+    },
+    "accuracy": 0.6071428571428571,
+    "macro avg": {
+      "precision": 0.7403628117913831,
+      "recall": 0.6071428571428571,
+      "f1-score": 0.5632367632367632,
+      "support": 28.0
+    },
+    "weighted avg": {
+      "precision": 0.7403628117913831,
+      "recall": 0.6071428571428571,
+      "f1-score": 0.5632367632367632,
+      "support": 28.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "sha256": {
+    "model": "da6a7bdc415f9cf621a11a49df092607e9310be9392f04a842eb4fd88e70f5f6",
+    "training": "551ad8a9395d76f05552ffb35e99be885aed820535727cf5283d54016e83e390",
+    "validation": "a0f493d1b30a5b314eb2e418b475a351dd7ad3382cf964258aa93b1b6f2595e5"
+  }
+}

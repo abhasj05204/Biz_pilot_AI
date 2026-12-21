@@ -1,4 +1,10 @@
 services:
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
   db:
     image: postgres:17
     environment:
@@ -16,7 +22,14 @@ services:
       retries: 10
   api:
     build: ./backend
+    volumes:
+      - ./rag/knowledge:/knowledge:ro
     environment:
+      BIZPILOT_AUTH_REQUIRED: "true"
+      BIZPILOT_RAG_MANIFEST: /knowledge/manifest.json
+      BIZPILOT_LLM_BASE_URL: ${BIZPILOT_LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      BIZPILOT_LLM_MODEL: ${BIZPILOT_LLM_MODEL:-openai/gpt-oss-120b}
+      BIZPILOT_LLM_API_KEY: ${BIZPILOT_LLM_API_KEY:-}
       BIZPILOT_DATABASE_URL: ${BIZPILOT_DATABASE_URL:?Set container database URL in .env}
     depends_on:
       db:

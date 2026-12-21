@@ -60,10 +60,10 @@ class CompatibleProvider:
     def analyze(self, request: AnalysisInput) -> BusinessAnalysis:
         return self._generate(request, [], BusinessAnalysis)
 
-    def analyze_grounded(self, request: AnalysisInput, evidence: list[dict]) -> GroundedAnalysis:
-        return self._generate(request, evidence, GroundedAnalysis)
+    def analyze_grounded(self, request: AnalysisInput, evidence: list[dict], *, tools=None) -> GroundedAnalysis:
+        return self._generate(request, evidence, GroundedAnalysis, tools)
 
-    def _generate(self, request: AnalysisInput, evidence: list[dict], schema):
+    def _generate(self, request: AnalysisInput, evidence: list[dict], schema, tools=None):
         instructions = (
             "Generate provisional business analysis in JSON matching the specified schema. "
             "Use grounded evidence only for claims directly supported by excerpts; "
@@ -83,6 +83,15 @@ class CompatibleProvider:
             "temperature": 0.2,
             "max_completion_tokens": 5000,
         }
+        if tools:
+            body["messages"][0]["content"] += (
+                "Use computed_tools as the authoritative plan. Write qualitative text only, "
+                "without digits, statistics or inline references. Use citations array for sources. "
+                "Address all five risk categories. Explain customer pain, value, pricing tests, "
+                "owner, timing, validation gates and when to expand. Respect chosen revenue model."
+            )
+            body["messages"][1]["content"] = json.dumps({
+                "request":request.model_dump(), "evidence":evidence, "computed_tools":tools})
         if self.is_groq and self.model in {"openai/gpt-oss-120b", "openai/gpt-oss-20b"}:
             body["response_format"] = {
                 "type": "json_schema",

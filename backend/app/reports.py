@@ -35,6 +35,8 @@ def render_plan(plan: BusinessPlan) -> bytes:
         add('; '.join(item.needs))
         add('Validation: ' + item.validation_method)
     heading('Business model comparison')
+    if plan.selected_model:
+        add('Selected model: ' + plan.selected_model)
     for item in plan.strategies:
         add(f'{item.model} | Rule score: {item.score}', 'Heading3')
         add('; '.join(item.reasons))
@@ -67,12 +69,19 @@ def render_plan(plan: BusinessPlan) -> bytes:
     story.append(table)
     add(f'Total revenue: {plan.projection.total_revenue} {plan.currency}')
     add(f'Closing cash: {plan.projection.closing_cash} {plan.currency}')
+    add(f'Annual operating cash flow: {plan.projection.total_operating_cash_flow} {plan.currency}')
+    add(f'Annual variable costs: {sum(m.variable_cost for m in plan.projection.months)} | Fixed costs: {sum(m.fixed_cost for m in plan.projection.months)}')
+    if plan.scenarios:
+        heading('Starting demand scenarios')
+        for case, factor in zip(plan.scenarios, [plan.downside_sales_factor,1,plan.upside_sales_factor]):
+            add(f'{case.name.title()} x{factor} | Closing cash {case.projection.closing_cash} | Break-even units {case.break_even_units if case.break_even_units is not None else "unreachable"} | First negative month {case.first_negative_cash_month if case.first_negative_cash_month is not None else "none"}')
     heading('Validation questions')
     for q in a.validation_questions: add(q)
     heading('Evidence supplied with analysis')
     for item in plan.grounded.evidence:
         add(f'{item.evidence_id} | {item.title} | cited: {item.evidence_id in plan.grounded.citations}')
         add(item.url)
+        add(item.excerpt)
     heading('Limitations')
     for item in plan.limitations: add(item)
     def footer(canvas, doc):

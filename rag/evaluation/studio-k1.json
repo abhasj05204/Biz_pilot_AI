@@ -1,0 +1,13 @@
+{
+  "mode": "lexical",
+  "cases_sha256": "7bcc2f2f77c00620c3fafca03f70d47ddfc6b4b4e98c9cbee55b24ecadd29a23",
+  "manifest_sha256": "f088c488e17ea1ca8735b20382d348bc7b49973ba22858cc6af4e78b053cbd4a",
+  "corpus_sha256": "c34308ee7b1be910d60cf2adc0637fa4cf21c597d622887c9cb6833a76669893",
+  "metrics": {
+    "queries": 15,
+    "precision_at_k": 0.26666666666666666,
+    "k": 1,
+    "recall_at_k": 0.26666666666666666,
+    "mrr_at_k": 0.26666666666666666
+  }
+}
