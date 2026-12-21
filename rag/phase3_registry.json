@@ -1,0 +1,103 @@
+{
+  "documents": [
+    {
+      "filename": "sba-guide.pdf",
+      "title": "Small Business Resource Guide, 2026\u20132027 National Edition",
+      "author": "U.S. Small Business Administration",
+      "url": "https://cdn.www.sba.gov/app/uploads/2026/06/23232334/SBA%20Small%20Business%20Resource%20Guide%202026-2027.pdf?download=1",
+      "rights_url": "https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/",
+      "license": "US-GOV-PUBLIC-DOMAIN",
+      "approved_pages": [
+        16,
+        17,
+        21
+      ],
+      "approved": true,
+      "sha256": "07c9871d5c7e3f33d78018a7ad46a22dc8b83f3ca769117f72b5ddc25c73441f",
+      "reviewed_at": "2026-12-21",
+      "scope": "Business plan and operating assets. US context; do not apply US legal or financing programs elsewhere. Exclude testimonials and local directory pages.",
+      "review_note": "Publisher page and selected text reviewed for local evaluation. Exclude images, marks and contributions; foreign rights/production/provider use require separate review. No endorsement."
+    },
+    {
+      "filename": "sba-startup.pdf",
+      "title": "Startup Costs Worksheet",
+      "author": "U.S. Small Business Administration",
+      "url": "https://cdn.www.sba.gov/app/uploads/2023/07/23220039/Startup%20Costs%20Worksheet.pdf?download=1",
+      "rights_url": "https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/",
+      "license": "US-GOV-PUBLIC-DOMAIN",
+      "approved_pages": [
+        1
+      ],
+      "approved": true,
+      "sha256": "f8ad349069ec0c5c712ed182c7c42b6b57c90fce3bbb4ce2c61d73effea032bd",
+      "reviewed_at": "2026-12-21",
+      "scope": "Fictional pizza business example. Illustrative worksheet categories only; no benchmarks.",
+      "review_note": "Publisher page and selected text reviewed for local evaluation. Exclude images, marks and contributions; foreign rights/production/provider use require separate review. No endorsement."
+    },
+    {
+      "filename": "sba-marketing.pdf",
+      "title": "Sample Marketing Plan",
+      "author": "U.S. Small Business Administration",
+      "url": "https://cdn.www.sba.gov/app/uploads/2024/04/23225155/Sample%20Marketing%20Plan.pdf?download=1",
+      "rights_url": "https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/",
+      "license": "US-GOV-PUBLIC-DOMAIN",
+      "approved_pages": [
+        1,
+        2,
+        3
+      ],
+      "approved": true,
+      "sha256": "90cce331a5c1f10937d52914254e8b49aa63536fdf48c5a1903cdd6cd3924a75",
+      "reviewed_at": "2026-12-21",
+      "scope": "Illustrative auto repair example. Numbers and audience statements are example assumptions; never cite as market data.",
+      "review_note": "Publisher page and selected text reviewed for local evaluation. Exclude images, marks and contributions; foreign rights/production/provider use require separate review. No endorsement."
+    },
+    {
+      "filename": "nist-csf.pdf",
+      "title": "NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide",
+      "author": "Daniel Eliot, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.pdf",
+      "rights_url": "https://www.nist.gov/director/copyright-fair-use-and-licensing-statements-srd-data-and-software",
+      "license": "NIST-TECHNICAL-SERIES",
+      "approved_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "approved": true,
+      "sha256": "1e77c1bd63d1e15c48c870b7c17b7c9a2edf6bd5103b0940e72828515c9f1881",
+      "reviewed_at": "2026-12-21",
+      "scope": "Risk management concepts and suggested questions, omit external resource index and cover. Republished courtesy of NIST; text whitespace normalized.",
+      "review_note": "Publisher page and selected text reviewed for local evaluation. Exclude images, marks and contributions; foreign rights/production/provider use require separate review. No endorsement."
+    },
+    {
+      "filename": "ftc-privacy.pdf",
+      "title": "Protecting Personal Information: A Guide for Business",
+      "author": "Federal Trade Commission",
+      "url": "https://www.ftc.gov/system/files/documents/plain-language/pdf-0136_proteting-personal-information.pdf",
+      "rights_url": "https://www.ftc.gov/policy-notices/website-policy",
+      "license": "US-GOV-PUBLIC-DOMAIN",
+      "approved_pages": [
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        26,
+        27,
+        29,
+        32
+      ],
+      "approved": true,
+      "sha256": "638eafcdff7c1e5d45c214af2991959fac79255277eeb5f5f5e6a493a081d2ad",
+      "reviewed_at": "2026-12-21",
+      "scope": "2016 guidance for data inventory, minimization, vendors and response. Historical US guidance; use only as review material, not current law or cybersecurity standard.",
+      "review_note": "Publisher page and selected text reviewed for local evaluation. Exclude images, marks and contributions; foreign rights/production/provider use require separate review. No endorsement."
+    }
+  ]
+}
