@@ -1,3 +1,4 @@
+import Studio from './Studio';
 import { useState } from 'react';
 import AccountGate from './AccountGate';
 import AnalysisPanel from './AnalysisPanel';
@@ -6,7 +7,7 @@ import FinancePanel from './FinancePanel';
 import HistoryPanel from './HistoryPanel';
 import PlanPanel from './PlanPanel';
 import type { AnalysisRequest, Grounded, StrategyRequest, FinanceRequest } from './api';
-export default function App(){return <AccountGate><Workspace/></AccountGate>;}
+export default function App(){return <AccountGate><Studio manual={<Workspace/>}/></AccountGate>;}
 function Workspace(){
  const [tab,setTab]=useState('analysis');
  const [analysis,setAnalysis]=useState<{request:AnalysisRequest;grounded:Grounded}|null>(null),[strategy,setStrategy]=useState<StrategyRequest|null>(null),[finance,setFinance]=useState<FinanceRequest|null>(null);
