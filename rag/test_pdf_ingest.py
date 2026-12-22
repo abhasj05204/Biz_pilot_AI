@@ -189,5 +189,86 @@ class SnapshotTests(unittest.TestCase):
                 verify(root / "out", registry)
 
 
+class UploadedArchiveTests(unittest.TestCase):
+    def setUp(self):
+        from zipfile import ZipFile
+
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.archive = self.root / "review.zip"
+        self.output = self.root / "staged"
+        self.good = b"%PDF-approved"
+        self.held = b"%PDF-held"
+        import hashlib
+
+        self.sha = hashlib.sha256(self.good).hexdigest()
+        self.other = hashlib.sha256(self.held).hexdigest()
+        self.record = dict(
+            sha256=self.sha, bytes=len(self.good), members=["PDFs/book.pdf", "copy.pdf"],
+            decision="approved_private_review"
+        )
+        self.ledger = dict(
+            records=[self.record, dict(sha256=self.other, bytes=len(self.held),
+                    members=["held.pdf"], decision="held_unverified")],
+            expected_pdf_members=3, unique_pdfs=2
+        )
+        self.registry = {"documents": [dict(
+            filename=self.sha + ".pdf", approved=True, license="CC-BY-4.0",
+            title="Example", author="Author", url="https://example.org/book",
+            rights_url="https://example.org/license", sha256=self.sha,
+            approved_pages=[1], reviewed_at="2026-12-22", scope="Review",
+            review_note="Fixture"
+        )]}
+        self.members = {"PDFs/book.pdf": self.good, "copy.pdf": self.good, "held.pdf": self.held}
+        self.write_zip(ZipFile)
+
+    def write_zip(self, zip_class):
+        with zip_class(self.archive, "w") as z:
+            for name, data in self.members.items():
+                z.writestr(name, data)
+
+    def stage(self):
+        from phase3_upload import stage_archive
+
+        return stage_archive(self.archive, self.output, self.ledger, self.registry)
+
+    def test_only_reviewed_byte_unique_files_are_staged(self):
+        self.assertEqual(self.stage(), 1)
+        self.assertEqual(list(self.output.iterdir()), [self.output / (self.sha + ".pdf")])
+        self.assertEqual(next(self.output.iterdir()).read_bytes(), self.good)
+
+    def test_tampered_held_file_blocks_entire_batch(self):
+        from zipfile import ZipFile
+
+        self.members["held.pdf"] = b"x" * len(self.held)
+        self.write_zip(ZipFile)
+        with self.assertRaisesRegex(ValueError, "reviewed hash"):
+            self.stage()
+        self.assertFalse(self.output.exists())
+
+    def test_traversal_is_rejected_without_writing(self):
+        from zipfile import ZipFile
+
+        self.members["../evil.pdf"] = self.good
+        self.write_zip(ZipFile)
+        with self.assertRaisesRegex(ValueError, "Unsafe"):
+            self.stage()
+        self.assertFalse(self.output.exists())
+
+    def test_registry_must_match_review_decisions(self):
+        self.record["decision"] = "held_unverified"
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            self.stage()
+
+    def test_missing_member_fails(self):
+        from zipfile import ZipFile
+
+        del self.members["copy.pdf"]
+        self.write_zip(ZipFile)
+        with self.assertRaisesRegex(ValueError, "member list"):
+            self.stage()
+
+
 if __name__ == "__main__":
     unittest.main()

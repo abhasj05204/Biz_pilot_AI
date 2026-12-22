@@ -43,3 +43,82 @@ The downloader refuses files that differ from the reviewed hash. The registry do
 For another PDF batch, first inventory using `python rag/pdf_ingest.py --inventory --source-dir ../private-pdfs` and complete the example registry with source rights, exact hash, scope and approved page numbers. Then run the ingestion tool with explicit registry, source directory, output and mode. The review mode permits US government public-domain material for local evaluation; commercial and academic modes restrict license categories. All manifests remain private evaluation artifacts until a later explicit release process. Do not activate a review corpus in production.
 
 The independent snapshot verifier checks exact text hashes, page membership, source metadata, audit counts and private flags. No facts are certified by successful extraction.
+
+## Uploaded collection audit (22 December 2026)
+
+The original collection has now been supplied as a private ZIP. The blueprint
+said 35 PDFs; the archive contains **34 PDF members**, representing **32
+byte-unique PDFs** and **9,675 physical pages across the unique files**. Two
+extra members are exact duplicates. Different encodings/editions of the same
+title may still exist; the audit does not count those as byte-identical.
+
+All 32 unique files have readable PDF metadata and are not encrypted. SHA-256
+hashes, filenames, physical page counts and conservative rights decisions are
+recorded in `rag/phase3_upload_audit.json`. Frontmatter was inspected, not
+every page of the held books. The assessment is an ingestion gate, not a
+determination of legal rights.
+
+| Decision | Unique PDFs |
+|---|---:|
+| Selected pages approved for private evaluation | 1 |
+| Explicit reproduction/permission restrictions | 12 |
+| Noncommercial license | 7 |
+| Edition/license conflict or unclear underlying rights | 3 |
+| No sufficient reuse permission established | 9 |
+| Total | 32 |
+
+The approved uploaded book is *Entrepreneurial Strategy: Starting, Managing,
+and Scaling New Ventures* (Dean A. Shepherd and Holger Patzelt, Palgrave
+Macmillan, 2021, [DOI and publisher](https://doi.org/10.1007/978-3-030-78935-0)).
+The exact supplied copy has a [CC BY 4.0 notice](https://creativecommons.org/licenses/by/4.0/);
+the publisher confirms open access and the chapter rights. Select body pages
+discuss opportunity recognition, lean startup, customer validation, business
+model iteration, management and scaling. Illustration pages, reference lists,
+and direct interview sections are excluded. Text is extracted and whitespace
+normalized; original authors and source must be attributed. Do not treat
+research concepts or examples as company-specific predictions.
+
+The 2018 OpenStax *Introduction to Business* PDF has an in-file CC BY notice
+but [current publisher licensing information](https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks)
+describes a noncommercial license. We conservatively hold this edition for
+permission/AI-use clarification rather than claiming the old license is void.
+The [Global Business Strategy publisher page](https://www.opentextbooks.org.hk/node/39712)
+licenses the selection and arrangement under CC BY-SA; underlying text rights
+need confirmation. Both copies are held. Other unverified and noncommercial
+publications remain outside product and training data.
+
+### Combined verified snapshot
+
+| Metric | Combined corpus |
+|---|---:|
+| Distinct source publications | 6 |
+| Approved pages across official and uploaded publications | 97 selected |
+| Accepted readable pages | 96 |
+| Extracted words | 31,403 |
+| Compatibility chunks (180 words, overlap 30) | 248 |
+
+One of the 73 selected uploaded pages (PDF page 37) failed character
+validation and was excluded. The remaining 72 pages contribute 25,790
+words. Combined sources include the prior 24 official pages. The combined
+receipt independently verifies each accepted page's text hash, PDF hash,
+license, provenance, scope and private flags. It also records that the
+actual runtime loader rejects the review manifest.
+
+To reproduce with the original ZIP and the five original official PDFs:
+
+```bash
+python -m pip install -r rag/pdf_requirements.txt
+python rag/phase3_upload.py /private/biz_pilot_pdfs.zip /private/official_sources /private/combined
+python -c "import sys; from pathlib import Path; sys.path.insert(0,'rag'); from phase3_snapshot import verify; from phase3_upload import COMBINED; print(verify(Path('/private/combined/review_corpus'), COMBINED))"
+python -m unittest discover -s rag -p test_pdf_ingest.py
+```
+
+The archive verifier streams and verifies every reviewed ZIP member (including
+held PDFs), rejects unexpected, unsafe, modified or oversized members, and
+stages only the approved unique PDF. It never extracts held PDF text or writes
+the original archive paths. Official sources are individually hash-checked.
+The new combined registry and receipt are separate from the first official
+snapshot. Raw PDFs, extracted pages, and any private indexes are not tracked in
+Git. Phase 4 must separately approve evidence for runtime and external
+providers and evaluate actual retrieval/citation quality. This is not an LLM
+fine-tuning run, model benchmark or answer accuracy measurement.

@@ -1,0 +1,427 @@
+{
+  "reviewed_at": "2026-12-22",
+  "source": "user-uploaded private ZIP",
+  "expected_pdf_members": 34,
+  "unique_pdfs": 32,
+  "unique_pdf_pages": 9675,
+  "records": [
+    {
+      "sha256": "b92ca8a09f4c088531305c8e37ed86d0c058a3e2eec253295738c389299cfed1",
+      "bytes": 196874,
+      "members": [
+        "PDFs/0925-irm-risk-management-and-business-11-10-17-v3.pdf"
+      ],
+      "pages": 20,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "7de38bbf286b480a3c5fe36a05c76a7fb6d82d07ec523b39681bc30dc591fb93",
+      "bytes": 2471043,
+      "members": [
+        "PDFs/978-3-030-78935-0.pdf"
+      ],
+      "pages": 142,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "approved_private_review",
+      "reason": "Book-level CC BY 4.0 in uploaded edition; Springer confirms open access and chapter license. Selected author prose only.",
+      "rights_evidence": "https://link.springer.com/book/10.1007/978-3-030-78935-0"
+    },
+    {
+      "sha256": "d5efb04606ceea59f8a353f256eee55c442ded84b464dc88cdefdbbd9a10be69",
+      "bytes": 2436225,
+      "members": [
+        "PDFs/A HAND BOOK ON STRATEGIC MANAGEMENT.pdf"
+      ],
+      "pages": 164,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "9ece9223715e3575c16a884d31fd65c9a36c4b048c031dcb5ea78a3198e3ca61",
+      "bytes": 4090009,
+      "members": [
+        "PDFs/arms_2002_irm.pdf"
+      ],
+      "pages": 16,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "a16ad7ffc569a0d516d968a53e13b81752ae5475286cb7505ce4322fde96f466",
+      "bytes": 10512868,
+      "members": [
+        "PDFs/DEMGN571_CORPORATE_STRATEGY_AND_ENTREPRENEURSHIP.pdf"
+      ],
+      "pages": 247,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "e2a29cee570f552360742956e9d27ef4df6aec35047d2cdc60b6b2cb24524613",
+      "bytes": 129375799,
+      "members": [
+        "PDFs/Entrepreneurship-WEB.pdf"
+      ],
+      "pages": 631,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 4.0, 2026 OpenStax edition; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "9b8d24b97cd53b34cb3f73fe44c1db525684a5f9af77f7c1325be6f81b186e06",
+      "bytes": 6568821,
+      "members": [
+        "PDFs/Fundamentals of Risk Management_ Understanding, evaluating and implementing effective risk management ( PDFDrive ).pdf"
+      ],
+      "pages": 489,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "46e718b187bad53055f60c74cc919acc411840c8531ef6033d6f21a7f1ba56b5",
+      "bytes": 55198256,
+      "members": [
+        "PDFs/IntroductionToBusiness-OP_8D04gAa.pdf"
+      ],
+      "pages": 744,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_edition_terms",
+      "reason": "2018 PDF says CC BY 4.0; current publisher licensing information states CC BY-NC-SA. Hold pending confirmation of exact edition and intended AI use.",
+      "rights_evidence": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks"
+    },
+    {
+      "sha256": "d9bb6a1d43f5a52c59f18ec13a47313e6c8deff9f93d5841c01702989ea6abd9",
+      "bytes": 7106648,
+      "members": [
+        "PDFs/Marketing_Strategy_Masterclass.pdf"
+      ],
+      "pages": 628,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "dc359ab0ecd41f904dbbc5421b5da2fd9239f88777b08fc02df259bc48bfecc7",
+      "bytes": 9862580,
+      "members": [
+        "PDFs/Marketing-Business-Strategy-by-Lewie-Diasz.pdf"
+      ],
+      "pages": 784,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "adccd3023761733fede47ed93c8708b29954d14792608a86c84541372e37e7e2",
+      "bytes": 6759490,
+      "members": [
+        "PDFs/preview-9781000109023_A40118252.pdf"
+      ],
+      "pages": 58,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "e2adc84736933b0eab16f530f839290bfcfefa16c3e9e038b305369662873b84",
+      "bytes": 1486330,
+      "members": [
+        "PDFs/Pricing Lecture 01 - Introduction_Upload.pdf"
+      ],
+      "pages": 42,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "7764b41cf778a8bb560f00ee3ed2c8c2d623575540c1b6702ed7429c745bcd31",
+      "bytes": 62477161,
+      "members": [
+        "PDFs/principles-marketing_-_WEB.pdf"
+      ],
+      "pages": 707,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 4.0, 2026 OpenStax edition; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "15eaddb926bf43992e82550489c30bfde8f3c07b19ab3a10703fd9b44ee354c0",
+      "bytes": 1730096,
+      "members": [
+        "PDFs/rf-v2011-n3-1-pdf.pdf"
+      ],
+      "pages": 228,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "32c54f91dbc2dcd8dd200932390604640f989984a14a9bb6441eef6e1c91a327",
+      "bytes": 4349720,
+      "members": [
+        "PDFs/The Strategy And Tactics Of Pricing A Guide To Growing More Profitably By Müller, Georg Nagle, Thomas T.pdf"
+      ],
+      "pages": 352,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "b16f876c6e8d37671d89a54053417562f21aff9c396562fb6dea8cec76ec2422",
+      "bytes": 1982455,
+      "members": [
+        "PDFs/The-Entrepreneurs-Guide-to-Building-a-Successful-Business-2017.pdf"
+      ],
+      "pages": 222,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "db5465a6e8e981b26809f53c317bf94660d3fba41f6ce0e7c68e8337b9b01590",
+      "bytes": 58474792,
+      "members": [
+        "PDFs/Business Model Generation (1).pdf"
+      ],
+      "pages": 288,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "331739e3381f3bf1b6d12d4a0609dabf678181abfca7e257e4f148345a2a1e36",
+      "bytes": 3945383,
+      "members": [
+        "PDFs/business-strategy 2.pdf"
+      ],
+      "pages": 149,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 3.0; alternate copy of Business Strategy; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "8904837fe0dadcfdb4be5d87446ce08ef25e28264360c9f81808ebeea0ae27bf",
+      "bytes": 4588408,
+      "members": [
+        "PDFs/Business-Strategy.pdf"
+      ],
+      "pages": 161,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "787d58cdf5563197558bf9757882461be729417d57db1302f042cc1973775b9b",
+      "bytes": 156197,
+      "members": [
+        "PDFs/business-strategy-methods-and-models-gerrit-muller-7696.pdf"
+      ],
+      "pages": 8,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "420e59a1be482f7f8ca3daf05a3b59ca12789e8dfcc551d9bb8da4f83b02570b",
+      "bytes": 2792186,
+      "members": [
+        "PDFs/business-strategy-various-authors (1).pdf",
+        "PDFs/business-strategy-various-authors.pdf"
+      ],
+      "pages": 149,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 3.0; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "15b58f5179fde7b01a83cba706747435c06cfa912530239ccfc1b95f93cd504a",
+      "bytes": 12958219,
+      "members": [
+        "PDFs/global-business-strategy---a-systems-approach-various-authors (1).pdf",
+        "PDFs/global-business-strategy---a-systems-approach-various-authors.pdf"
+      ],
+      "pages": 533,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_underlying_rights",
+      "reason": "Publisher specifies CC BY-SA 4.0 for selection and arrangement; underlying author and third-party rights not established. Alternate PDF of the same title also held.",
+      "rights_evidence": "https://www.opentextbooks.org.hk/node/39712"
+    },
+    {
+      "sha256": "78659ee6456add8c285df9e392886a6036bf5079302240e6fcc3f86a15e5acab",
+      "bytes": 11240191,
+      "members": [
+        "PDFs/mastering-strategic-management-janice-edwards-7694.pdf"
+      ],
+      "pages": 493,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 4.0, Canadian adaptation; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "016696a3ce23b1ddf5339af65673eadca70f5b63279f7facbde201b82369a850",
+      "bytes": 6923507,
+      "members": [
+        "PDFs/project-management-abdullah-oguz.pdf"
+      ],
+      "pages": 375,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC 4.0; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "12779e9ebc9e3d273c6206bd2063d76ab7414bf486b0e0a745a82b4a0519aa9d",
+      "bytes": 5572650,
+      "members": [
+        "PDFs/strategic-management-various-authors.pdf"
+      ],
+      "pages": 352,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_noncommercial",
+      "reason": "CC BY-NC-SA 3.0; commercial product rights not established.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "7ec6de50971b4db30260c47ce1f7974c2dced6dbdee49bb3abcfc4c1abd34aef",
+      "bytes": 99346,
+      "members": [
+        "PDFs/The Business Model Generation Book.pdf"
+      ],
+      "pages": 7,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "c8b8d2c9bac521e109ae4ebff0d3041746e91ea0d987c724f94b6ef6a2a15a47",
+      "bytes": 1745452,
+      "members": [
+        "PDFs/the-business-model-in-context-of-business-strategy-johannes-christian-gaedicke-7695.pdf"
+      ],
+      "pages": 79,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "4f52cb0fb47b56f9553df100d409ec809998617979bbebb5b5f9f46b82eb9d33",
+      "bytes": 26567451,
+      "members": [
+        "PDFs/7140BUSINESS STRATEGY FULL final 2021.pdf"
+      ],
+      "pages": 616,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "bebf4cd8e8b3cf633eeaffccd828953c0e131cc7ccfc0562531f213de4bf72f3",
+      "bytes": 875282,
+      "members": [
+        "PDFs/business_strategy_-_a_guide_to_effective_decision-making.pdf"
+      ],
+      "pages": 253,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_restricted",
+      "reason": "Frontmatter reserves rights or requires permission; no product ingestion permission verified.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "650f70b170f049e2f63533f0a01f39f2ce496af38543c615a0dedfa3b6bba6a7",
+      "bytes": 4226126,
+      "members": [
+        "PDFs/Business-Strategy-And-Strategic-Planning.pdf"
+      ],
+      "pages": 125,
+      "encrypted": true,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    },
+    {
+      "sha256": "08afd992a81ccecbef66ef30d0e06cd90adbaaae5488a5a86f1446e67bc51de0",
+      "bytes": 27490788,
+      "members": [
+        "PDFs/Global_Business_Strategy_A_Systems_Approach_32510.pdf"
+      ],
+      "pages": 533,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_underlying_rights",
+      "reason": "Alternate Global Business Strategy edition; CC BY-SA selection and arrangement is not confirmation of underlying material rights.",
+      "rights_evidence": "https://www.opentextbooks.org.hk/node/39712"
+    },
+    {
+      "sha256": "5b58f706f91f4c611be0f49fdee1d7ed6e252695ad0d4eaa6b947596d2aaf43e",
+      "bytes": 17877984,
+      "members": [
+        "PDFs/Mastering-Monetization-Strategy.pdf"
+      ],
+      "pages": 80,
+      "encrypted": false,
+      "pdfinfo_ok": true,
+      "decision": "held_unverified",
+      "reason": "No affirmative AI/product reuse license verified in inspected frontmatter.",
+      "rights_evidence": null
+    }
+  ]
+}
