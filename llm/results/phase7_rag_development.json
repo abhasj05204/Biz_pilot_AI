@@ -1,0 +1,26 @@
+{
+  "mode": "local_lexical",
+  "documents": 28,
+  "chunks": 29,
+  "corpus_sha256": "418281e6209ea9266058e6470178d9d69c3e1abef6521ec8208b263cee211344",
+  "cases_sha256": "9f561df6a14802bbdb324464b670c2fdd1b98e09aa3c61d8aee6f3961189031c",
+  "metrics": {
+    "k_chunks": 5,
+    "answerable_cases": 20,
+    "unsupported_cases": 10,
+    "answerable_hit_count": 20,
+    "answerable_hit_rate": 1.0,
+    "mean_source_recall": 1.0,
+    "mean_source_precision": 0.265,
+    "mean_reciprocal_rank_unique_sources": 0.95,
+    "unsupported_with_positive_retrieval_count": 10,
+    "unsupported_with_positive_retrieval_rate": 1.0,
+    "unsupported_mean_top_score": 0.161404
+  },
+  "limitations": [
+    "Development queries authored with knowledge of corpus scopes.",
+    "Positive retrieval on unsupported questions is a scope diagnostic, not hallucination.",
+    "Generic guidance may be relevant but cannot establish exact local facts.",
+    "No generation, citation entailment, production ranking or dense model measured."
+  ]
+}
