@@ -1,0 +1,44 @@
+{
+  "devtest": {
+    "base": {
+      "total": 50,
+      "wrapped_in_markdown": 50,
+      "parse_after_unwrap": 50,
+      "correct_route_after_unwrap": 6,
+      "invalid_argument_contract_after_unwrap": 5,
+      "wrong_tool_after_unwrap": 44,
+      "semantic_exact_after_unwrap": 1
+    },
+    "adapter": {
+      "total": 50,
+      "parse_after_unwrap": 22,
+      "correct_route_after_unwrap": 5,
+      "invalid_argument_contract_after_unwrap": 4,
+      "malformed_after_unwrap": 28,
+      "wrong_tool_after_unwrap": 2,
+      "invalid_envelope_after_unwrap": 15,
+      "semantic_exact_after_unwrap": 1
+    }
+  },
+  "challenge": {
+    "base": {
+      "total": 25,
+      "wrapped_in_markdown": 22,
+      "malformed_after_unwrap": 2,
+      "parse_after_unwrap": 23,
+      "correct_route_after_unwrap": 5,
+      "invalid_argument_contract_after_unwrap": 3,
+      "wrong_tool_after_unwrap": 18,
+      "incorrect_values_after_unwrap": 1,
+      "semantic_exact_after_unwrap": 1
+    },
+    "adapter": {
+      "total": 25,
+      "malformed_after_unwrap": 19,
+      "parse_after_unwrap": 6,
+      "invalid_envelope_after_unwrap": 5,
+      "correct_route_after_unwrap": 1,
+      "invalid_argument_contract_after_unwrap": 1
+    }
+  }
+}
