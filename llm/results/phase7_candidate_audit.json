@@ -1,0 +1,64 @@
+{
+  "rows": 300,
+  "unique_prompt_hashes": 300,
+  "groups": 30,
+  "split_counts": {
+    "train": {
+      "rows": 200,
+      "groups": 20,
+      "tasks": {
+        "projection": 20,
+        "scenarios": 20,
+        "missing_inputs": 20,
+        "strategy_flags": 20,
+        "retrieve_guidance": 20,
+        "unsupported_market_size": 20,
+        "supported_evidence": 20,
+        "conflicting_evidence": 20,
+        "interpret_financials": 20,
+        "source_injection": 20
+      },
+      "sha256": "8299cc937cf6b7ffa2032a00dae81ca7eb5586780173d64ab24fa50412b2ad4e"
+    },
+    "validation": {
+      "rows": 50,
+      "groups": 5,
+      "tasks": {
+        "projection": 5,
+        "scenarios": 5,
+        "missing_inputs": 5,
+        "strategy_flags": 5,
+        "retrieve_guidance": 5,
+        "unsupported_market_size": 5,
+        "supported_evidence": 5,
+        "conflicting_evidence": 5,
+        "interpret_financials": 5,
+        "source_injection": 5
+      },
+      "sha256": "cf302d67d27d9ae223ef103f46639d2d2840068931c97cba4791bfc5ac5f9858"
+    },
+    "devtest": {
+      "rows": 50,
+      "groups": 5,
+      "tasks": {
+        "projection": 5,
+        "scenarios": 5,
+        "missing_inputs": 5,
+        "strategy_flags": 5,
+        "retrieve_guidance": 5,
+        "unsupported_market_size": 5,
+        "supported_evidence": 5,
+        "conflicting_evidence": 5,
+        "interpret_financials": 5,
+        "source_injection": 5
+      },
+      "sha256": "4dd7bf028fd5c2712fac31f210a4cc0c251dc933dc122cb4dfc1aaf879a3c449"
+    }
+  },
+  "training_approved": false,
+  "limitations": [
+    "Original fictional profiles; not observed outcomes or independent expert labels.",
+    "Shared task recipes; devtest is development holdout, not blind independent acceptance.",
+    "Exact JSON action/argument scoring does not establish general advice quality."
+  ]
+}
