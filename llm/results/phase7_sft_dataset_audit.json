@@ -1,0 +1,61 @@
+{
+  "rows": 2200,
+  "split_counts": {
+    "train": 2000,
+    "validation": 100,
+    "test": 100
+  },
+  "families": 70,
+  "group_counts": {
+    "train": 50,
+    "validation": 10,
+    "test": 10
+  },
+  "task_counts": {
+    "train": {
+      "projection": 200,
+      "scenarios": 200,
+      "missing_inputs": 200,
+      "strategy_flags": 200,
+      "retrieve_guidance": 200,
+      "unsupported_market_size": 200,
+      "supported_evidence": 200,
+      "conflicting_evidence": 200,
+      "interpret_financials": 200,
+      "source_injection": 200
+    },
+    "validation": {
+      "projection": 10,
+      "scenarios": 10,
+      "missing_inputs": 10,
+      "strategy_flags": 10,
+      "retrieve_guidance": 10,
+      "unsupported_market_size": 10,
+      "supported_evidence": 10,
+      "conflicting_evidence": 10,
+      "interpret_financials": 10,
+      "source_injection": 10
+    },
+    "test": {
+      "projection": 10,
+      "scenarios": 10,
+      "missing_inputs": 10,
+      "strategy_flags": 10,
+      "retrieve_guidance": 10,
+      "unsupported_market_size": 10,
+      "supported_evidence": 10,
+      "conflicting_evidence": 10,
+      "interpret_financials": 10,
+      "source_injection": 10
+    }
+  },
+  "sha256": "532a6dcdabffccdb1e8d1494aec1bc97309a956399a0403ea63d6238f9b7e518",
+  "human_reviewed": false,
+  "production_approved": false,
+  "shared_templates": true,
+  "limitations": [
+    "Fictional parameter variations, not 2200 independent businesses.",
+    "Exact prompt and grouped split checks do not prove absence of semantic overlap.",
+    "Held-out test shares task templates; prior frozen challenges are development regression tests."
+  ]
+}
