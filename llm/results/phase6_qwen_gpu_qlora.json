@@ -1,0 +1,133 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "bundle_sha256": "da1995d3c820fa5ef1ee1ada8ff22e9d2dbf4c0f299eaf889d9ef6cf2ff76463",
+  "result_sha256": "61c5f493af54828002c5b0e56a3180d1f1b28768f9a08f9e9448ff2493996009",
+  "adapter": {
+    "sha256": "b9d4dba0a8f19cf3a2061c21c2a0b0a26e2e15a85fac90c873136bbb6ea60c2e",
+    "size_bytes": 73911112,
+    "tensor_count": 392,
+    "parameter_count": 18464768
+  },
+  "metrics": {
+    "baseline": {
+      "industry": {
+        "rows": 39,
+        "correct": 28,
+        "accuracy": 0.717948717948718,
+        "india_rows": 13,
+        "india_correct": 11
+      },
+      "strategy": {
+        "rows": 24,
+        "schema_pass": 0,
+        "rubric_pass": 0,
+        "rubric_rate": 0.0,
+        "field_hits": 0,
+        "field_total": 72
+      }
+    },
+    "adapter": {
+      "industry": {
+        "rows": 39,
+        "correct": 31,
+        "accuracy": 0.7948717948717948,
+        "india_rows": 13,
+        "india_correct": 12
+      },
+      "strategy": {
+        "rows": 24,
+        "schema_pass": 24,
+        "rubric_pass": 7,
+        "rubric_rate": 0.2916666666666667,
+        "field_hits": 48,
+        "field_total": 72
+      }
+    }
+  },
+  "receipt_consistent": true,
+  "production_approved": false,
+  "ignored_opaque_trainer_args": true,
+  "limitations": [
+    "Prediction strings rescored against provided frozen test bundle, not regenerated.",
+    "Receipts do not attest GPU use or prove weights generated the recorded answers.",
+    "Lexical strategy rubric and heuristic industry labels do not establish factuality.",
+    "Independent founder, grounding and financial-tool evaluations remain required."
+  ],
+  "reported_run_metadata": {
+    "gpu": "Tesla T4",
+    "dtype": "torch.bfloat16",
+    "epoch_cap": 6,
+    "completed_epochs": 3.0,
+    "optimizer_steps": 321,
+    "selected_checkpoint_step": 107,
+    "selected_epoch": 1.0,
+    "best_validation_strategy_loss": 2.59237003326416,
+    "runtime_seconds": 4715.12,
+    "trainable_parameters": 18464768,
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "4.57.1",
+    "data_counts": {
+      "train": {
+        "industry": 1282,
+        "strategy": 64,
+        "book": 102,
+        "strategy_presentations_per_epoch": 320,
+        "total_presentations_per_epoch": 1704,
+        "india_company_examples": 318
+      },
+      "validation": {
+        "industry": 39,
+        "strategy": 16,
+        "book": 24
+      },
+      "test": {
+        "industry": 39,
+        "strategy": 24,
+        "book": 27
+      }
+    },
+    "baseline_validation_losses": {
+      "industry": 0.20769572257995605,
+      "strategy": 3.668517827987671,
+      "book": 2.8787906169891357
+    },
+    "validation_history": [
+      {
+        "step": 107,
+        "epoch": 1.0,
+        "industry": 0.0502953939139843,
+        "strategy": 2.59237003326416,
+        "book": 2.451756715774536
+      },
+      {
+        "step": 214,
+        "epoch": 2.0,
+        "industry": 0.04821497201919556,
+        "strategy": 3.3729405403137207,
+        "book": 2.3583405017852783
+      },
+      {
+        "step": 321,
+        "epoch": 3.0,
+        "industry": 0.07595929503440857,
+        "strategy": 3.868218183517456,
+        "book": 2.479098320007324
+      }
+    ],
+    "test_losses": {
+      "baseline": {
+        "industry": 0.33980152010917664,
+        "strategy": 3.6925227642059326,
+        "book": 2.9216718673706055
+      },
+      "adapter": {
+        "industry": 0.1065620630979538,
+        "strategy": 2.732642412185669,
+        "book": 2.610206365585327
+      }
+    }
+  },
+  "decision": "Retain privately as experimental; early stopping selected epoch 1. Strict strategy rubric remains weak; no production inference switch.",
+  "data_release": "Aggregate counts, losses and checksums only. No raw rows, prediction strings, training arguments, or model weights."
+}
