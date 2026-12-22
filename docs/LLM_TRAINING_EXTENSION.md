@@ -110,9 +110,8 @@ six epochs maximum, cosine LR and early stopping on validation strategy loss.
 Best-checkpoint selection happens before held-out generation evaluation.
 Checkpoint persistence on Drive is optional and initiated by the user. The
 notebook requires free GPU availability and enough session time; no paid
-runtimes are started by the project. CPU preflight verified data preparation;
-the CUDA trainer has not yet been executed, and no GPU performance or
-accuracy claim is made. The notebook downloads a private result ZIP for
+runtimes are started by the project. CPU preflight verified data preparation before the completed owner-run CUDA
+experiment recorded below. No general business-advice accuracy claim is made. The notebook downloads a private result ZIP for
 review. Use fresh held-out scenarios for later production acceptance because
 these scenario exercises are now part of the reproducibility code.
 
@@ -167,3 +166,91 @@ real-world business outcomes, expert approval, or general founder-advisor accura
 The independent ML classifier and RAG pipeline remain unchanged; do not compare
 these 39-row generation scores directly to earlier classifier scores on a
 different test set. See the aggregate JSON for the exact counts and losses.
+
+
+## Verify the returned GPU archive (offline)
+
+Keep the original input ZIP unchanged. After the Colab notebook returns
+`BizPilot_Qwen_1.5B_GPU_Result.zip`, copy it to a private directory, not
+the repository. From the checkout run (Python 3.12, standard library only):
+
+```bash
+python llm/phase6_verify_gpu_result.py /private/BizPilot_GPU_Training_Data_Private.zip /private/BizPilot_Qwen_1.5B_GPU_Result.zip
+```
+
+The checker rejects mismatched bundle/manifest, model revision, training
+configuration, checkpoint metadata, selected counts, missing or duplicated
+test predictions, inconsistent generation scores, unexpected archive members
+and malformed adapter byte ranges. It permits only the exact optional
+`adapter/training_args.bin` (up to 64 KiB) as opaque CRC-checked data; this
+potentially pickled file is never deserialized or loaded. It recounts both models' generation
+metrics against the frozen test rows and checks LoRA tensor configuration,
+parameter count and SHA-256. Only an aggregate report is printed: no example
+text or model weights are published. Test losses are checked for finite,
+nonnegative values, not independently recomputed.
+
+This is an offline **consistency** check, not an attestation of GPU execution,
+model performance or identity of the model that produced the captured outputs.
+A valid receipt is not a production release gate. Evaluate fresh founder
+scenarios, retrieval grounding, abstention and deterministic financial-tool
+adherence before considering activation. No additional training or GPU
+execution is claimed by the verifier. The existing provider is unchanged.
+
+Run the dependency-free synthetic receipt and existing GPU data tests:
+
+```bash
+cd llm
+python -m unittest -v test_phase6_verify_gpu_result test_phase6_gpu_qlora
+```
+
+
+## Completed owner-run GPU experiment (22 December 2026)
+
+The owner supplied a completed private Colab T4 result archive. The offline
+verifier matched the original private bundle SHA-256, split manifest, selected
+test IDs, trainer checkpoint metadata, exact rescored predictions, adapter
+configuration, 392 tensor headers (18,464,768 saved parameters), byte ranges
+and CRC. The aggregate-only receipt is
+[`llm/results/phase6_qwen_gpu_qlora.json`](../llm/results/phase6_qwen_gpu_qlora.json).
+No raw training examples, row-level outputs, weights, or pickled files are
+committed. This is consistency verification, not independently regenerated
+model outputs or GPU attestation.
+
+The run reports 4,715.12 seconds including evaluation (78.59 minutes);
+three epochs and 321 optimizer updates completed out of a six-epoch cap.
+The strategy validation objective selected checkpoint 107 (epoch 1):
+
+| Checkpoint | Industry validation loss | Strategy validation loss | Book validation loss |
+|---|---:|---:|---:|
+| Quantized base | 0.208 | 3.669 | 2.879 |
+| Epoch 1 | 0.050 | 2.592 | 2.452 |
+| Epoch 2 | 0.048 | 3.373 | 2.358 |
+| Epoch 3 | 0.076 | 3.868 | 2.479 |
+
+Later training worsened strategy validation loss. Early stopping with patience
+two preserved the first checkpoint. The selected adapter was compared to
+its own disabled-adapter quantized base on the frozen test cohort:
+
+| Held-out metric | Base | Selected adapter |
+|---|---:|---:|
+| Industry exact-match | 28/39 (71.79%) | 31/39 (79.49%) |
+| India-linked industry exact-match | 11/13 (84.62%) | 12/13 (92.31%) |
+| Strategy JSON schema | 0/24 | 24/24 |
+| Strategy strict lexical rubric | 0/24 | 7/24 (29.17%) |
+| Strategy field hits | 0/72 | 48/72 |
+| Industry test loss | 0.340 | 0.107 |
+| Strategy test loss | 3.693 | 2.733 |
+| Book test loss | 2.922 | 2.610 |
+
+**Decision:** retain the private adapter as a research artifact, not an approved
+production model. The weak strict rubric, small authored cohort and heuristic
+company labels do not establish founder advice accuracy. More epochs on the
+same data are not justified by validation. Next: diverse tool-assisted
+business cases and independent evaluation of argument extraction, grounded
+claims, abstention, and deterministic financial consistency. The serving
+provider and deterministic financial engine remain unchanged.
+
+Local verification: 17 synthetic receipt tests plus 3 existing GPU data
+tests passed; actual private bundle/result consistency verified. No model
+weights were loaded. The test losses are reported by the runner, not
+independently recomputed.
