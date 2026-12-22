@@ -164,6 +164,19 @@ class TestResultVerification(unittest.TestCase):
         self.files['metrics.json']['trainable_parameters'] += 1
         self.reject('parameter count differs')
 
+    def test_trainer_args_are_opaque_and_never_deserialized(self):
+        self.files['adapter/training_args.bin'] = b'not a pickle'
+        report = verify(self.bundle, self.write())
+        self.assertTrue(report['ignored_opaque_trainer_args'])
+
+    def test_oversized_trainer_args_rejected(self):
+        self.files['adapter/training_args.bin'] = bytes(64 * 1024 + 1)
+        self.reject('Oversized opaque trainer arguments')
+
+    def test_other_binary_member_rejected(self):
+        self.files['adapter/other.bin'] = b'not executed'
+        self.reject('Unexpected result archive member')
+
     def test_unexpected_archive_member_rejected(self):
         self.files['../malicious.py'] = b'not executed'
         self.reject('Unexpected result archive member')
