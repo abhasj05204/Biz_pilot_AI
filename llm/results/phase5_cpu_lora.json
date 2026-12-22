@@ -1,0 +1,162 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "trainable_parameters": 122880,
+  "base_plus_adapter_parameters": 134637888,
+  "rank": 8,
+  "alpha": 16,
+  "target_layers": 8,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cpu",
+  "epochs_completed": 2,
+  "best_epoch": 2,
+  "optimizer_steps": 88,
+  "learning_rate": 0.0003,
+  "baseline_validation": {
+    "book": {
+      "loss": 3.8059091427845084,
+      "perplexity": 44.9661121518953,
+      "target_tokens": 1429
+    },
+    "company": {
+      "loss": 1.3121081966243378,
+      "perplexity": 3.713995296941839,
+      "target_tokens": 146
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 44,
+      "train_loss": {
+        "company": 1.075780573228723,
+        "book": 3.623486614822928
+      },
+      "validation": {
+        "book": {
+          "loss": 3.7939772609232856,
+          "perplexity": 44.43277002917648,
+          "target_tokens": 1429
+        },
+        "company": {
+          "loss": 0.7501174064531718,
+          "perplexity": 2.1172485806672166,
+          "target_tokens": 146
+        }
+      },
+      "selection_loss": 2.2720473336882288
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 88,
+      "train_loss": {
+        "book": 3.6114390927168496,
+        "company": 0.5766103852829433
+      },
+      "validation": {
+        "book": {
+          "loss": 3.775697893659246,
+          "perplexity": 43.627945360010685,
+          "target_tokens": 1429
+        },
+        "company": {
+          "loss": 0.4324107039464663,
+          "perplexity": 1.5409678667997075,
+          "target_tokens": 146
+        }
+      },
+      "selection_loss": 2.104054298802856
+    }
+  ],
+  "baseline_heldout_loss": {
+    "book": {
+      "loss": 3.858227503525291,
+      "perplexity": 47.38129371883288,
+      "target_tokens": 1374
+    },
+    "company": {
+      "loss": 1.3085781515461126,
+      "perplexity": 3.7009078393713786,
+      "target_tokens": 146
+    }
+  },
+  "adapter_heldout_loss": {
+    "book": {
+      "loss": 3.835460412970797,
+      "perplexity": 46.31474666990732,
+      "target_tokens": 1374
+    },
+    "company": {
+      "loss": 0.43089101412524916,
+      "perplexity": 1.5386278521163044,
+      "target_tokens": 146
+    }
+  },
+  "baseline_company_generation": {
+    "rows": 26,
+    "correct": 2,
+    "accuracy": 0.07692307692307693,
+    "india_rows": 13,
+    "india_correct": 1
+  },
+  "adapter_company_generation": {
+    "rows": 26,
+    "correct": 10,
+    "accuracy": 0.38461538461538464,
+    "india_rows": 13,
+    "india_correct": 5
+  },
+  "elapsed_seconds": 139.72,
+  "torch_version": "2.8.0+cpu",
+  "transformers_version": "4.57.1",
+  "adapter_sha256": "beb479378f086255f59dbdabad9cd56e562be632b0ec5a83aa79afd02fe54e8b",
+  "production_approved": false,
+  "limitations": [
+    "CPU pilot on 135M parameters, not planned Qwen 1.5B QLoRA.",
+    "Book loss measures next-token prediction on selected contiguous held-out page blocks of the same book, not strategic correctness.",
+    "Company exact generation uses 26 held-out rows; not independent founder queries or advice quality.",
+    "Most books excluded due uncertain or restricted rights. No inference-provider change."
+  ],
+  "dataset_counts": {
+    "train": {
+      "rows": 174,
+      "tasks": {
+        "book": 96,
+        "company": 78
+      },
+      "target_tokens": 11966,
+      "india_company_rows": 26
+    },
+    "validation": {
+      "rows": 38,
+      "tasks": {
+        "book": 12,
+        "company": 26
+      },
+      "target_tokens": 1575,
+      "india_company_rows": 13
+    },
+    "test": {
+      "rows": 38,
+      "tasks": {
+        "book": 12,
+        "company": 26
+      },
+      "target_tokens": 1520,
+      "india_company_rows": 13
+    }
+  },
+  "book_attribution": {
+    "title": "Entrepreneurial Strategy: Starting, Managing, and Scaling New Ventures (2021)",
+    "authors": "Dean A. Shepherd and Holger Patzelt",
+    "publisher": "Palgrave Macmillan",
+    "doi": "https://doi.org/10.1007/978-3-030-78935-0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected previously reviewed author-prose pages, normalized text, tokenized, non-overlapping sampled windows; original work not endorsed by authors.",
+    "rights_scope": "No figures, third-party graphics, interviews, references, noncommercial or unclear-rights books."
+  }
+}

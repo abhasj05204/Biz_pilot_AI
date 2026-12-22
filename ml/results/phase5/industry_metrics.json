@@ -1,0 +1,2019 @@
+{
+  "dataset_audit": {
+    "input_entities": 27179,
+    "retained_rows": 8064,
+    "rejected": {
+      "unmapped_or_ambiguous_industry": 5689,
+      "short_or_contact_like": 10610,
+      "phase2_overlap": 1235,
+      "fictitious_like": 1,
+      "exact_normalized_duplicate": 1289,
+      "conflicting_normalized_description": 287,
+      "conflicting_near_duplicate_group": 4
+    },
+    "labels": [
+      "Agriculture & Food Production",
+      "Construction & Real Estate",
+      "Education & Training",
+      "Energy & Resources",
+      "Financial Services",
+      "Food & Hospitality",
+      "Healthcare & Life Sciences",
+      "Manufacturing",
+      "Media & Entertainment",
+      "Professional & Business Services",
+      "Retail & E-commerce",
+      "Technology & Software",
+      "Transport & Logistics"
+    ],
+    "near_duplicate_threshold": 0.92,
+    "seed": 42,
+    "split": {
+      "train": {
+        "rows": 4838,
+        "india": 542,
+        "groups": 4817,
+        "classes": {
+          "Manufacturing": 1004,
+          "Transport & Logistics": 284,
+          "Media & Entertainment": 441,
+          "Food & Hospitality": 273,
+          "Financial Services": 532,
+          "Energy & Resources": 267,
+          "Professional & Business Services": 92,
+          "Technology & Software": 988,
+          "Healthcare & Life Sciences": 132,
+          "Retail & E-commerce": 496,
+          "Education & Training": 112,
+          "Construction & Real Estate": 127,
+          "Agriculture & Food Production": 90
+        },
+        "sha256": "2d26fd55385f9206413d4329ca24a15da7cc4edd9d6c9c9f21956d8dde2d4faf"
+      },
+      "validation": {
+        "rows": 1613,
+        "india": 180,
+        "groups": 1605,
+        "classes": {
+          "Manufacturing": 335,
+          "Technology & Software": 329,
+          "Media & Entertainment": 146,
+          "Food & Hospitality": 92,
+          "Financial Services": 177,
+          "Retail & E-commerce": 165,
+          "Professional & Business Services": 32,
+          "Education & Training": 37,
+          "Energy & Resources": 90,
+          "Agriculture & Food Production": 29,
+          "Transport & Logistics": 95,
+          "Construction & Real Estate": 41,
+          "Healthcare & Life Sciences": 45
+        },
+        "sha256": "c3eb47b38171b0ab376d7ab117656ab6c735d7754254cc0c0dfce758f0684780"
+      },
+      "test": {
+        "rows": 1613,
+        "india": 180,
+        "groups": 1605,
+        "classes": {
+          "Energy & Resources": 89,
+          "Manufacturing": 336,
+          "Food & Hospitality": 92,
+          "Transport & Logistics": 96,
+          "Technology & Software": 329,
+          "Construction & Real Estate": 42,
+          "Agriculture & Food Production": 30,
+          "Healthcare & Life Sciences": 44,
+          "Education & Training": 36,
+          "Professional & Business Services": 31,
+          "Financial Services": 177,
+          "Media & Entertainment": 146,
+          "Retail & E-commerce": 165
+        },
+        "sha256": "fab08ec7cb5b0aa63de4f3696d7100c51098e4ea475eb6dd0db12066ad566510"
+      }
+    },
+    "source_sha256": {
+      "india_companies.jsonl": "f6ed4769fb5cfc1b9642732c06c802983c014329aae2a3a7ad572560e1b099cc",
+      "international_companies.jsonl": "194f58b8962845a24544525da5f317a4fe9fe28aefc02c357184cebf68c362a8"
+    },
+    "taxonomy_sha256": "54b8be6b5799d66d6e376b05a2fa6132e8cb8e30f5369112e1d0e7774c06d6d5",
+    "data_rights": "CC0 Wikidata structured data; private experimental use only",
+    "limitations": [
+      "Heuristic mapping; no human-verified individual labels; near-duplicate grouping is heuristic.",
+      "US Census and classification indexes excluded from this company model to avoid native label/version and domain mixing.",
+      "No business outcome or GTM quality labels."
+    ]
+  },
+  "metrics": {
+    "selected_model": "word_char_svm",
+    "selection_rule": "0.75 validation macro F1 + 0.25 India validation macro F1",
+    "validation": {
+      "majority": {
+        "macro_f1": 0.026457115779497713,
+        "accuracy": 0.20768753874767515,
+        "india_macro_f1": 0.022602989427633977
+      },
+      "word_logistic": {
+        "macro_f1": 0.769203818204343,
+        "accuracy": 0.8071915685058897,
+        "india_macro_f1": 0.6838523515891021
+      },
+      "word_char_svm": {
+        "macro_f1": 0.8235538374545534,
+        "accuracy": 0.847489150650961,
+        "india_macro_f1": 0.7282017969476778
+      },
+      "word_char_nb": {
+        "macro_f1": 0.7950883528706154,
+        "accuracy": 0.8270303781773094,
+        "india_macro_f1": 0.716688734578674
+      }
+    },
+    "test": {
+      "rows": 1613,
+      "accuracy": 0.8549287042777434,
+      "macro_f1": 0.8290208917564201,
+      "represented_labels": [
+        "Agriculture & Food Production",
+        "Construction & Real Estate",
+        "Education & Training",
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Healthcare & Life Sciences",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Professional & Business Services",
+        "Retail & E-commerce",
+        "Technology & Software",
+        "Transport & Logistics"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8928571428571429,
+          "support": 30.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.8181818181818182,
+          "recall": 0.6428571428571429,
+          "f1-score": 0.72,
+          "support": 42.0
+        },
+        "Education & Training": {
+          "precision": 0.8157894736842105,
+          "recall": 0.8611111111111112,
+          "f1-score": 0.8378378378378378,
+          "support": 36.0
+        },
+        "Energy & Resources": {
+          "precision": 0.7857142857142857,
+          "recall": 0.8651685393258427,
+          "f1-score": 0.8235294117647058,
+          "support": 89.0
+        },
+        "Financial Services": {
+          "precision": 0.9190751445086706,
+          "recall": 0.8983050847457628,
+          "f1-score": 0.9085714285714286,
+          "support": 177.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.9101123595505618,
+          "recall": 0.8804347826086957,
+          "f1-score": 0.8950276243093923,
+          "support": 92.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.7317073170731707,
+          "recall": 0.6818181818181818,
+          "f1-score": 0.7058823529411765,
+          "support": 44.0
+        },
+        "Manufacturing": {
+          "precision": 0.8411764705882353,
+          "recall": 0.8511904761904762,
+          "f1-score": 0.8461538461538461,
+          "support": 336.0
+        },
+        "Media & Entertainment": {
+          "precision": 0.8609271523178808,
+          "recall": 0.8904109589041096,
+          "f1-score": 0.8754208754208754,
+          "support": 146.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7741935483870968,
+          "f1-score": 0.7164179104477612,
+          "support": 31.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.8171428571428572,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.8411764705882353,
+          "support": 165.0
+        },
+        "Technology & Software": {
+          "precision": 0.9025157232704403,
+          "recall": 0.8723404255319149,
+          "f1-score": 0.8871715610510046,
+          "support": 329.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.8315789473684211,
+          "recall": 0.8229166666666666,
+          "f1-score": 0.8272251308900523,
+          "support": 96.0
+        },
+        "accuracy": 0.8549287042777434,
+        "macro avg": {
+          "precision": 0.8355482059696675,
+          "recall": 0.826211301395923,
+          "f1-score": 0.8290208917564201,
+          "support": 1613.0
+        },
+        "weighted avg": {
+          "precision": 0.8565986922836565,
+          "recall": 0.8549287042777434,
+          "f1-score": 0.8550004780280589,
+          "support": 1613.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          27,
+          0,
+          4,
+          1,
+          0,
+          0,
+          3,
+          0,
+          1,
+          4,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          77,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          159,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          7,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          81,
+          0,
+          3,
+          0,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          1,
+          0,
+          30,
+          3,
+          1,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1,
+          5,
+          1,
+          2,
+          5,
+          286,
+          4,
+          3,
+          14,
+          6,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          130,
+          4,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          1,
+          1,
+          24,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1,
+          2,
+          0,
+          9,
+          4,
+          0,
+          143,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          2,
+          1,
+          3,
+          12,
+          10,
+          4,
+          5,
+          287,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          12,
+          0,
+          0,
+          0,
+          1,
+          79
+        ]
+      ]
+    },
+    "baseline_test": {
+      "rows": 1613,
+      "accuracy": 0.20830750154990701,
+      "macro_f1": 0.02652247700990646,
+      "represented_labels": [
+        "Agriculture & Food Production",
+        "Construction & Real Estate",
+        "Education & Training",
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Healthcare & Life Sciences",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Professional & Business Services",
+        "Retail & E-commerce",
+        "Technology & Software",
+        "Transport & Logistics"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 30.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 42.0
+        },
+        "Education & Training": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 36.0
+        },
+        "Energy & Resources": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 89.0
+        },
+        "Financial Services": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 177.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 92.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 44.0
+        },
+        "Manufacturing": {
+          "precision": 0.20830750154990701,
+          "recall": 1.0,
+          "f1-score": 0.344792201128784,
+          "support": 336.0
+        },
+        "Media & Entertainment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 146.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 31.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 165.0
+        },
+        "Technology & Software": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 329.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 96.0
+        },
+        "accuracy": 0.20830750154990701,
+        "macro avg": {
+          "precision": 0.016023653965377464,
+          "recall": 0.07692307692307693,
+          "f1-score": 0.02652247700990646,
+          "support": 1613.0
+        },
+        "weighted avg": {
+          "precision": 0.04339201520196451,
+          "recall": 0.20830750154990701,
+          "f1-score": 0.07182280197103003,
+          "support": 1613.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          89,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          177,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          92,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          44,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          336,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          146,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          329,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          96,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "india_test": {
+      "rows": 180,
+      "accuracy": 0.8388888888888889,
+      "macro_f1": 0.7070485899687937,
+      "represented_labels": [
+        "Agriculture & Food Production",
+        "Construction & Real Estate",
+        "Education & Training",
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Healthcare & Life Sciences",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Professional & Business Services",
+        "Retail & E-commerce",
+        "Technology & Software",
+        "Transport & Logistics"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 6.0
+        },
+        "Education & Training": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "Energy & Resources": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8333333333333334,
+          "support": 12.0
+        },
+        "Financial Services": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8,
+          "f1-score": 0.8421052631578947,
+          "support": 20.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1-score": 0.9473684210526315,
+          "support": 9.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1-score": 0.8,
+          "support": 10.0
+        },
+        "Manufacturing": {
+          "precision": 0.8125,
+          "recall": 0.8387096774193549,
+          "f1-score": 0.8253968253968254,
+          "support": 31.0
+        },
+        "Media & Entertainment": {
+          "precision": 0.9375,
+          "recall": 0.8823529411764706,
+          "f1-score": 0.9090909090909091,
+          "support": 17.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 4.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.6923076923076923,
+          "recall": 0.75,
+          "f1-score": 0.72,
+          "support": 12.0
+        },
+        "Technology & Software": {
+          "precision": 0.9130434782608695,
+          "recall": 0.8936170212765957,
+          "f1-score": 0.9032258064516129,
+          "support": 47.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.7777777777777778,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7777777777777778,
+          "support": 9.0
+        },
+        "accuracy": 0.8388888888888889,
+        "macro avg": {
+          "precision": 0.6965654746591203,
+          "recall": 0.723778775716682,
+          "f1-score": 0.7070485899687937,
+          "support": 180.0
+        },
+        "weighted avg": {
+          "precision": 0.8382787790577646,
+          "recall": 0.8388888888888889,
+          "f1-score": 0.837232672209469,
+          "support": 180.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          26,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          9,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          42,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    "international_test": {
+      "rows": 1433,
+      "accuracy": 0.8569434752267969,
+      "macro_f1": 0.8297443201762691,
+      "represented_labels": [
+        "Agriculture & Food Production",
+        "Construction & Real Estate",
+        "Education & Training",
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Healthcare & Life Sciences",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Professional & Business Services",
+        "Retail & E-commerce",
+        "Technology & Software",
+        "Transport & Logistics"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8620689655172413,
+          "f1-score": 0.9090909090909091,
+          "support": 29.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.8148148148148148,
+          "recall": 0.6111111111111112,
+          "f1-score": 0.6984126984126984,
+          "support": 36.0
+        },
+        "Education & Training": {
+          "precision": 0.8611111111111112,
+          "recall": 0.9117647058823529,
+          "f1-score": 0.8857142857142857,
+          "support": 34.0
+        },
+        "Energy & Resources": {
+          "precision": 0.7790697674418605,
+          "recall": 0.8701298701298701,
+          "f1-score": 0.8220858895705522,
+          "support": 77.0
+        },
+        "Financial Services": {
+          "precision": 0.9225806451612903,
+          "recall": 0.910828025477707,
+          "f1-score": 0.9166666666666666,
+          "support": 157.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.9113924050632911,
+          "recall": 0.8674698795180723,
+          "f1-score": 0.8888888888888888,
+          "support": 83.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.7096774193548387,
+          "recall": 0.6470588235294118,
+          "f1-score": 0.676923076923077,
+          "support": 34.0
+        },
+        "Manufacturing": {
+          "precision": 0.8441558441558441,
+          "recall": 0.8524590163934426,
+          "f1-score": 0.8482871125611745,
+          "support": 305.0
+        },
+        "Media & Entertainment": {
+          "precision": 0.8518518518518519,
+          "recall": 0.8914728682170543,
+          "f1-score": 0.8712121212121212,
+          "support": 129.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7407407407407407,
+          "f1-score": 0.7017543859649122,
+          "support": 27.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.8271604938271605,
+          "recall": 0.8758169934640523,
+          "f1-score": 0.8507936507936508,
+          "support": 153.0
+        },
+        "Technology & Software": {
+          "precision": 0.9007352941176471,
+          "recall": 0.8687943262411347,
+          "f1-score": 0.8844765342960289,
+          "support": 282.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.8372093023255814,
+          "recall": 0.8275862068965517,
+          "f1-score": 0.8323699421965318,
+          "support": 87.0
+        },
+        "accuracy": 0.8569434752267969,
+        "macro avg": {
+          "precision": 0.8375356982638784,
+          "recall": 0.825946271778365,
+          "f1-score": 0.8297443201762691,
+          "support": 1433.0
+        },
+        "weighted avg": {
+          "precision": 0.8582417312720648,
+          "recall": 0.8569434752267969,
+          "f1-score": 0.85673588233086,
+          "support": 1433.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          3,
+          1,
+          0,
+          0,
+          3,
+          0,
+          1,
+          4,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          31,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          67,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          143,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          72,
+          0,
+          3,
+          0,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          1,
+          0,
+          22,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          5,
+          1,
+          2,
+          4,
+          260,
+          3,
+          3,
+          13,
+          6,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          115,
+          4,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          1,
+          1,
+          20,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          0,
+          8,
+          4,
+          0,
+          134,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          2,
+          1,
+          3,
+          12,
+          10,
+          2,
+          3,
+          245,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          10,
+          0,
+          0,
+          0,
+          1,
+          72
+        ]
+      ]
+    },
+    "no_exact_native_label_test": {
+      "rows": 1416,
+      "accuracy": 0.8396892655367232,
+      "macro_f1": 0.7994640668890364,
+      "represented_labels": [
+        "Agriculture & Food Production",
+        "Construction & Real Estate",
+        "Education & Training",
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Healthcare & Life Sciences",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Professional & Business Services",
+        "Retail & E-commerce",
+        "Technology & Software",
+        "Transport & Logistics"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.9583333333333334,
+          "recall": 0.8214285714285714,
+          "f1-score": 0.8846153846153846,
+          "support": 28.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5172413793103449,
+          "f1-score": 0.6,
+          "support": 29.0
+        },
+        "Education & Training": {
+          "precision": 0.8055555555555556,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8285714285714286,
+          "support": 34.0
+        },
+        "Energy & Resources": {
+          "precision": 0.7469879518072289,
+          "recall": 0.8378378378378378,
+          "f1-score": 0.7898089171974523,
+          "support": 74.0
+        },
+        "Financial Services": {
+          "precision": 0.9084507042253521,
+          "recall": 0.8775510204081632,
+          "f1-score": 0.8927335640138409,
+          "support": 147.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.8918918918918919,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8741721854304636,
+          "support": 77.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.7142857142857143,
+          "recall": 0.6578947368421053,
+          "f1-score": 0.684931506849315,
+          "support": 38.0
+        },
+        "Manufacturing": {
+          "precision": 0.8414634146341463,
+          "recall": 0.8492307692307692,
+          "f1-score": 0.8453292496171516,
+          "support": 325.0
+        },
+        "Media & Entertainment": {
+          "precision": 0.825,
+          "recall": 0.8761061946902655,
+          "f1-score": 0.8497854077253219,
+          "support": 113.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.5714285714285714,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.64,
+          "support": 22.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.7887323943661971,
+          "recall": 0.835820895522388,
+          "f1-score": 0.8115942028985508,
+          "support": 134.0
+        },
+        "Technology & Software": {
+          "precision": 0.8996655518394648,
+          "recall": 0.864951768488746,
+          "f1-score": 0.8819672131147541,
+          "support": 311.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.8095238095238095,
+          "recall": 0.8095238095238095,
+          "f1-score": 0.8095238095238095,
+          "support": 84.0
+        },
+        "accuracy": 0.8396892655367232,
+        "macro avg": {
+          "precision": 0.8058157390136139,
+          "recall": 0.7988418264745518,
+          "f1-score": 0.7994640668890364,
+          "support": 1416.0
+        },
+        "weighted avg": {
+          "precision": 0.842042774367636,
+          "recall": 0.8396892655367232,
+          "f1-score": 0.8398588928865504,
+          "support": 1416.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          4,
+          1,
+          0,
+          0,
+          3,
+          0,
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          29,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          62,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          129,
+          0,
+          0,
+          2,
+          1,
+          0,
+          1,
+          7,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          66,
+          0,
+          3,
+          0,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          1,
+          0,
+          25,
+          2,
+          1,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          1,
+          5,
+          1,
+          2,
+          5,
+          276,
+          4,
+          3,
+          14,
+          5,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0,
+          2,
+          99,
+          4,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          16,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1,
+          2,
+          0,
+          9,
+          4,
+          0,
+          112,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          2,
+          1,
+          3,
+          12,
+          10,
+          4,
+          5,
+          269,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          11,
+          0,
+          0,
+          0,
+          1,
+          68
+        ]
+      ]
+    },
+    "train_rows": 4838,
+    "test_rows": 1613,
+    "labels": [
+      "Agriculture & Food Production",
+      "Construction & Real Estate",
+      "Education & Training",
+      "Energy & Resources",
+      "Financial Services",
+      "Food & Hospitality",
+      "Healthcare & Life Sciences",
+      "Manufacturing",
+      "Media & Entertainment",
+      "Professional & Business Services",
+      "Retail & E-commerce",
+      "Technology & Software",
+      "Transport & Logistics"
+    ],
+    "sklearn_version": "1.8.0",
+    "artifact_status": "experimental; do not deploy",
+    "external_startup_validation": {
+      "rows": 28,
+      "accuracy": 0.6785714285714286,
+      "macro_f1": 0.6765615337043908,
+      "represented_labels": [
+        "Energy & Resources",
+        "Financial Services",
+        "Food & Hospitality",
+        "Manufacturing",
+        "Media & Entertainment",
+        "Retail & E-commerce",
+        "Technology & Software"
+      ],
+      "report": {
+        "Agriculture & Food Production": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Construction & Real Estate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Education & Training": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Energy & Resources": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "Financial Services": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "Food & Hospitality": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "Healthcare & Life Sciences": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Manufacturing": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1-score": 0.5454545454545454,
+          "support": 4.0
+        },
+        "Media & Entertainment": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 4.0
+        },
+        "Professional & Business Services": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Retail & E-commerce": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "Technology & Software": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "Transport & Logistics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "accuracy": 0.6785714285714286,
+        "macro avg": {
+          "precision": 0.3868131868131868,
+          "recall": 0.36538461538461536,
+          "f1-score": 0.3643023643023643,
+          "support": 28.0
+        },
+        "weighted avg": {
+          "precision": 0.7183673469387755,
+          "recall": 0.6785714285714286,
+          "f1-score": 0.6765615337043908,
+          "support": 28.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "note": "Small prior assistant-authored challenge set, not independent real founder data; only seven classes represented."
+    },
+    "provisional_gate": {
+      "checks": {
+        "macro_f1": true,
+        "baseline_gain": true,
+        "per_class_f1": true,
+        "per_class_support": true
+      },
+      "passed": true,
+      "production_approved": false
+    },
+    "model_sha256": "a137a569885f8a89395c809efe10dd7d88b6de4afc8ff154633e2b439a468150"
+  }
+}

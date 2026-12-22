@@ -1,0 +1,4 @@
+# Install torch==2.8.0+cpu separately from the official CPU wheel index.
+transformers==4.57.1
+safetensors==0.8.0
+requests==2.34.2
