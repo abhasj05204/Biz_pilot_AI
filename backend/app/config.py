@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     rag_retrieval_mode: Literal['lexical', 'dense', 'hybrid'] = 'lexical'
     rag_embedding_model_path: str | None = None
     rag_manifest: str | None = None
+    rag_index_path: str | None = None
     llm_model: str | None = None
     llm_api_key: SecretStr | None = None
 

@@ -5,6 +5,15 @@ on:
     branches: [develop]
     paths:
       - '.github/workflows/semantic-benchmark.yml'
+      - 'backend/app/dense_retrieval.py'
+      - 'backend/app/vector_snapshot.py'
+      - 'backend/app/phase4_benchmark.py'
+      - 'backend/app/retrieval.py'
+      - 'backend/requirements-embeddings.txt'
+      - 'rag/embedding_model_registry.json'
+      - 'rag/fetch_embedding_model.py'
+      - 'rag/knowledge/**'
+      - 'rag/evaluation/phase4_cases.json'
 permissions:
   contents: read
 jobs:
@@ -13,43 +22,41 @@ jobs:
     timeout-minutes: 25
     env:
       HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.12'
       - name: Install CPU dependencies
         run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r backend/requirements-embeddings.txt
-      - name: Fetch candidate public model and record resolved revision
+      - name: Acquire exact reviewed public model
         run: |
-          python - <<'PY'
-          from huggingface_hub import HfApi, snapshot_download
-          from pathlib import Path
-          import json
-          repo = 'sentence-transformers/all-MiniLM-L6-v2'
-          info = HfApi().model_info(repo)
-          revision = info.sha
-          if not revision:
-              raise RuntimeError('Missing model revision')
-          snapshot_download(repo_id=repo, revision=revision, local_dir='embedding-model', allow_patterns=['*.json','*.txt','*.safetensors','*.model','README.md'])
-          Path('backend/model-provenance.json').write_text(json.dumps({'repository':repo,'revision':revision},indent=2))
-          PY
+          python rag/fetch_embedding_model.py "${RUNNER_TEMP}/embedding-model"
+          cp rag/embedding_model_registry.json backend/model-provenance.json
       - name: Evaluate retrieval modes
         working-directory: backend
         run: |
           set -euo pipefail
           for mode in lexical dense hybrid; do
             for k in 1 3 5; do
-              python -m app.evaluate_retrieval ../rag/knowledge/manifest.json ../rag/evaluation/topic_cases.json --mode "$mode" --model-path ../embedding-model --k "$k" | tee "$mode-k${k}.json"
+              python -m app.evaluate_retrieval ../rag/knowledge/manifest.json ../rag/evaluation/topic_cases.json --mode "$mode" --model-path "$RUNNER_TEMP/embedding-model" --k "$k" | tee "$mode-k${k}.json"
             done
           done
+          OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+            python -m app.phase4_benchmark ../rag/knowledge/manifest.json ../rag/evaluation/phase4_cases.json \
+            --model-path "$RUNNER_TEMP/embedding-model" --index-path "$RUNNER_TEMP/phase4.sqlite3" \
+            --output phase4-runtime-results.json
           python -m pip freeze > benchmark-dependencies.txt
       - uses: actions/upload-artifact@v4
         with:
           name: semantic-benchmark
           path: |
             backend/*-k*.json
+            backend/phase4-runtime-results.json
             backend/model-provenance.json
             backend/benchmark-dependencies.txt

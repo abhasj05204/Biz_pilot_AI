@@ -10,6 +10,7 @@ class Document:
     title: str
     url: str
     text: str
+    scope: str = ""
 
 @dataclass(frozen=True)
 class Chunk:
@@ -18,6 +19,7 @@ class Chunk:
     url: str
     offset: int
     text: str
+    scope: str = ""
 
 def chunk_document(doc: Document, size: int = 180, overlap: int = 30) -> list[Chunk]:
     if not 0 <= overlap < size:
@@ -25,7 +27,7 @@ def chunk_document(doc: Document, size: int = 180, overlap: int = 30) -> list[Ch
     words = doc.text.split()
     chunks = []
     for start in range(0,len(words),size-overlap):
-        chunks.append(Chunk(doc.source_id,doc.title,doc.url,start,' '.join(words[start:start+size])))
+        chunks.append(Chunk(doc.source_id,doc.title,doc.url,start,' '.join(words[start:start+size]),doc.scope))
         if start+size >= len(words):
             break
     return chunks

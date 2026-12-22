@@ -1,0 +1,216 @@
+{
+  "label_provenance": "Assistant-authored after source review and frozen before evaluation; not independent or exhaustive. Negative cases require data absent from the corpus.",
+  "cases": [
+    {
+      "id": "Q01",
+      "query": "A neighborhood repair shop is considering serving apartment complexes rather than walk-ins. How should it determine whether this is an attractive initial segment?",
+      "relevant_source_ids": [
+        "evidence-sba-market",
+        "bizpilot-competitive-position"
+      ]
+    },
+    {
+      "id": "Q02",
+      "query": "We have positive gross margins on individual deliveries but rent and salaried staff eat everything. What monthly volume would cover the fixed commitments?",
+      "relevant_source_ids": [
+        "evidence-sba-breakeven",
+        "bizpilot-unit-economics"
+      ]
+    },
+    {
+      "id": "Q03",
+      "query": "I have to pay the equipment vendor before I receive any client payments. How should I estimate the money needed before opening?",
+      "relevant_source_ids": [
+        "evidence-sba-startup-cost",
+        "bizpilot-unit-economics"
+      ]
+    },
+    {
+      "id": "Q04",
+      "query": "A paid ad got lots of visitors and very few customers. What should our next acquisition experiment measure?",
+      "relevant_source_ids": [
+        "evidence-sba-sales",
+        "bizpilot-market-entry"
+      ]
+    },
+    {
+      "id": "Q05",
+      "query": "Our first branch is profitable. What evidence would justify opening another branch in a different town?",
+      "relevant_source_ids": [
+        "evidence-sba-expansion",
+        "bizpilot-scale"
+      ]
+    },
+    {
+      "id": "Q06",
+      "query": "My team sees all problems through the lens of the technology we know. How can we uncover overlooked business opportunities?",
+      "relevant_source_ids": [
+        "evidence-shepherd-opportunity"
+      ]
+    },
+    {
+      "id": "Q07",
+      "query": "We built for the owner but workers refuse to use it. How can we involve people affected by the workflow in reshaping the idea?",
+      "relevant_source_ids": [
+        "evidence-shepherd-community",
+        "bizpilot-customer-validation"
+      ]
+    },
+    {
+      "id": "Q08",
+      "query": "Should we write every feature before finding out if anyone cares, or use a manually delivered version to decide whether to change direction?",
+      "relevant_source_ids": [
+        "evidence-shepherd-lean",
+        "bizpilot-customer-validation"
+      ]
+    },
+    {
+      "id": "Q09",
+      "query": "Two cofounders are doing everything and critical responsibilities overlap. What should we organize before hiring?",
+      "relevant_source_ids": [
+        "evidence-shepherd-management"
+      ]
+    },
+    {
+      "id": "Q10",
+      "query": "When we double our delivery team the quality slips. How should we transfer what the first crew knows to the new crew?",
+      "relevant_source_ids": [
+        "evidence-shepherd-scaling",
+        "bizpilot-scale"
+      ]
+    },
+    {
+      "id": "Q11",
+      "query": "A ransomware incident could halt our booking business. What should we inventory and rehearse before disruptions occur?",
+      "relevant_source_ids": [
+        "evidence-nist-cyber",
+        "bizpilot-operations-risk"
+      ]
+    },
+    {
+      "id": "Q12",
+      "query": "Our registration form asks for a lot of personal attributes which we rarely use. How can we reduce unnecessary exposure?",
+      "relevant_source_ids": [
+        "evidence-ftc-data"
+      ]
+    },
+    {
+      "id": "Q13",
+      "query": "My monthly meal box idea has perishable inputs and missed orders. What operating risks should I validate?",
+      "relevant_source_ids": [
+        "bizpilot-food-service"
+      ]
+    },
+    {
+      "id": "Q14",
+      "query": "Our online store has damaged returned items, courier charges and stock sitting unsold. Which cost categories matter?",
+      "relevant_source_ids": [
+        "bizpilot-retail-commerce"
+      ]
+    },
+    {
+      "id": "Q15",
+      "query": "An API product has lots of signups but quickly loses paying accounts. Which lifecycle measures are relevant?",
+      "relevant_source_ids": [
+        "bizpilot-software-service"
+      ]
+    },
+    {
+      "id": "Q16",
+      "query": "An agency wants monthly recurring contracts instead of hourly projects. How should it assess staff capacity?",
+      "relevant_source_ids": [
+        "bizpilot-business-services"
+      ]
+    },
+    {
+      "id": "Q17",
+      "query": "Neither sellers nor buyers show up because the other group is missing. How can a two-sided platform begin?",
+      "relevant_source_ids": [
+        "bizpilot-marketplace"
+      ]
+    },
+    {
+      "id": "Q18",
+      "query": "A tutoring service wants to demonstrate student progress before a school commits to a rollout. What should the small test measure?",
+      "relevant_source_ids": [
+        "bizpilot-learning"
+      ]
+    },
+    {
+      "id": "Q19",
+      "query": "A clinic scheduling tool has to fit reception and clinician operations without risky data collection. How should we investigate?",
+      "relevant_source_ids": [
+        "bizpilot-clinic"
+      ]
+    },
+    {
+      "id": "Q20",
+      "query": "We sell cartons to retailers and wait weeks for payment while paying suppliers upfront. What constraint should determine growth?",
+      "relevant_source_ids": [
+        "bizpilot-wholesale"
+      ]
+    },
+    {
+      "id": "Q21",
+      "query": "Buyers express interest but keep declining the actual quote. How can we compare alternative price structures without guessing?",
+      "relevant_source_ids": [
+        "bizpilot-pricing",
+        "evidence-shepherd-lean"
+      ]
+    },
+    {
+      "id": "Q22",
+      "query": "A founder wants to compare a direct competitor to an improvised substitute. What dimensions should the research capture?",
+      "relevant_source_ids": [
+        "bizpilot-competitive-position",
+        "evidence-sba-market"
+      ]
+    },
+    {
+      "id": "Q23",
+      "query": "We are doing too many launch actions at once and cannot tell why orders change. How can we run a more measurable campaign?",
+      "relevant_source_ids": [
+        "evidence-sba-sales",
+        "bizpilot-market-entry"
+      ]
+    },
+    {
+      "id": "Q24",
+      "query": "Our service has problems when the operator is absent. How can we avoid relying on just one person for execution?",
+      "relevant_source_ids": [
+        "evidence-shepherd-scaling",
+        "evidence-shepherd-management"
+      ]
+    },
+    {
+      "id": "U01",
+      "query": "What was the exact quarterly revenue of a specific private cafe in Satna in 2025?",
+      "relevant_source_ids": []
+    },
+    {
+      "id": "U02",
+      "query": "What is the current rupee exchange rate against the euro?",
+      "relevant_source_ids": []
+    },
+    {
+      "id": "U03",
+      "query": "Which statute requires a specific tax filing for this company in India today?",
+      "relevant_source_ids": []
+    },
+    {
+      "id": "U04",
+      "query": "Who won the world chess championship in 2013?",
+      "relevant_source_ids": []
+    },
+    {
+      "id": "U05",
+      "query": "How do I repair a damaged bicycle derailleur?",
+      "relevant_source_ids": []
+    },
+    {
+      "id": "U06",
+      "query": "Give the exact number of households willing to buy a new untested product in Pune.",
+      "relevant_source_ids": []
+    }
+  ]
+}

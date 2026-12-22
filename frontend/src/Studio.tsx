@@ -991,8 +991,9 @@ function Results({
               </small>
               <h3>{e.title}</h3>
               <p>{e.excerpt}</p>
+              {e.scope && <p><small>{e.scope}</small></p>}
               <small>
-                {e.url} · {e.source_id}
+                <a href={e.url} target="_blank" rel="noreferrer">Source</a> · {e.source_id}
               </small>
             </article>
           ))}

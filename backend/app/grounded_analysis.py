@@ -2,7 +2,7 @@
 from typing import Protocol
 from pydantic import BaseModel, Field
 from .intelligence import AnalysisInput, BusinessAnalysis
-from .rag_context import build_context, validate_citations
+from .rag_context import build_context, validate_citations, retrieve_plan_hits
 from .retrieval import Chunk
 
 class GroundedAnalysis(BaseModel):
@@ -16,6 +16,7 @@ class EvidenceItem(BaseModel):
     url: str
     word_offset: int
     excerpt: str
+    scope: str = ""
 
 class GroundedResponse(GroundedAnalysis):
     evidence: list[EvidenceItem]
@@ -27,7 +28,11 @@ class SearchIndex(Protocol):
     def search(self, query: str, k: int = 5) -> list[tuple[Chunk,float]]: ...
 
 def analyze_with_retrieval(request: AnalysisInput, index: SearchIndex, provider: GroundedProvider):
-    evidence = build_context(index.search(request.idea + ' ' + request.geography))
+    evidence = build_context(retrieve_plan_hits(index, request.idea, request.geography))
+    if not evidence:
+        raise ValueError('No reviewed evidence available')
     result = provider.analyze_grounded(request,evidence)
     validate_citations(result.citations,evidence)
+    if not result.citations:
+        raise ValueError('Grounded response must cite retrieved evidence')
     return {'analysis':result.analysis,'citations':result.citations,'evidence':evidence}

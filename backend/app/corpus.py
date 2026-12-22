@@ -14,6 +14,8 @@ def load_corpus(manifest: Path, *, allow_private_evaluation: bool = False):
     for item in data['documents']:
         if item.get('approved_for_use') is not True or not item.get('license'):
             raise ValueError('Document must have reviewed permission')
+        if not allow_private_evaluation and (item.get('release_approved') is False or item.get('approved_for_external_provider') is False):
+            raise ValueError('Source is not approved for runtime use')
         source = item['source_id']
         if not source or source in seen:
             raise ValueError('Missing or duplicate source ID')
@@ -32,7 +34,10 @@ def load_corpus(manifest: Path, *, allow_private_evaluation: bool = False):
         body = data_bytes.decode('utf-8')
         if not body.strip():
             raise ValueError('Empty document')
-        yield Document(source,item['title'],item['url'],body)
+        scope = item.get('scope','')
+        if not isinstance(scope,str) or len(scope)>2000:
+            raise ValueError('Invalid source scope')
+        yield Document(source,item['title'],item['url'],body,scope)
 
 def ingest(manifest, index):
     documents = list(load_corpus(manifest))

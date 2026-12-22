@@ -25,7 +25,7 @@ export type Analysis = {
  launch_steps: {action:string; channel:string; success_metric:string}[];
  validation_questions:string[];
 };
-export type Grounded = {analysis:Analysis; citations:string[]; evidence:{evidence_id:string; source_id:string; word_offset:number; title:string; url:string; excerpt:string}[]};
+export type Grounded = {analysis:Analysis; citations:string[]; evidence:{evidence_id:string; source_id:string; word_offset:number; title:string; url:string; excerpt:string; scope?:string}[]};
 export type Candidate = {model:string; score:number; reasons:string[]};
 export type Month = {month:number; units:number; revenue:string; variable_cost:string; fixed_cost:string; operating_cash_flow:string; closing_cash:string};
 export type Scenario = {name:string; break_even_units:number|null; first_negative_cash_month:number|null; projection:{months:Month[]; total_revenue:string; total_operating_cash_flow:string; closing_cash:string}};
