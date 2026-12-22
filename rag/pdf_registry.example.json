@@ -8,7 +8,11 @@
       "license": "CC-BY-SA-4.0",
       "sha256": "",
       "review_note": "Pending publisher verification and third-party content review",
-      "approved": false
+      "approved": false,
+      "rights_url": "",
+      "scope": "",
+      "reviewed_at": "",
+      "approved_pages": []
     }
   ]
 }

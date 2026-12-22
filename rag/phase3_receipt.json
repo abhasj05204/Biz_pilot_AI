@@ -1,0 +1,19 @@
+{
+  "documents": 5,
+  "source_pages": 101,
+  "accepted_pages": 24,
+  "excluded_pages": 77,
+  "words": 5613,
+  "manifest_sha256": "6271fbe41d0e1800a0d6ee4ddc1c6fe630473be180623bb54949c98ecbe5cbdc",
+  "pages_per_source": {
+    "sba-guide.pdf": 3,
+    "sba-startup.pdf": 1,
+    "sba-marketing.pdf": 3,
+    "nist-csf.pdf": 7,
+    "ftc-privacy.pdf": 10
+  },
+  "extractor": "pypdf 7.4.2",
+  "chunk_count": 44,
+  "chunk_size_words": 180,
+  "chunk_overlap_words": 30
+}

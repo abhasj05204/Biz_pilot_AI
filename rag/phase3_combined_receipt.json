@@ -1,0 +1,32 @@
+{
+  "documents": 6,
+  "source_pages": 243,
+  "accepted_pages": 96,
+  "excluded_pages": 147,
+  "words": 31403,
+  "manifest_sha256": "1b2055edad7ee12cd86490d81bae640bc99f9cb994c6dde477e3735119a04be6",
+  "pages_per_source": {
+    "sba-guide.pdf": 3,
+    "sba-startup.pdf": 1,
+    "sba-marketing.pdf": 3,
+    "nist-csf.pdf": 7,
+    "ftc-privacy.pdf": 10,
+    "7de38bbf286b480a3c5fe36a05c76a7fb6d82d07ec523b39681bc30dc591fb93.pdf": 72
+  },
+  "extractor": "pypdf 7.4.2",
+  "chunk_count": 248,
+  "chunk_size_words": 180,
+  "chunk_overlap_words": 30,
+  "upload_pdf_members": 34,
+  "upload_unique_pdfs": 32,
+  "upload_unique_pdf_pages": 9675,
+  "upload_decisions": {
+    "held_unverified": 9,
+    "approved_private_review": 1,
+    "held_restricted": 12,
+    "held_noncommercial": 7,
+    "held_edition_terms": 1,
+    "held_underlying_rights": 2
+  },
+  "runtime_refuses_private_manifest": true
+}

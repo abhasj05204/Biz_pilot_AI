@@ -5,9 +5,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 from .retrieval import Document, chunk_document
 
-def load_corpus(manifest: Path):
+def load_corpus(manifest: Path, *, allow_private_evaluation: bool = False):
     root = manifest.parent.resolve()
     data = json.loads(manifest.read_text(encoding='utf-8'))
+    if data.get('purpose') == 'private_evaluation' and not allow_private_evaluation:
+        raise ValueError('Private evaluation corpus is not approved for runtime use')
     seen = set()
     for item in data['documents']:
         if item.get('approved_for_use') is not True or not item.get('license'):
