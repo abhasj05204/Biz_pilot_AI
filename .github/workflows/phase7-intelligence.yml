@@ -1,0 +1,26 @@
+name: Phase 7 intelligence quality
+on:
+  pull_request:
+    paths:
+      - 'llm/phase7_*.py'
+      - 'llm/test_phase7_*.py'
+      - 'llm/results/phase7_*.json'
+      - 'backend/app/**'
+      - 'rag/knowledge/**'
+      - '.github/workflows/phase7-intelligence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pydantic>=2.8,<3'
+      - run: PYTHONPATH=backend python -c 'from app.finance import FinancialInputs; from app.scenarios import ScenarioInput; from app.strategy import StrategyInput'
+      - run: python -m unittest discover -s llm -p 'test_phase7_*.py' -v
+      - run: python llm/phase7_intelligence_cases.py "${RUNNER_TEMP}/phase7-candidates"
+      - run: python llm/phase7_rag_eval.py
