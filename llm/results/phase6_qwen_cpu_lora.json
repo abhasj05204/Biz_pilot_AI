@@ -1,0 +1,349 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cpu",
+  "dtype": "torch.bfloat16",
+  "base_plus_adapter_parameters": 494530432,
+  "trainable_parameters": 497664,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "trainable_layers": 6,
+  "target_modules": [
+    "q_proj",
+    "v_proj",
+    "o_proj",
+    "down_proj"
+  ],
+  "epoch_cap": 6,
+  "patience": 2,
+  "completed_epochs": 6,
+  "best_epoch": 6,
+  "optimizer_steps": 330,
+  "learning_rate": 0.0002,
+  "dataset_counts": {
+    "train": {
+      "examples": 316,
+      "task_examples": {
+        "book": 96,
+        "industry": 156,
+        "strategy": 64
+      },
+      "target_tokens": 12056,
+      "india_company_examples": 51
+    },
+    "validation": {
+      "examples": 67,
+      "task_examples": {
+        "book": 12,
+        "industry": 39,
+        "strategy": 16
+      },
+      "target_tokens": 1776,
+      "india_company_examples": 13
+    },
+    "test": {
+      "examples": 75,
+      "task_examples": {
+        "book": 12,
+        "industry": 39,
+        "strategy": 24
+      },
+      "target_tokens": 2348,
+      "india_company_examples": 13
+    }
+  },
+  "baseline_validation": {
+    "book": {
+      "loss": 3.5591496204843325,
+      "perplexity": 35.13330779299662,
+      "target_tokens": 980
+    },
+    "industry": {
+      "loss": 0.5403622461596566,
+      "perplexity": 1.716628591683392,
+      "target_tokens": 213
+    },
+    "strategy": {
+      "loss": 3.8584771986482074,
+      "perplexity": 47.393126073971146,
+      "target_tokens": 583
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 55,
+      "training_loss": {
+        "industry": 0.34509598813566245,
+        "book": 3.4521057582185866,
+        "strategy": 3.6499296557419942
+      },
+      "training_target_tokens": {
+        "industry": 852,
+        "book": 2935,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.459845314220506,
+          "perplexity": 31.812055261488137,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.2079909385090143,
+          "perplexity": 1.231202012972378,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 3.1274236728969202,
+          "perplexity": 22.815124536417894,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 2.2650866418754805
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 110,
+      "training_loss": {
+        "industry": 0.22895537162890456,
+        "book": 3.3160518411887456,
+        "strategy": 3.0861649592685585
+      },
+      "training_target_tokens": {
+        "industry": 852,
+        "book": 2932,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.364931938599567,
+          "perplexity": 28.93152811171814,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.14852916270914213,
+          "perplexity": 1.1601266297165795,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 2.8247546937003554,
+          "perplexity": 16.85680939732971,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 2.112738598336355
+    },
+    {
+      "epoch": 3,
+      "optimizer_steps": 165,
+      "training_loss": {
+        "industry": 0.17049323310944395,
+        "book": 3.236187519109006,
+        "strategy": 2.8502308068530047
+      },
+      "training_target_tokens": {
+        "industry": 852,
+        "book": 2846,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.286541135943666,
+          "perplexity": 26.750178225187867,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.10450436870956645,
+          "perplexity": 1.1101602438233003,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 2.6813011283939945,
+          "perplexity": 14.604082726061526,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 2.0241155443490757
+    },
+    {
+      "epoch": 4,
+      "optimizer_steps": 220,
+      "training_loss": {
+        "industry": 0.12505360264680895,
+        "book": 3.170331048965454,
+        "strategy": 2.678930827385448
+      },
+      "training_target_tokens": {
+        "industry": 852,
+        "book": 2935,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.2368538331012338,
+          "perplexity": 25.453514635827297,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.09836678841794042,
+          "perplexity": 1.103367413285433,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 2.59945434935097,
+          "perplexity": 13.456393541550558,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 1.9782249902900482
+    },
+    {
+      "epoch": 5,
+      "optimizer_steps": 275,
+      "training_loss": {
+        "book": 3.106906179516572,
+        "industry": 0.0833758989375242,
+        "strategy": 2.5410453496042478
+      },
+      "training_target_tokens": {
+        "book": 2932,
+        "industry": 852,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.217852534080038,
+          "perplexity": 24.974430814882904,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.1039451085896769,
+          "perplexity": 1.1095395490533366,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 2.5433227157102034,
+          "perplexity": 12.721871984928663,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 1.955040119459973
+    },
+    {
+      "epoch": 6,
+      "optimizer_steps": 330,
+      "training_loss": {
+        "industry": 0.05125067062116285,
+        "book": 3.0743614456976958,
+        "strategy": 2.410104029535625
+      },
+      "training_target_tokens": {
+        "industry": 852,
+        "book": 2846,
+        "strategy": 2491
+      },
+      "validation": {
+        "book": {
+          "loss": 3.1858270508902415,
+          "perplexity": 24.18728425088681,
+          "target_tokens": 980
+        },
+        "industry": {
+          "loss": 0.11378145182041775,
+          "perplexity": 1.1205072133109608,
+          "target_tokens": 213
+        },
+        "strategy": {
+          "loss": 2.4966695868948516,
+          "perplexity": 12.14198871021106,
+          "target_tokens": 583
+        }
+      },
+      "selection_loss": 1.9320926965351701
+    }
+  ],
+  "baseline_test_loss": {
+    "book": {
+      "loss": 3.6258318424224854,
+      "perplexity": 37.5559508026556,
+      "target_tokens": 1140
+    },
+    "industry": {
+      "loss": 0.6065927930001361,
+      "perplexity": 1.83417133875323,
+      "target_tokens": 213
+    },
+    "strategy": {
+      "loss": 3.8678260043637835,
+      "perplexity": 47.838272754653644,
+      "target_tokens": 995
+    }
+  },
+  "adapter_test_loss": {
+    "book": {
+      "loss": 3.468877077102661,
+      "perplexity": 32.100675614740574,
+      "target_tokens": 1140
+    },
+    "industry": {
+      "loss": 0.2652724025674829,
+      "perplexity": 1.3037860820864469,
+      "target_tokens": 213
+    },
+    "strategy": {
+      "loss": 2.537191772940171,
+      "perplexity": 12.644113525761144,
+      "target_tokens": 995
+    }
+  },
+  "baseline_generation": {
+    "industry": {
+      "rows": 39,
+      "correct": 13,
+      "accuracy": 0.3333333333333333,
+      "india_rows": 13,
+      "india_correct": 4
+    },
+    "strategy": {
+      "rows": 24,
+      "schema_pass_count": 1,
+      "all_rubric_pass_count": 0,
+      "rubric_pass_rate": 0.0,
+      "field_hits": 0,
+      "field_total": 72,
+      "evaluation_note": "Original hypothetical scenarios; lexical field rubric + strict JSON + unsupported-number/guarantee proxy, not human-reviewed business decision accuracy."
+    }
+  },
+  "adapter_generation": {
+    "industry": {
+      "rows": 39,
+      "correct": 26,
+      "accuracy": 0.6666666666666666,
+      "india_rows": 13,
+      "india_correct": 10
+    },
+    "strategy": {
+      "rows": 24,
+      "schema_pass_count": 24,
+      "all_rubric_pass_count": 6,
+      "rubric_pass_rate": 0.25,
+      "field_hits": 41,
+      "field_total": 72,
+      "evaluation_note": "Original hypothetical scenarios; lexical field rubric + strict JSON + unsupported-number/guarantee proxy, not human-reviewed business decision accuracy."
+    }
+  },
+  "elapsed_seconds": 1044.36,
+  "torch_version": "2.8.0+cpu",
+  "transformers_version": "4.57.1",
+  "adapter_sha256": "606f2538a67a0ab1bf5c2be67b5cf5f8ae715ceff48f075b074271d20fb0870f",
+  "production_approved": false,
+  "limitations": [
+    "CPU LoRA, not QLoRA or a full-weight 1.5B+ run.",
+    "The real company industry data use heuristic mapped labels; founder advice quality requires independent review.",
+    "Grounded original scenario exercises are not observed business outcomes; lexical rubric is only a proxy.",
+    "Book windows are sampled from one verified open-access book; no held titles trained.",
+    "No production backend or deterministic finance tool was replaced."
+  ],
+  "data_release": "No individual company descriptions, raw book text, row-level predictions, training receipt or weights published."
+}

@@ -131,3 +131,39 @@ limits scope to the identified CC BY edition with verified page hashes and
 requires explicit authorization for the private GPU experiment. The user
 chooses whether to upload the resulting archive to their own Colab runtime.
 The reproduced bundle matched every record in the prepared handoff.
+
+
+## Measured CPU training and held-out evaluation
+
+Actual completed run: six epochs, 330 optimizer updates, 497,664 trainable
+adapter parameters. Epoch 6 was selected by combined validation loss.
+The private adapter passed all finite-value and hash checks. Validation
+industry loss reached a minimum at epoch 4 and rose slightly thereafter;
+the combined validation score continued improving. Extra epochs are not
+automatically better for every task.
+
+| Validation epoch | Book loss | Industry loss | Strategy loss |
+|---|---:|---:|---:|
+| Base | 3.559 | 0.540 | 3.858 |
+| 1 | 3.460 | 0.208 | 3.127 |
+| 2 | 3.365 | 0.149 | 2.825 |
+| 3 | 3.287 | 0.105 | 2.681 |
+| 4 | 3.237 | 0.098 | 2.599 |
+| 5 | 3.218 | 0.104 | 2.543 |
+| 6 | 3.186 | 0.114 | 2.497 |
+
+| Held-out metric | Pretrained base | Selected adapter |
+|---|---:|---:|
+| Industry exact-match | 13/39 (33.3%) | 26/39 (66.7%) |
+| India-linked industry exact-match | 4/13 (30.8%) | 10/13 (76.9%) |
+| Strategy JSON schema | 1/24 | 24/24 |
+| Strategy strict lexical rubric | 0/24 | 6/24 |
+| Book token loss | 3.626 | 3.469 |
+| Industry token loss | 0.607 | 0.265 |
+| Strategy token loss | 3.868 | 2.537 |
+
+These are limited, non-production metrics. They do not establish answer factuality,
+real-world business outcomes, expert approval, or general founder-advisor accuracy.
+The independent ML classifier and RAG pipeline remain unchanged; do not compare
+these 39-row generation scores directly to earlier classifier scores on a
+different test set. See the aggregate JSON for the exact counts and losses.
