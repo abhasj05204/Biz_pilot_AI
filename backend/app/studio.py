@@ -9,7 +9,7 @@ from .grounded_analysis import GroundedResponse
 from .intelligence import AnalysisInput, BusinessAnalysis
 from .llm import CompatibleProvider, ProviderError
 from .plans import Options, PlanInput, compose_plan
-from .rag_context import build_context, validate_citations
+from .rag_context import build_context, validate_citations, retrieve_plan_hits
 from .rag_service import load_index
 from .rate_limit import RateLimiter
 from .scenarios import ScenarioInput, compare_scenarios
@@ -104,8 +104,8 @@ def studio(b: Brief, request: Request):
     evidence, citations, mode = [], [], 'Local rules'
     try:
         index = load_index(settings.rag_manifest or str(DEFAULT), settings.rag_retrieval_mode,
-                           settings.rag_embedding_model_path)
-        evidence = build_context(index.search(f'{b.request.idea} {selected} pricing customer validation risk'))
+                           settings.rag_embedding_model_path, settings.rag_index_path)
+        evidence = build_context(retrieve_plan_hits(index,b.request.idea,selected))
     except (OSError, ValueError, TypeError, KeyError, ImportError):
         mode += ' · knowledge library unavailable'
     analysis = local(b, selected, cases[1])

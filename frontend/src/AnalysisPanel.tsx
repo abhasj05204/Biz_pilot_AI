@@ -17,6 +17,6 @@ export default function AnalysisPanel({onComplete}:{onComplete:(value:{request:A
  <h3>Risks</h3>{result.analysis.risks.map((r,i)=><article key={i}><h4>{r.category} · likelihood {r.likelihood} · impact {r.impact}</h4><p>{r.description}</p><p>Mitigation: {r.mitigation}</p></article>)}
  <h3>Go-to-market</h3><ol>{result.analysis.launch_steps.map((s,i)=><li key={i}>{s.action} — {s.channel}. Measure: {s.success_metric}</li>)}</ol>
  <h3>Validation questions</h3><ul>{result.analysis.validation_questions.map((q,i)=><li key={i}>{q}</li>)}</ul>
- <h3>Retrieved evidence</h3><p>Cited IDs: {result.citations.join(', ')||'None'}. Retrieval does not establish factual accuracy.</p>{result.evidence.map(e=><article key={e.evidence_id}><h4>{e.evidence_id} · {e.title}</h4><p>{e.excerpt}</p><small>{e.url}</small></article>)}</div>}
+ <h3>Retrieved evidence</h3><p>Cited IDs: {result.citations.join(', ')||'None'}. Retrieval does not establish factual accuracy.</p>{result.evidence.map(e=><article key={e.evidence_id}><h4>{e.evidence_id} · {e.title}</h4><p>{e.excerpt}</p>{e.scope&&<p><small>{e.scope}</small></p>}<small><a href={e.url} target="_blank" rel="noreferrer">Source</a></small></article>)}</div>}
  </section>;
 }

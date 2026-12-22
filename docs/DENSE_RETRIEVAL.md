@@ -3,3 +3,10 @@ SQLite persists normalized vectors and provenance; exact cosine search is intend
 
 ## Runtime integration
 Default lexical mode is unchanged. Install backend/requirements-embeddings.txt separately. Obtain a reviewed, revision-pinned local model directory; set BIZPILOT_RAG_RETRIEVAL_MODE=dense or hybrid and BIZPILOT_RAG_EMBEDDING_MODEL_PATH. CPU vectors are built in memory at first use; restart after changes. Hybrid uses reciprocal rank fusion with constant 60. Run python -m app.evaluate_retrieval MANIFEST CASES --mode lexical from backend, then repeat with dense/hybrid and --model-path. Cases use query and relevant_source_ids. Manifest hash alone does not fingerprint document contents. Real model benchmark pending.
+
+## Phase 4 implemented
+
+This initial prototype description is historical. The current implementation,
+pinned local model, optional persistent SQLite snapshot, measured real
+embedding retrieval results, clear data boundary and activation instructions
+are documented in [Phase 4 RAG](PHASE4_RAG.md).

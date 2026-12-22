@@ -1,0 +1,2820 @@
+{
+  "purpose": "runtime_corpus_evaluation",
+  "label_provenance": "Assistant-authored after source review and frozen before evaluation; not independent or exhaustive. Negative cases require data absent from the corpus.",
+  "corpus_sha256": "b019bfccf4f5b410b2ced534cb1df9850ca7cb24ecf0e7412751ff2e696c9841",
+  "manifest_sha256": "df28ce4152fd84cf36e5323ad6b44ff5f99b027699a148275e7e1636fa02a701",
+  "cases_sha256": "5138c85ab2de5ea061c36bced4c5b8d8e6a34a9f0ead6508ac9b996fdf4ece10",
+  "model_fingerprint": "96ab3cd391276cb159904c4d329318ae1f3330278a7fc0450256233cf8bb78db",
+  "documents": 28,
+  "chunks": 29,
+  "words": 2685,
+  "dimensions": 384,
+  "snapshot_reopen_verified": true,
+  "index_seconds": 1.0217944409998836,
+  "index_reopen_seconds": 0.006464318000098501,
+  "index_bytes": 241664,
+  "retrieval": {
+    "lexical": {
+      "answerable": 24,
+      "unanswerable": 6,
+      "metrics": {
+        "1": {
+          "hit_rate": 0.6666666666666666,
+          "recall": 0.4791666666666667,
+          "precision": 0.6666666666666666,
+          "mrr": 0.6666666666666666
+        },
+        "3": {
+          "hit_rate": 0.75,
+          "recall": 0.6041666666666666,
+          "precision": 0.3055555555555555,
+          "mrr": 0.7083333333333334
+        },
+        "5": {
+          "hit_rate": 0.8333333333333334,
+          "recall": 0.6875,
+          "precision": 0.20833333333333334,
+          "mrr": 0.7270833333333333
+        }
+      },
+      "unanswerable_with_positive_candidate": 6,
+      "unanswerable_with_any_candidate": 6,
+      "latency_ms_p50": 0.03416050003579585,
+      "latency_ms_p95": 0.10259100008624955,
+      "cases": [
+        {
+          "id": "Q01",
+          "relevant": [
+            "evidence-sba-market",
+            "bizpilot-competitive-position"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.20834112409045202,
+          "latency_ms": 0.3733240000656224
+        },
+        {
+          "id": "Q02",
+          "relevant": [
+            "evidence-sba-breakeven",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "bizpilot-unit-economics",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ]
+          ],
+          "top_score": 0.19837833888445455,
+          "latency_ms": 0.10259100008624955
+        },
+        {
+          "id": "Q03",
+          "relevant": [
+            "evidence-sba-startup-cost",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.15745925935670832,
+          "latency_ms": 0.04827299994758505
+        },
+        {
+          "id": "Q04",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.2755973534813352,
+          "latency_ms": 0.03526799991959706
+        },
+        {
+          "id": "Q05",
+          "relevant": [
+            "evidence-sba-expansion",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ]
+          ],
+          "top_score": 0.15471473968983795,
+          "latency_ms": 0.03677900008369761
+        },
+        {
+          "id": "Q06",
+          "relevant": [
+            "evidence-shepherd-opportunity"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ]
+          ],
+          "top_score": 0.2235646484615894,
+          "latency_ms": 0.20429999995030812
+        },
+        {
+          "id": "Q07",
+          "relevant": [
+            "evidence-shepherd-community",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ]
+          ],
+          "top_score": 0.28992944992552716,
+          "latency_ms": 0.05306799994286848
+        },
+        {
+          "id": "Q08",
+          "relevant": [
+            "evidence-shepherd-lean",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.25265731544238834,
+          "latency_ms": 0.039160999904197524
+        },
+        {
+          "id": "Q09",
+          "relevant": [
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.13574738460695376,
+          "latency_ms": 0.08352500003638852
+        },
+        {
+          "id": "Q10",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ]
+          ],
+          "top_score": 0.22769204350110936,
+          "latency_ms": 0.04511699989961926
+        },
+        {
+          "id": "Q11",
+          "relevant": [
+            "evidence-nist-cyber",
+            "bizpilot-operations-risk"
+          ],
+          "ranked": [
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.20629553632689673,
+          "latency_ms": 0.03358799995112349
+        },
+        {
+          "id": "Q12",
+          "relevant": [
+            "evidence-ftc-data"
+          ],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ]
+          ],
+          "top_score": 0.14002348458555425,
+          "latency_ms": 0.04162599998380756
+        },
+        {
+          "id": "Q13",
+          "relevant": [
+            "bizpilot-food-service"
+          ],
+          "ranked": [
+            [
+              "bizpilot-food-service",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              150
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.1818499444451065,
+          "latency_ms": 0.09309999995821272
+        },
+        {
+          "id": "Q14",
+          "relevant": [
+            "bizpilot-retail-commerce"
+          ],
+          "ranked": [
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "bizpilot-learning",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ]
+          ],
+          "top_score": 0.1838173222029006,
+          "latency_ms": 0.030932999834476504
+        },
+        {
+          "id": "Q15",
+          "relevant": [
+            "bizpilot-software-service"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-learning",
+              0
+            ]
+          ],
+          "top_score": 0.12121569816891256,
+          "latency_ms": 0.02913299999818264
+        },
+        {
+          "id": "Q16",
+          "relevant": [
+            "bizpilot-business-services"
+          ],
+          "ranked": [
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ]
+          ],
+          "top_score": 0.15422415207188744,
+          "latency_ms": 0.025515000061204773
+        },
+        {
+          "id": "Q17",
+          "relevant": [
+            "bizpilot-marketplace"
+          ],
+          "ranked": [
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.2082571541052466,
+          "latency_ms": 0.03786999991461926
+        },
+        {
+          "id": "Q18",
+          "relevant": [
+            "bizpilot-learning"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ]
+          ],
+          "top_score": 0.22920472247127333,
+          "latency_ms": 0.03433100005167944
+        },
+        {
+          "id": "Q19",
+          "relevant": [
+            "bizpilot-clinic"
+          ],
+          "ranked": [
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.22644716881892915,
+          "latency_ms": 0.03333400013616483
+        },
+        {
+          "id": "Q20",
+          "relevant": [
+            "bizpilot-wholesale"
+          ],
+          "ranked": [
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ]
+          ],
+          "top_score": 0.14472109021049884,
+          "latency_ms": 0.028362999955788837
+        },
+        {
+          "id": "Q21",
+          "relevant": [
+            "bizpilot-pricing",
+            "evidence-shepherd-lean"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ]
+          ],
+          "top_score": 0.1437074775089984,
+          "latency_ms": 0.028982000003452413
+        },
+        {
+          "id": "Q22",
+          "relevant": [
+            "bizpilot-competitive-position",
+            "evidence-sba-market"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.19918445491711145,
+          "latency_ms": 0.0304740001411119
+        },
+        {
+          "id": "Q23",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.18705900527850297,
+          "latency_ms": 0.03399000001991226
+        },
+        {
+          "id": "Q24",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ]
+          ],
+          "top_score": 0.14204840291659263,
+          "latency_ms": 0.03190200004610233
+        },
+        {
+          "id": "U01",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ]
+          ],
+          "top_score": 0.2037729532936316,
+          "latency_ms": 0.02714900006139942
+        },
+        {
+          "id": "U02",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ]
+          ],
+          "top_score": 0.18032607105823326,
+          "latency_ms": 0.0214050000977295
+        },
+        {
+          "id": "U03",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ]
+          ],
+          "top_score": 0.16413439247956696,
+          "latency_ms": 0.056276000123034464
+        },
+        {
+          "id": "U04",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.1773149743330282,
+          "latency_ms": 0.018309000097360695
+        },
+        {
+          "id": "U05",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.17586767823378174,
+          "latency_ms": 0.017902000081448932
+        },
+        {
+          "id": "U06",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ]
+          ],
+          "top_score": 0.25314744145421586,
+          "latency_ms": 0.02467600006639259
+        }
+      ]
+    },
+    "dense": {
+      "answerable": 24,
+      "unanswerable": 6,
+      "metrics": {
+        "1": {
+          "hit_rate": 0.625,
+          "recall": 0.4791666666666667,
+          "precision": 0.625,
+          "mrr": 0.625
+        },
+        "3": {
+          "hit_rate": 0.875,
+          "recall": 0.7083333333333334,
+          "precision": 0.3333333333333333,
+          "mrr": 0.7430555555555556
+        },
+        "5": {
+          "hit_rate": 0.9583333333333334,
+          "recall": 0.8125,
+          "precision": 0.23333333333333334,
+          "mrr": 0.7618055555555555
+        }
+      },
+      "unanswerable_with_positive_candidate": 6,
+      "unanswerable_with_any_candidate": 6,
+      "latency_ms_p50": 13.193110499969407,
+      "latency_ms_p95": 20.69586899983733,
+      "cases": [
+        {
+          "id": "Q01",
+          "relevant": [
+            "evidence-sba-market",
+            "bizpilot-competitive-position"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.4155082636750556,
+          "latency_ms": 17.256481000003987
+        },
+        {
+          "id": "Q02",
+          "relevant": [
+            "evidence-sba-breakeven",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "bizpilot-unit-economics",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ]
+          ],
+          "top_score": 0.4966095556206455,
+          "latency_ms": 15.072417000055793
+        },
+        {
+          "id": "Q03",
+          "relevant": [
+            "evidence-sba-startup-cost",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ]
+          ],
+          "top_score": 0.5228903351121862,
+          "latency_ms": 16.126787000075637
+        },
+        {
+          "id": "Q04",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.5842092214771704,
+          "latency_ms": 17.936838999958127
+        },
+        {
+          "id": "Q05",
+          "relevant": [
+            "evidence-sba-expansion",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-market-entry",
+              0
+            ]
+          ],
+          "top_score": 0.31773503937872793,
+          "latency_ms": 17.147277999811195
+        },
+        {
+          "id": "Q06",
+          "relevant": [
+            "evidence-shepherd-opportunity"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ]
+          ],
+          "top_score": 0.48113453000359385,
+          "latency_ms": 20.38013600008526
+        },
+        {
+          "id": "Q07",
+          "relevant": [
+            "evidence-shepherd-community",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ]
+          ],
+          "top_score": 0.4002053136313531,
+          "latency_ms": 19.508242000028986
+        },
+        {
+          "id": "Q08",
+          "relevant": [
+            "evidence-shepherd-lean",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ]
+          ],
+          "top_score": 0.3104946418877866,
+          "latency_ms": 20.69586899983733
+        },
+        {
+          "id": "Q09",
+          "relevant": [
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ]
+          ],
+          "top_score": 0.3640536302563865,
+          "latency_ms": 21.789487000205554
+        },
+        {
+          "id": "Q10",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ]
+          ],
+          "top_score": 0.29688518299028094,
+          "latency_ms": 16.072145999942222
+        },
+        {
+          "id": "Q11",
+          "relevant": [
+            "evidence-nist-cyber",
+            "bizpilot-operations-risk"
+          ],
+          "ranked": [
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              150
+            ]
+          ],
+          "top_score": 0.4428861395177224,
+          "latency_ms": 16.2117259999377
+        },
+        {
+          "id": "Q12",
+          "relevant": [
+            "evidence-ftc-data"
+          ],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ]
+          ],
+          "top_score": 0.43221429881322376,
+          "latency_ms": 13.31465900011608
+        },
+        {
+          "id": "Q13",
+          "relevant": [
+            "bizpilot-food-service"
+          ],
+          "ranked": [
+            [
+              "bizpilot-food-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              150
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.4851235882932957,
+          "latency_ms": 11.0142400001223
+        },
+        {
+          "id": "Q14",
+          "relevant": [
+            "bizpilot-retail-commerce"
+          ],
+          "ranked": [
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.5246998007075288,
+          "latency_ms": 14.043028000060076
+        },
+        {
+          "id": "Q15",
+          "relevant": [
+            "bizpilot-software-service"
+          ],
+          "ranked": [
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-food-service",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ]
+          ],
+          "top_score": 0.4287981710038876,
+          "latency_ms": 31.14604400002463
+        },
+        {
+          "id": "Q16",
+          "relevant": [
+            "bizpilot-business-services"
+          ],
+          "ranked": [
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.390755353619334,
+          "latency_ms": 12.876366999989841
+        },
+        {
+          "id": "Q17",
+          "relevant": [
+            "bizpilot-marketplace"
+          ],
+          "ranked": [
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ]
+          ],
+          "top_score": 0.6190469130437015,
+          "latency_ms": 12.980498000160878
+        },
+        {
+          "id": "Q18",
+          "relevant": [
+            "bizpilot-learning"
+          ],
+          "ranked": [
+            [
+              "bizpilot-learning",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.4626219388640541,
+          "latency_ms": 11.322474000053262
+        },
+        {
+          "id": "Q19",
+          "relevant": [
+            "bizpilot-clinic"
+          ],
+          "ranked": [
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-food-service",
+              0
+            ]
+          ],
+          "top_score": 0.7032499910707902,
+          "latency_ms": 13.11725400000796
+        },
+        {
+          "id": "Q20",
+          "relevant": [
+            "bizpilot-wholesale"
+          ],
+          "ranked": [
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ]
+          ],
+          "top_score": 0.46117360960544695,
+          "latency_ms": 11.138934999962657
+        },
+        {
+          "id": "Q21",
+          "relevant": [
+            "bizpilot-pricing",
+            "evidence-shepherd-lean"
+          ],
+          "ranked": [
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ]
+          ],
+          "top_score": 0.44795195327832116,
+          "latency_ms": 12.999611999930494
+        },
+        {
+          "id": "Q22",
+          "relevant": [
+            "bizpilot-competitive-position",
+            "evidence-sba-market"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.4346556179234616,
+          "latency_ms": 12.794669000186332
+        },
+        {
+          "id": "Q23",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ]
+          ],
+          "top_score": 0.439775784091867,
+          "latency_ms": 12.37165899988213
+        },
+        {
+          "id": "Q24",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ]
+          ],
+          "top_score": 0.3323563294987648,
+          "latency_ms": 12.329134999845337
+        },
+        {
+          "id": "U01",
+          "relevant": [],
+          "ranked": [
+            [
+              "bizpilot-food-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ]
+          ],
+          "top_score": 0.3407389436699176,
+          "latency_ms": 12.300307000032262
+        },
+        {
+          "id": "U02",
+          "relevant": [],
+          "ranked": [
+            [
+              "bizpilot-unit-economics",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              150
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-marketplace",
+              0
+            ]
+          ],
+          "top_score": 0.13822426908465738,
+          "latency_ms": 11.763796999957776
+        },
+        {
+          "id": "U03",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ]
+          ],
+          "top_score": 0.24587840425143256,
+          "latency_ms": 10.791915000027075
+        },
+        {
+          "id": "U04",
+          "relevant": [],
+          "ranked": [
+            [
+              "bizpilot-learning",
+              0
+            ],
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ]
+          ],
+          "top_score": 0.04949970078620143,
+          "latency_ms": 10.92187900007957
+        },
+        {
+          "id": "U05",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ]
+          ],
+          "top_score": 0.14517091259451828,
+          "latency_ms": 13.268966999930853
+        },
+        {
+          "id": "U06",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ]
+          ],
+          "top_score": 0.4672859284842887,
+          "latency_ms": 10.97256599996399
+        }
+      ]
+    },
+    "hybrid": {
+      "answerable": 24,
+      "unanswerable": 6,
+      "metrics": {
+        "1": {
+          "hit_rate": 0.7916666666666666,
+          "recall": 0.5416666666666666,
+          "precision": 0.7916666666666666,
+          "mrr": 0.7916666666666666
+        },
+        "3": {
+          "hit_rate": 0.875,
+          "recall": 0.6666666666666666,
+          "precision": 0.3333333333333333,
+          "mrr": 0.8263888888888888
+        },
+        "5": {
+          "hit_rate": 0.9166666666666666,
+          "recall": 0.7916666666666666,
+          "precision": 0.24166666666666667,
+          "mrr": 0.8347222222222223
+        }
+      },
+      "unanswerable_with_positive_candidate": 6,
+      "unanswerable_with_any_candidate": 6,
+      "latency_ms_p50": 12.285707500041099,
+      "latency_ms_p95": 15.768659999821466,
+      "cases": [
+        {
+          "id": "Q01",
+          "relevant": [
+            "evidence-sba-market",
+            "bizpilot-competitive-position"
+          ],
+          "ranked": [
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ]
+          ],
+          "top_score": 0.0315136476426799,
+          "latency_ms": 12.767607000114367
+        },
+        {
+          "id": "Q02",
+          "relevant": [
+            "evidence-sba-breakeven",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "bizpilot-unit-economics",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 12.83940000007533
+        },
+        {
+          "id": "Q03",
+          "relevant": [
+            "evidence-sba-startup-cost",
+            "bizpilot-unit-economics"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.03252247488101534,
+          "latency_ms": 13.2777349999742
+        },
+        {
+          "id": "Q04",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ]
+          ],
+          "top_score": 0.032266458495966696,
+          "latency_ms": 11.033691000193357
+        },
+        {
+          "id": "Q05",
+          "relevant": [
+            "evidence-sba-expansion",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ]
+          ],
+          "top_score": 0.03252247488101534,
+          "latency_ms": 16.199274999962654
+        },
+        {
+          "id": "Q06",
+          "relevant": [
+            "evidence-shepherd-opportunity"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 12.03996999993251
+        },
+        {
+          "id": "Q07",
+          "relevant": [
+            "evidence-shepherd-community",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 12.89794600006644
+        },
+        {
+          "id": "Q08",
+          "relevant": [
+            "evidence-shepherd-lean",
+            "bizpilot-customer-validation"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ]
+          ],
+          "top_score": 0.031544957774465976,
+          "latency_ms": 11.072068999965268
+        },
+        {
+          "id": "Q09",
+          "relevant": [
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 13.863655000022845
+        },
+        {
+          "id": "Q10",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "bizpilot-scale"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-scale",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ]
+          ],
+          "top_score": 0.03252247488101534,
+          "latency_ms": 11.543450999852212
+        },
+        {
+          "id": "Q11",
+          "relevant": [
+            "evidence-nist-cyber",
+            "bizpilot-operations-risk"
+          ],
+          "ranked": [
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 12.477325999952882
+        },
+        {
+          "id": "Q12",
+          "relevant": [
+            "evidence-ftc-data"
+          ],
+          "ranked": [
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 10.83350499993685
+        },
+        {
+          "id": "Q13",
+          "relevant": [
+            "bizpilot-food-service"
+          ],
+          "ranked": [
+            [
+              "bizpilot-food-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              150
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 12.470398999994359
+        },
+        {
+          "id": "Q14",
+          "relevant": [
+            "bizpilot-retail-commerce"
+          ],
+          "ranked": [
+            [
+              "bizpilot-retail-commerce",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 11.726263999889852
+        },
+        {
+          "id": "Q15",
+          "relevant": [
+            "bizpilot-software-service"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "bizpilot-food-service",
+              0
+            ]
+          ],
+          "top_score": 0.031024531024531024,
+          "latency_ms": 11.532078000072943
+        },
+        {
+          "id": "Q16",
+          "relevant": [
+            "bizpilot-business-services"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-sba-breakeven",
+              0
+            ]
+          ],
+          "top_score": 0.031746031746031744,
+          "latency_ms": 11.98176799994144
+        },
+        {
+          "id": "Q17",
+          "relevant": [
+            "bizpilot-marketplace"
+          ],
+          "ranked": [
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 15.768659999821466
+        },
+        {
+          "id": "Q18",
+          "relevant": [
+            "bizpilot-learning"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-learning",
+              0
+            ]
+          ],
+          "top_score": 0.032018442622950824,
+          "latency_ms": 13.946972000212554
+        },
+        {
+          "id": "Q19",
+          "relevant": [
+            "bizpilot-clinic"
+          ],
+          "ranked": [
+            [
+              "bizpilot-clinic",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 15.372834000118019
+        },
+        {
+          "id": "Q20",
+          "relevant": [
+            "bizpilot-wholesale"
+          ],
+          "ranked": [
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "bizpilot-wholesale",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ]
+          ],
+          "top_score": 0.031754032258064516,
+          "latency_ms": 12.170032000085484
+        },
+        {
+          "id": "Q21",
+          "relevant": [
+            "bizpilot-pricing",
+            "evidence-shepherd-lean"
+          ],
+          "ranked": [
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ]
+          ],
+          "top_score": 0.032018442622950824,
+          "latency_ms": 12.13858899996012
+        },
+        {
+          "id": "Q22",
+          "relevant": [
+            "bizpilot-competitive-position",
+            "evidence-sba-market"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ]
+          ],
+          "top_score": 0.03252247488101534,
+          "latency_ms": 11.935243999914746
+        },
+        {
+          "id": "Q23",
+          "relevant": [
+            "evidence-sba-sales",
+            "bizpilot-market-entry"
+          ],
+          "ranked": [
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "bizpilot-market-entry",
+              0
+            ],
+            [
+              "bizpilot-business-services",
+              0
+            ]
+          ],
+          "top_score": 0.03278688524590164,
+          "latency_ms": 13.630568999815296
+        },
+        {
+          "id": "Q24",
+          "relevant": [
+            "evidence-shepherd-scaling",
+            "evidence-shepherd-management"
+          ],
+          "ranked": [
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ]
+          ],
+          "top_score": 0.031754032258064516,
+          "latency_ms": 10.292380999999295
+        },
+        {
+          "id": "U01",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-pricing",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ]
+          ],
+          "top_score": 0.030330882352941176,
+          "latency_ms": 14.395587000080923
+        },
+        {
+          "id": "U02",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-breakeven",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "bizpilot-original-basics",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ]
+          ],
+          "top_score": 0.030834914611005692,
+          "latency_ms": 10.17904900004396
+        },
+        {
+          "id": "U03",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-expansion",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-ftc-data",
+              0
+            ],
+            [
+              "bizpilot-operations-risk",
+              0
+            ],
+            [
+              "evidence-sba-startup-cost",
+              0
+            ]
+          ],
+          "top_score": 0.031544957774465976,
+          "latency_ms": 18.368000000009488
+        },
+        {
+          "id": "U04",
+          "relevant": [],
+          "ranked": [
+            [
+              "bizpilot-marketplace",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-sba-sales",
+              0
+            ],
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-sba-expansion",
+              0
+            ]
+          ],
+          "top_score": 0.03128054740957967,
+          "latency_ms": 9.963698000092336
+        },
+        {
+          "id": "U05",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-shepherd-community",
+              0
+            ],
+            [
+              "evidence-shepherd-scaling",
+              0
+            ],
+            [
+              "evidence-nist-cyber",
+              0
+            ],
+            [
+              "evidence-shepherd-management",
+              0
+            ],
+            [
+              "bizpilot-competitive-position",
+              0
+            ]
+          ],
+          "top_score": 0.0315136476426799,
+          "latency_ms": 12.014515000146275
+        },
+        {
+          "id": "U06",
+          "relevant": [],
+          "ranked": [
+            [
+              "evidence-sba-market",
+              0
+            ],
+            [
+              "evidence-shepherd-lean",
+              0
+            ],
+            [
+              "bizpilot-customer-validation",
+              0
+            ],
+            [
+              "bizpilot-software-service",
+              0
+            ],
+            [
+              "evidence-shepherd-opportunity",
+              0
+            ]
+          ],
+          "top_score": 0.03252247488101534,
+          "latency_ms": 12.401382999996713
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12",
+    "torch": "2.8.0+cpu",
+    "sentence-transformers": "5.1.2",
+    "transformers": "4.57.1",
+    "threads": 2
+  },
+  "model_repository": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+}

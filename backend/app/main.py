@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
         if not (settings.rag_manifest and settings.llm_base_url and settings.llm_model and settings.llm_api_key):
             raise HTTPException(503, 'RAG corpus or provider not configured')
         try:
-            index = load_index(settings.rag_manifest, settings.rag_retrieval_mode, settings.rag_embedding_model_path)
+            index = load_index(settings.rag_manifest, settings.rag_retrieval_mode, settings.rag_embedding_model_path, settings.rag_index_path)
             provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model)
             return analyze_with_retrieval(payload, index, provider)
         except ProviderError as exc:

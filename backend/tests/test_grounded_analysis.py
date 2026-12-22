@@ -17,3 +17,11 @@ def test_retrieval_and_citation_validation():
     assert analyze_with_retrieval(request,index,Provider(['E1']))['citations'] == ['E1']
     with pytest.raises(ValueError):
         analyze_with_retrieval(request,index,Provider(['E99']))
+
+def test_missing_context_or_citations_is_not_grounded():
+    request = AnalysisInput(idea='Local bakery business',geography='India')
+    with pytest.raises(ValueError,match='No reviewed evidence'):
+        analyze_with_retrieval(request,LexicalIndex([]),Provider(['E1']))
+    index = LexicalIndex(chunk_document(Document('a','Pricing','https://example.com','bakery pricing strategy')))
+    with pytest.raises(ValueError,match='must cite'):
+        analyze_with_retrieval(request,index,Provider([]))

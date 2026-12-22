@@ -8,7 +8,7 @@ from .corpus import load_corpus
 
 def corpus_fingerprint(manifest):
     documents = list(load_corpus(Path(manifest)))
-    canonical = json.dumps([{'source_id': d.source_id, 'title': d.title, 'url': d.url, 'text': d.text} for d in documents], ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    canonical = json.dumps([{'source_id': d.source_id, 'title': d.title, 'url': d.url, 'text': d.text, 'scope': d.scope} for d in documents], ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
 from .retrieval_eval import evaluate
 
