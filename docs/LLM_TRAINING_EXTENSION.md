@@ -1,0 +1,133 @@
+# Larger-model LLM training extension
+
+This is a follow-up to Phase 5, not a declaration that every subsequent product
+phase is complete. It uses a real larger pretrained model and actual LoRA
+updates. Production inference and deterministic finance remain unchanged.
+
+## Reproduction
+
+Use a new private output directory. The Phase 5 industry split archive and
+previously verified Phase 3 combined reviewed corpus are prerequisites.
+`phase6_strategy_cases.py` defines original hypothetical exercises, with
+scenario-disjoint train, validation, and test partitions.
+
+```bash
+# Python 3.12, separate environment; exact tested CPU dependencies.
+python -m pip install torch==2.8.0+cpu --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r llm/requirements-phase5-cpu.txt
+python llm/fetch_phase6_base.py /private/qwen05
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python llm/phase6_qwen_lora.py \
+  /private/qwen05 /private/phase5_industry /private/phase3/combined/review_corpus \
+  /private/qwen_extended --epochs 6 --patience 2 --threads 6
+```
+
+The pinned Qwen2.5-0.5B-Instruct base is Apache-2.0, revision
+`7ae557604adf67be50417f59c2c2f167def9a775`. Download hashes are recorded in
+`fetch_phase6_base.py`. Use the same matched tokenizer.
+
+The CPU trainer freezes the base, injects FP32 rank-8 LoRA parameters into
+q/v/o attention and down projections in the final six decoder layers, and
+uses bfloat16 model computation on supported CPU. Frozen prefix input
+activations are captured in an ordinary no-gradient forward; the same suffix
+is executed with the captured attention/position arguments. A real-token
+equivalence check is run on the first batch of each task. The initial
+interrupted-hook implementation failed its check and was abandoned before
+training. The corrected ordinary-forward capture passed with zero max absolute
+real-token error for all three checked task types. The model has zero
+attention dropout; frozen features remain fixed between epochs.
+
+Loss only projects active target positions into vocabulary logits. Book text
+uses rotating disjoint one-third target offsets each training epoch while
+retaining full context, and full target tokens during validation/test. It is
+a sampled causal LM objective, not exhaustive full-corpus training. Industry
+and strategy instructions use assistant-only loss. Task batches stay
+homogeneous; checkpoint selection averages the three validation losses equally.
+The cap is six epochs, early stopping after two validation epochs without
+a material improvement (0.002 loss threshold).
+
+## Data boundaries
+
+- 96 book windows from 48 disjoint train pages; 12 validation and 12 test
+  windows on separate page blocks. Source: Dean A. Shepherd & Holger Patzelt,
+  *Entrepreneurial Strategy: Starting, Managing, and Scaling New Ventures*
+  (2021), Palgrave Macmillan, https://doi.org/10.1007/978-3-030-78935-0,
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Selected
+  author-prose text was normalized, tokenized, and sampled; no endorsement
+  is implied. Restricted books and unclear rights remain excluded.
+- 156 real CC0 Wikidata company descriptions from frozen Phase 5 train
+  partition, 51 India-linked; 39 each validation/test, 13 India-linked
+  each. Mapped labels are heuristic rather than individually human-reviewed.
+- 64 original strategy exercises for training; 16 validation; 24 test.
+  Eight topics cover discovery, pricing, GTM, scaling, audience, market,
+  risk and finance. Hypothetical scenarios and authored answers draw on
+  reviewed book/official-source project notes. They are not company outcome
+  observations or answers from real founders.
+- Indian and international scenarios are represented, but English only.
+  No user-provided business record or unlicensed original book text is sent
+  externally.
+
+The strategy test checks strict JSON with three named fields, three
+field-specific concept keyword groups, and a narrow unsupported numerical
+claim/guarantee pattern. This proxy is not an independent expert review or
+general strategy accuracy. Held-out book perplexity measures next-token
+prediction, not factuality. Industry evaluation uses strict exact generation.
+Full baseline and selected adapter are evaluated on held-out prompts only
+after checkpoint selection. Tests and metrics are private until results
+are finalized. Larger 1.5B+ GPU QLoRA, larger licensed data, broader held-out
+founder questions, grounding hallucination and financial-tool adherence
+tests remain necessary for a reliable production advisor.
+
+## Local inference
+
+Load the pinned model and matching tokenizer; import `inject` and `restore`
+from `phase6_qwen_lora.py`, use the default six layers, and restore the private
+`adapter.safetensors`. This is a custom safe tensor LoRA state, not a full
+model or standard drop-in PEFT package. Verify its recorded SHA-256 first;
+do not load untrusted joblib or pickle files. Keep the current backend
+provider and deterministic finance tools active until deployment gates pass.
+
+## Optional GPU continuation
+
+The separate `phase6_gpu_qlora.py` runner targets Qwen2.5-1.5B-Instruct
+at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` (Apache-2.0).
+Use a user-authorized CUDA runtime such as a free Colab T4 where available.
+The private notebook/data handoff is saved outside the repository. The input
+ZIP contains an explicit license/source manifest, checksums, and three
+group-disjoint splits of 8,064 CC0 company descriptions, 72 reviewed CC BY
+book pages, and 104 original scenario exercises. Only selected author-prose
+text is included. It excludes all restricted books and business-user data.
+No account credentials are needed. The runner verifies the pinned base
+revision, archive hash on resume, individual split checksums, and split
+separation; it never publishes data or weights.
+
+The default run samples up to 100 companies per industry; the CPU preflight
+with the matching Qwen tokenizer selected 1,282 company rows, including 318
+India-linked, 102 book token windows and 64 unique training scenarios. The
+scenarios repeat five times per epoch, for 1,704 total presentations per
+epoch rather than 1,704 unique training examples. It uses standard PEFT
+rank-16 LoRA across all attention/MLP projections on an NF4 4-bit base,
+six epochs maximum, cosine LR and early stopping on validation strategy loss.
+Best-checkpoint selection happens before held-out generation evaluation.
+Checkpoint persistence on Drive is optional and initiated by the user. The
+notebook requires free GPU availability and enough session time; no paid
+runtimes are started by the project. CPU preflight verified data preparation;
+the CUDA trainer has not yet been executed, and no GPU performance or
+accuracy claim is made. The notebook downloads a private result ZIP for
+review. Use fresh held-out scenarios for later production acceptance because
+these scenario exercises are now part of the reproducibility code.
+
+To reproduce the private source bundle after authorizing this specific licensed
+subset for a private GPU transfer:
+
+```bash
+python llm/phase6_export_gpu_bundle.py /private/phase5_industry \
+  /private/phase3/combined/review_corpus /private/BizPilot_GPU_Training_Data_Private.zip \
+  --authorized-private-gpu
+```
+
+The original review manifest was intended for private evaluation, not blanket
+training or external-provider authorization. This export deliberately
+limits scope to the identified CC BY edition with verified page hashes and
+requires explicit authorization for the private GPU experiment. The user
+chooses whether to upload the resulting archive to their own Colab runtime.
+The reproduced bundle matched every record in the prepared handoff.
