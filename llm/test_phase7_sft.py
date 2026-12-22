@@ -10,9 +10,13 @@ from phase7_intelligence_cases import strict_load, computed_summary
 from phase7_error_audit import diagnostic
 from phase7_gpu_compare import cohorts
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
-from app.finance import FinancialInputs, project
-from app.scenarios import ScenarioInput, compare_scenarios
-from app.strategy import StrategyInput, recommend
+try:
+    from app.finance import FinancialInputs, project
+    from app.scenarios import ScenarioInput, compare_scenarios
+    from app.strategy import StrategyInput, recommend
+    HAS_BACKEND = True
+except ImportError:
+    HAS_BACKEND = False
 
 class SFTTests(unittest.TestCase):
     @classmethod
@@ -32,6 +36,7 @@ class SFTTests(unittest.TestCase):
         bad[0]['messages'][-1]['content']='{}'
         with self.assertRaises(ValueError): audit(bad)
 
+    @unittest.skipUnless(HAS_BACKEND, "Backend Pydantic required; dedicated Phase 7 CI installs it")
     def test_backends(self):
         for r in self.rows:
             obj=strict_load(r['messages'][-1]['content'])
