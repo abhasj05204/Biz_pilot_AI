@@ -167,3 +167,37 @@ real-world business outcomes, expert approval, or general founder-advisor accura
 The independent ML classifier and RAG pipeline remain unchanged; do not compare
 these 39-row generation scores directly to earlier classifier scores on a
 different test set. See the aggregate JSON for the exact counts and losses.
+
+
+## Verify the returned GPU archive (offline)
+
+Keep the original input ZIP unchanged. After the Colab notebook returns
+`BizPilot_Qwen_1.5B_GPU_Result.zip`, copy it to a private directory, not
+the repository. From the checkout run (Python 3.12, standard library only):
+
+```bash
+python llm/phase6_verify_gpu_result.py /private/BizPilot_GPU_Training_Data_Private.zip /private/BizPilot_Qwen_1.5B_GPU_Result.zip
+```
+
+The checker rejects mismatched bundle/manifest, model revision, training
+configuration, checkpoint metadata, selected counts, missing or duplicated
+test predictions, inconsistent generation scores, unexpected archive members
+and malformed adapter byte ranges. It recounts both models' generation
+metrics against the frozen test rows and checks LoRA tensor configuration,
+parameter count and SHA-256. Only an aggregate report is printed: no example
+text or model weights are published. Test losses are checked for finite,
+nonnegative values, not independently recomputed.
+
+This is an offline **consistency** check, not an attestation of GPU execution,
+model performance or identity of the model that produced the captured outputs.
+A valid receipt is not a production release gate. Evaluate fresh founder
+scenarios, retrieval grounding, abstention and deterministic financial-tool
+adherence before considering activation. No additional training or GPU
+execution is claimed by the verifier. The existing provider is unchanged.
+
+Run the dependency-free synthetic receipt and existing GPU data tests:
+
+```bash
+cd llm
+python -m unittest -v test_phase6_verify_gpu_result test_phase6_gpu_qlora
+```
