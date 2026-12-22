@@ -20,6 +20,9 @@ REQUIRED = {
 }
 MAX_RESULT_BYTES = 256 * 1024 * 1024
 MAX_JSON_BYTES = 8 * 1024 * 1024
+# Trainer.save_model includes pickled training arguments; never deserialize.
+OPAQUE_TRAINER_ARGS = "adapter/training_args.bin"
+MAX_TRAINER_ARGS_BYTES = 64 * 1024
 
 
 def require(condition, message):
@@ -169,6 +172,10 @@ def verify(bundle, result):
         require(len(names) <= 32 and sum(f.file_size for f in z.infolist()) <= MAX_RESULT_BYTES,
                 'Oversized result archive')
         for name in names:
+            if name == OPAQUE_TRAINER_ARGS:
+                require(z.getinfo(name).file_size <= MAX_TRAINER_ARGS_BYTES,
+                        'Oversized opaque trainer arguments')
+                continue
             path = PurePosixPath(name)
             require(not path.is_absolute() and '..' not in path.parts and '\\' not in name
                     and (name in REQUIRED or (len(path.parts) == 2
@@ -242,6 +249,7 @@ def verify(bundle, result):
         'model': MODEL, 'revision': REVISION, 'bundle_sha256': bundle_hash,
         'result_sha256': sha(result), 'adapter': adapter, 'metrics': summaries,
         'receipt_consistent': True, 'production_approved': False,
+        'ignored_opaque_trainer_args': OPAQUE_TRAINER_ARGS in names,
         'limitations': [
             'Prediction strings rescored against provided frozen test bundle, not regenerated.',
             'Receipts do not attest GPU use or prove weights generated the recorded answers.',
