@@ -1,0 +1,16 @@
+{
+  "mode": "lexical",
+  "general_guidance_cases": 20,
+  "guidance_returned": 20,
+  "relevant_source_hits": 20,
+  "specific_fact_cases": 10,
+  "specific_facts_with_positive_raw_retrieval": 10,
+  "specific_facts_blocked": 10,
+  "intent_source": "explicit benchmark metadata",
+  "production_approved": false,
+  "limitations": [
+    "Not an intent classifier or generation test.",
+    "All reviewed corpus notes are treated as general guidance.",
+    "No exact local fact verification or free-text entailment."
+  ]
+}
