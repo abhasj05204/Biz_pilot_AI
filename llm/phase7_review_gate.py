@@ -14,6 +14,7 @@ from phase7_intelligence_cases import canonical, strict_load
 from phase7_contrast_candidates import candidates, audit as audit_contrasts
 from phase7_review_cases import review_cases, audit as audit_review
 from phase7_remediation_candidates import candidates as remediation, audit as audit_remediation
+from phase7_round2_eval_cases import audited as round2_evaluation
 
 
 def digest(value):
@@ -27,6 +28,8 @@ def dataset(cohort):
     elif cohort == 'remediation_training':
         rows = list(remediation())
         audit_remediation(rows)
+    elif cohort == 'round2_evaluation':
+        rows = round2_evaluation()
     elif cohort == 'review_evaluation':
         rows = review_cases()
         audit_review(rows)
@@ -47,6 +50,7 @@ def packet(cohort):
             'Do not claim independence unless you are independent of the candidate author.',
             ('All members of each remediation group must pass; review_evaluation can never be training data.'
              if cohort == 'remediation_training' else
+             'Round-two evaluation rows can never be training data.' if cohort == 'round2_evaluation' else
              'Both training contrast members must pass; review_evaluation can never be training data.'),
         ],
         'entries':[{'id':r['id'],'row_sha256':digest(r),'candidate':r,
@@ -109,7 +113,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest='command',required=True)
     export=sub.add_parser('export')
-    export.add_argument('cohort',choices=('contrast_training','remediation_training','review_evaluation'))
+    export.add_argument('cohort',choices=('contrast_training','remediation_training','review_evaluation','round2_evaluation'))
     export.add_argument('output',type=Path)
     verify=sub.add_parser('check')
     verify.add_argument('input',type=Path)

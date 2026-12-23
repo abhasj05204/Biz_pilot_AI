@@ -1,0 +1,15 @@
+{
+  "rows": 20,
+  "sha256": "c68f4a527e7b87b36cb89c81cf083aa465f52c8728975d2c3811abe96ade6a55",
+  "tasks": {
+    "missing_inputs": 7,
+    "projection": 3,
+    "scenarios": 2,
+    "supported_evidence": 4,
+    "unsupported_market_size": 1,
+    "conflicting_evidence": 1,
+    "retrieve_guidance": 2
+  },
+  "independently_reviewed": false,
+  "production_approved": false
+}

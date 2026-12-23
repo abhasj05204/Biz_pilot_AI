@@ -6,7 +6,7 @@ from pathlib import Path
 
 from phase7_review_gate import packet, check
 
-COHORTS=('contrast_training','remediation_training','review_evaluation')
+COHORTS=('contrast_training','remediation_training','review_evaluation','round2_evaluation')
 FIELDS=('id','group_id','task','row_sha256','question','expected_response','rationale','decision','review_notes')
 IMMUTABLE=FIELDS[:-2]
 
