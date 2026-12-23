@@ -26,7 +26,11 @@ def verify_metrics(metrics,receipt,evals):
 
 
 def verify(archive,contrast,remediation):
-    _,_,evals,receipt=prepare_files(contrast,remediation)
+    return verify_prepared(archive,prepare_files(contrast,remediation))
+
+
+def verify_prepared(archive,prepared):
+    _,_,evals,receipt=prepared
     require(archive.is_file() and archive.stat().st_size<=128*1024**2,'Missing or oversized result')
     with zipfile.ZipFile(archive) as z:
         require(len(z.infolist())==len(RESULT_MEMBERS) and set(z.namelist())==set(RESULT_MEMBERS),
