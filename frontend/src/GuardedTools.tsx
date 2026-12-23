@@ -134,7 +134,7 @@ function EvidenceTool() {
           <option value="general_guidance">General planning guidance</option>
           <option value="specific_fact">A specific current or local fact</option>
         </select></label>
-        <label>Question<textarea required maxLength={4000} value={query}
+        <label>Question<textarea aria-label="Question" required maxLength={4000} value={query}
           onChange={e => { setQuery(e.target.value); invalidate(); }} placeholder="What would you like to investigate?" /></label>
         <button type="submit" className="primary" disabled={!intent || !query.trim() || busy}>{busy ? 'Checking…' : 'Check evidence'}</button>
       </fieldset>
