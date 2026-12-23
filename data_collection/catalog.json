@@ -1,0 +1,18 @@
+{
+ "countries": ["IND","BGD","PAK","LKA","NPL","IDN","VNM","THA","MYS","PHL","CHN","KOR","SGP","ARE","SAU","USA","GBR","DEU","BRA","ZAF"],
+ "start_year": 2000,
+ "end_year": 2025,
+ "indicators": {
+ "macro": ["NY.GDP.MKTP.CD","NY.GDP.MKTP.KD.ZG","NY.GDP.PCAP.CD","NY.GNP.PCAP.CD","FP.CPI.TOTL.ZG","PA.NUS.FCRF","NE.CON.PRVT.ZS","NE.CON.PRVT.PC.KD","NE.CON.PRVT.KD.ZG","NE.GDI.FTOT.ZS"],
+ "market_demographics": ["SP.POP.TOTL","SP.URB.TOTL.IN.ZS","SP.POP.1564.TO.ZS","SP.POP.GROW","SL.UEM.TOTL.ZS","SL.TLF.CACT.ZS","SL.TLF.TOTL.IN","SE.TER.ENRR"],
+ "sector_activity": ["NV.AGR.TOTL.ZS","NV.IND.TOTL.ZS","NV.IND.MANF.ZS","NV.SRV.TOTL.ZS","SL.AGR.EMPL.ZS","SL.IND.EMPL.ZS","SL.SRV.EMPL.ZS","ST.INT.ARVL","ST.INT.RCPT.CD"],
+ "digital_infrastructure": ["IT.NET.USER.ZS","IT.CEL.SETS.P2","IT.NET.BBND.P2","EG.ELC.ACCS.ZS","LP.LPI.OVRL.XQ","IT.NET.SECR.P6"],
+ "trade_finance": ["NE.EXP.GNFS.ZS","NE.IMP.GNFS.ZS","BX.KLT.DINV.WD.GD.ZS","FS.AST.PRVT.GD.ZS","FR.INR.LEND","FR.INR.DPST","FB.CBK.BRCH.P5","FB.ATM.TOTL.P5","IC.BUS.NDNS.ZS","IC.BUS.NREG"]
+ },
+ "companies": {"apple":"0000320193","microsoft":"0000789019","amazon":"0001018724","alphabet":"0001652044","walmart":"0000104169","costco":"0000909832","starbucks":"0000829224","tesla":"0001318605","netflix":"0001065280","coca_cola":"0000021344","infosys":"0001067491","wipro":"0001123799"},
+ "retail": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+ "bank": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+ "shoppers": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+ "wholesale": "https://archive.ics.uci.edu/static/public/292/wholesale+customers.zip",
+ "msme": "https://www.msme.gov.in/sites/default/files/MSME-ANNUAL-REPORT-2024-25-ENGLISH.pdf"
+}
