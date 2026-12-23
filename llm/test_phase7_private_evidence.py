@@ -12,9 +12,10 @@ from importlib.util import find_spec
 class EvidenceTests(unittest.TestCase):
     def test_scope(self):
         rows=observations()
-        self.assertEqual(len(rows),65)
+        self.assertEqual(len(rows),171)
         metric='average MPCE consumption expenditure'
         self.assertEqual(lookup(rows,'hces','2023-24','India','urban all',metric)['value'],6996)
+        self.assertEqual(lookup(rows,'hces','2023-24','Madhya Pradesh','urban all',metric)['value'],5538)
         for geo,period,segment in [('Indore','2023-24','urban all'),('India','2026','urban all'),
                                    ('India','2023-24','students')]:
             self.assertEqual(lookup(rows,'hces',period,geo,segment,metric)['status'],'abstain')
@@ -33,7 +34,7 @@ class EvidenceTests(unittest.TestCase):
                 hits=search(connection,'repeat purchase')
                 self.assertEqual([(h['source'],h['location']) for h in hits],[('a.pdf',2)])
                 self.assertEqual(search(connection,'unseenxyz'),[])
-                self.assertEqual(connection.execute('SELECT count(*) FROM facts').fetchone()[0],65)
+                self.assertEqual(connection.execute('SELECT count(*) FROM facts').fetchone()[0],171)
                 self.assertEqual(search(connection,'MPCE','book'),[])
                 self.assertTrue(search(connection,'MPCE','stat'))
             finally:
@@ -52,3 +53,4 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(set(result.missing),set(values)-set(confirmed))
             if not all(mask):
                 self.assertIsNone(result.result)
+
