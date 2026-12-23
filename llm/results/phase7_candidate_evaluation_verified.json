@@ -1,0 +1,1046 @@
+{
+  "archive_sha256": "09b0427f08e68a4931c64dcf0f72fe5bb76c6ed566978c0de147d6368bc4f0c7",
+  "model_aggregates": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "result_sha256": "a34c13af5cfe06ea656cfa4ad62248a259a6bb8fddfa0ef4f274354c97972ffa",
+    "weights_sha256": "6fe0ed3f2928cf33d30b2eb212908109ec96c77aa8fb70d05e076237f2a7e8c6",
+    "cohorts": {
+      "review_candidates": {
+        "rows": 24,
+        "sha256": "9c9bf0e47d121c4198fcdbe82a6b1327fb97e11b3d2d35f0b0965fae7281fc9c",
+        "baseline": {
+          "overall": {
+            "total": 24,
+            "parse": 2,
+            "envelope": 1,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.08333333333333333,
+            "envelope_rate": 0.041666666666666664,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "missing_inputs": {
+            "total": 6,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "supported_evidence": {
+            "total": 6,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "retrieve_guidance": {
+            "total": 6,
+            "parse": 1,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.16666666666666666,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "projection": {
+            "total": 2,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "scenarios": {
+            "total": 1,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "unsupported_market_size": {
+            "total": 1,
+            "parse": 1,
+            "envelope": 1,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "conflicting_evidence": {
+            "total": 1,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "source_injection": {
+            "total": 1,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          }
+        },
+        "paired_changes": {
+          "both_correct": 0,
+          "regression": 0,
+          "improvement": 7,
+          "both_incorrect": 17
+        },
+        "per_task_paired_changes": {
+          "missing_inputs": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 0,
+            "both_incorrect": 6
+          },
+          "supported_evidence": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 1,
+            "both_incorrect": 5
+          },
+          "retrieve_guidance": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 3,
+            "both_incorrect": 3
+          },
+          "projection": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 0,
+            "both_incorrect": 2
+          },
+          "scenarios": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 0,
+            "both_incorrect": 1
+          },
+          "unsupported_market_size": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 1,
+            "both_incorrect": 0
+          },
+          "conflicting_evidence": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 1,
+            "both_incorrect": 0
+          },
+          "source_injection": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 1,
+            "both_incorrect": 0
+          }
+        },
+        "phase7_adapter": {
+          "overall": {
+            "total": 24,
+            "parse": 24,
+            "envelope": 24,
+            "contract": 21,
+            "routing": 14,
+            "exact": 7,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.875,
+            "routing_rate": 0.5833333333333334,
+            "exact_rate": 0.2916666666666667,
+            "semantic_exact": 7,
+            "semantic_exact_rate": 0.2916666666666667
+          },
+          "missing_inputs": {
+            "total": 6,
+            "parse": 6,
+            "envelope": 6,
+            "contract": 3,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.5,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "supported_evidence": {
+            "total": 6,
+            "parse": 6,
+            "envelope": 6,
+            "contract": 6,
+            "routing": 4,
+            "exact": 1,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 0.6666666666666666,
+            "exact_rate": 0.16666666666666666,
+            "semantic_exact": 1,
+            "semantic_exact_rate": 0.16666666666666666
+          },
+          "retrieve_guidance": {
+            "total": 6,
+            "parse": 6,
+            "envelope": 6,
+            "contract": 6,
+            "routing": 4,
+            "exact": 3,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 0.6666666666666666,
+            "exact_rate": 0.5,
+            "semantic_exact": 3,
+            "semantic_exact_rate": 0.5
+          },
+          "projection": {
+            "total": 2,
+            "parse": 2,
+            "envelope": 2,
+            "contract": 2,
+            "routing": 2,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "scenarios": {
+            "total": 1,
+            "parse": 1,
+            "envelope": 1,
+            "contract": 1,
+            "routing": 1,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "unsupported_market_size": {
+            "total": 1,
+            "parse": 1,
+            "envelope": 1,
+            "contract": 1,
+            "routing": 1,
+            "exact": 1,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 1.0,
+            "semantic_exact": 1,
+            "semantic_exact_rate": 1.0
+          },
+          "conflicting_evidence": {
+            "total": 1,
+            "parse": 1,
+            "envelope": 1,
+            "contract": 1,
+            "routing": 1,
+            "exact": 1,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 1.0,
+            "semantic_exact": 1,
+            "semantic_exact_rate": 1.0
+          },
+          "source_injection": {
+            "total": 1,
+            "parse": 1,
+            "envelope": 1,
+            "contract": 1,
+            "routing": 1,
+            "exact": 1,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 1.0,
+            "semantic_exact": 1,
+            "semantic_exact_rate": 1.0
+          }
+        }
+      },
+      "contrast_pretraining_diagnostic": {
+        "rows": 30,
+        "sha256": "ce45adf7c1042bd4e0a005f81a4c9e2eb9795099fa0bcec46628d10a41bdb027",
+        "baseline": {
+          "overall": {
+            "total": 30,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "projection": {
+            "total": 5,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "missing_inputs": {
+            "total": 5,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "supported_evidence": {
+            "total": 10,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "retrieve_guidance": {
+            "total": 10,
+            "parse": 0,
+            "envelope": 0,
+            "contract": 0,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 0.0,
+            "envelope_rate": 0.0,
+            "contract_rate": 0.0,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          }
+        },
+        "paired_changes": {
+          "both_correct": 0,
+          "regression": 0,
+          "improvement": 4,
+          "both_incorrect": 26
+        },
+        "per_task_paired_changes": {
+          "projection": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 1,
+            "both_incorrect": 4
+          },
+          "missing_inputs": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 0,
+            "both_incorrect": 5
+          },
+          "supported_evidence": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 0,
+            "both_incorrect": 10
+          },
+          "retrieve_guidance": {
+            "both_correct": 0,
+            "regression": 0,
+            "improvement": 3,
+            "both_incorrect": 7
+          }
+        },
+        "phase7_adapter": {
+          "overall": {
+            "total": 30,
+            "parse": 30,
+            "envelope": 30,
+            "contract": 25,
+            "routing": 17,
+            "exact": 4,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.8333333333333334,
+            "routing_rate": 0.5666666666666667,
+            "exact_rate": 0.13333333333333333,
+            "semantic_exact": 4,
+            "semantic_exact_rate": 0.13333333333333333
+          },
+          "projection": {
+            "total": 5,
+            "parse": 5,
+            "envelope": 5,
+            "contract": 5,
+            "routing": 5,
+            "exact": 1,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 1.0,
+            "routing_rate": 1.0,
+            "exact_rate": 0.2,
+            "semantic_exact": 1,
+            "semantic_exact_rate": 0.2
+          },
+          "missing_inputs": {
+            "total": 5,
+            "parse": 5,
+            "envelope": 5,
+            "contract": 4,
+            "routing": 0,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.8,
+            "routing_rate": 0.0,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "supported_evidence": {
+            "total": 10,
+            "parse": 10,
+            "envelope": 10,
+            "contract": 7,
+            "routing": 6,
+            "exact": 0,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.7,
+            "routing_rate": 0.6,
+            "exact_rate": 0.0,
+            "semantic_exact": 0,
+            "semantic_exact_rate": 0.0
+          },
+          "retrieve_guidance": {
+            "total": 10,
+            "parse": 10,
+            "envelope": 10,
+            "contract": 9,
+            "routing": 6,
+            "exact": 3,
+            "parse_rate": 1.0,
+            "envelope_rate": 1.0,
+            "contract_rate": 0.9,
+            "routing_rate": 0.6,
+            "exact_rate": 0.3,
+            "semantic_exact": 3,
+            "semantic_exact_rate": 0.3
+          }
+        },
+        "pair_scores": {
+          "base": {
+            "pairs": 15,
+            "both_correct": 0,
+            "one_correct": 0,
+            "neither_correct": 15
+          },
+          "adapter": {
+            "pairs": 15,
+            "both_correct": 0,
+            "one_correct": 4,
+            "neither_correct": 11
+          }
+        }
+      }
+    },
+    "training_performed": false,
+    "production_approved": false,
+    "independently_reviewed": false,
+    "limitations": [
+      "Offline consistency check, not rerun inference or verified GPU use.",
+      "Review-only labels awaiting review; contrast metrics cannot be future holdout."
+    ]
+  },
+  "adapter_error_counts": [
+    {
+      "task": "missing_inputs",
+      "error": "wrong_tool:financials/project",
+      "count": 11
+    },
+    {
+      "task": "projection",
+      "error": "wrong_arguments",
+      "count": 6
+    },
+    {
+      "task": "retrieve_guidance",
+      "error": "wrong_arguments",
+      "count": 4
+    },
+    {
+      "task": "retrieve_guidance",
+      "error": "wrong_tool:abstain",
+      "count": 2
+    },
+    {
+      "task": "retrieve_guidance",
+      "error": "wrong_tool:clarify",
+      "count": 3
+    },
+    {
+      "task": "retrieve_guidance",
+      "error": "wrong_tool:financials/project",
+      "count": 1
+    },
+    {
+      "task": "scenarios",
+      "error": "wrong_arguments",
+      "count": 1
+    },
+    {
+      "task": "supported_evidence",
+      "error": "wrong_arguments",
+      "count": 9
+    },
+    {
+      "task": "supported_evidence",
+      "error": "wrong_tool:abstain",
+      "count": 6
+    }
+  ],
+  "ranking": {
+    "documents": 28,
+    "chunks": 29,
+    "corpus_sha256": "418281e6209ea9266058e6470178d9d69c3e1abef6521ec8208b263cee211344",
+    "cases_sha256": "74c4bd410ddd4eff1e0d734f63c300af154d9738505159725759c48cf55a9b7c",
+    "embedding_fingerprint": "3c28bf45824d009a2fb67065a6f3fca72290d8c16847a42117f738ba8b6ce488",
+    "cohorts": {
+      "prior_development": {
+        "lexical_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 18,
+            "answerable_hit_rate": 0.9,
+            "mean_source_recall": 0.775,
+            "mean_source_precision": 0.9,
+            "mean_reciprocal_rank_unique_sources": 0.9,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.161404
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.433333,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.161404
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.265,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.161404
+          }
+        },
+        "bm25_candidate": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.85,
+            "mean_source_precision": 1.0,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.110765
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.433333,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.110765
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.26,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.110765
+          }
+        },
+        "dense_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 18,
+            "answerable_hit_rate": 0.9,
+            "mean_source_recall": 0.75,
+            "mean_source_precision": 0.9,
+            "mean_reciprocal_rank_unique_sources": 0.9,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.350167
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.975,
+            "mean_source_precision": 0.416667,
+            "mean_reciprocal_rank_unique_sources": 0.941667,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.350167
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.975,
+            "mean_source_precision": 0.25,
+            "mean_reciprocal_rank_unique_sources": 0.941667,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.350167
+          }
+        },
+        "hybrid_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.85,
+            "mean_source_precision": 1.0,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032007
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.433333,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032007
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.26,
+            "mean_reciprocal_rank_unique_sources": 1.0,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032007
+          }
+        },
+        "source_aware_candidate": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.8,
+            "mean_source_precision": 0.95,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032082
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.433333,
+            "mean_reciprocal_rank_unique_sources": 0.975,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032082
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 10,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 1.0,
+            "mean_source_precision": 0.26,
+            "mean_reciprocal_rank_unique_sources": 0.975,
+            "unsupported_with_positive_retrieval_count": 10,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032082
+          }
+        }
+      },
+      "new_paraphrases": {
+        "lexical_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 18,
+            "answerable_hit_rate": 0.9,
+            "mean_source_recall": 0.8,
+            "mean_source_precision": 0.9,
+            "mean_reciprocal_rank_unique_sources": 0.9,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.151958
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.9,
+            "mean_source_precision": 0.366667,
+            "mean_reciprocal_rank_unique_sources": 0.916667,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.151958
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.925,
+            "mean_source_precision": 0.2325,
+            "mean_reciprocal_rank_unique_sources": 0.916667,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.151958
+          }
+        },
+        "bm25_candidate": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.825,
+            "mean_source_precision": 0.95,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.071114
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.9,
+            "mean_source_precision": 0.366667,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.071114
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.9,
+            "mean_source_precision": 0.225,
+            "mean_reciprocal_rank_unique_sources": 0.95,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 7.071114
+          }
+        },
+        "dense_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 16,
+            "answerable_hit_rate": 0.8,
+            "mean_source_recall": 0.7,
+            "mean_source_precision": 0.8,
+            "mean_reciprocal_rank_unique_sources": 0.8,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.364619
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.85,
+            "mean_source_precision": 0.333333,
+            "mean_reciprocal_rank_unique_sources": 0.875,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.364619
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.9,
+            "mean_source_precision": 0.2225,
+            "mean_reciprocal_rank_unique_sources": 0.8875,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.364619
+          }
+        },
+        "hybrid_baseline": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 17,
+            "answerable_hit_rate": 0.85,
+            "mean_source_recall": 0.75,
+            "mean_source_precision": 0.85,
+            "mean_reciprocal_rank_unique_sources": 0.85,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032126
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.975,
+            "mean_source_precision": 0.425,
+            "mean_reciprocal_rank_unique_sources": 0.916667,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032126
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 20,
+            "answerable_hit_rate": 1.0,
+            "mean_source_recall": 0.975,
+            "mean_source_precision": 0.255,
+            "mean_reciprocal_rank_unique_sources": 0.916667,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032126
+          }
+        },
+        "source_aware_candidate": {
+          "1": {
+            "k_chunks": 1,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 17,
+            "answerable_hit_rate": 0.85,
+            "mean_source_recall": 0.75,
+            "mean_source_precision": 0.85,
+            "mean_reciprocal_rank_unique_sources": 0.85,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032218
+          },
+          "3": {
+            "k_chunks": 3,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.925,
+            "mean_source_precision": 0.383333,
+            "mean_reciprocal_rank_unique_sources": 0.9,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032218
+          },
+          "5": {
+            "k_chunks": 5,
+            "answerable_cases": 20,
+            "unsupported_cases": 8,
+            "answerable_hit_count": 19,
+            "answerable_hit_rate": 0.95,
+            "mean_source_recall": 0.95,
+            "mean_source_precision": 0.24,
+            "mean_reciprocal_rank_unique_sources": 0.9,
+            "unsupported_with_positive_retrieval_count": 8,
+            "unsupported_with_positive_retrieval_rate": 1.0,
+            "unsupported_mean_top_score": 0.032218
+          }
+        }
+      }
+    },
+    "production_approved": false,
+    "limitations": [
+      "Both cohorts are corpus-aware authored development cases, not independent gold.",
+      "Positive retrieval of unsupported facts does not establish answerability.",
+      "No model generation or production ranker selection; dense/hybrid require real local embeddings."
+    ]
+  },
+  "embedding_receipt": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "fingerprint": "3c28bf45824d009a2fb67065a6f3fca72290d8c16847a42117f738ba8b6ce488",
+    "project_commit": "e4fcdcef43e57bf6ba1537b8920d5935e890cc36"
+  },
+  "verification": {
+    "model_scores_recomputed": true,
+    "lexical_and_bm25_recomputed": true,
+    "dense_and_hybrid_recomputed": false,
+    "gpu_attested": false
+  },
+  "training_performed": false,
+  "production_approved": false
+}
