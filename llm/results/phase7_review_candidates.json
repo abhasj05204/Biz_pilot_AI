@@ -1,0 +1,23 @@
+{
+  "rows": 24,
+  "unique_families": 24,
+  "task_counts": {
+    "missing_inputs": 6,
+    "supported_evidence": 6,
+    "retrieve_guidance": 6,
+    "projection": 2,
+    "scenarios": 1,
+    "unsupported_market_size": 1,
+    "conflicting_evidence": 1,
+    "source_injection": 1
+  },
+  "sha256": "9c9bf0e47d121c4198fcdbe82a6b1327fb97e11b3d2d35f0b0965fae7281fc9c",
+  "reviewed": false,
+  "training_approved": false,
+  "production_approved": false,
+  "limitations": [
+    "Assistant-authored fictional cases, not independent expert gold.",
+    "Exact normalized prompt overlap checked; semantic overlap remains possible.",
+    "Not scored on any model in this turn."
+  ]
+}
