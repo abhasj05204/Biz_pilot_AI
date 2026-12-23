@@ -1,0 +1,24 @@
+{
+  "rows": 30,
+  "pairs": 15,
+  "task_counts": {
+    "projection": 5,
+    "missing_inputs": 5,
+    "supported_evidence": 10,
+    "retrieve_guidance": 10
+  },
+  "boundary_counts": {
+    "financial_completeness": 10,
+    "evidence_binding": 10,
+    "retrieval_intent": 10
+  },
+  "sha256": "ce45adf7c1042bd4e0a005f81a4c9e2eb9795099fa0bcec46628d10a41bdb027",
+  "independently_reviewed": false,
+  "training_approved": false,
+  "production_approved": false,
+  "limitations": [
+    "Manually authored fictional pairs, not real founder records.",
+    "Exact normalized prompt and ID overlap checked, not semantic independence.",
+    "No training performed; future split must keep both members together."
+  ]
+}
