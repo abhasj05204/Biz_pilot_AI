@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+
+test('guarded tools require explicit assumptions and block specific factual answers', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Guarded tools', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Guarded tools' })).toBeVisible();
+  const calculate = page.getByRole('button', {name:'Check and calculate'});
+  const consent = page.getByRole('checkbox', {name:'I confirm the entered values are my assumptions; blank fields are unknown.'});
+  await expect(calculate).toBeDisabled();
+  await consent.check();
+  await calculate.click();
+  await expect(page.getByText('No calculation performed. Please enter:')).toBeVisible();
+  const inputs = {
+    'First-month paid units':'100', 'Selling price per unit':'100', 'Variable cost per unit':'60',
+    'Monthly fixed expenses':'2000', 'Cash before setup':'10000', 'One-time setup cost':'5000',
+    'Monthly demand growth (fraction)':'0',
+  };
+  for (const [label,value] of Object.entries(inputs)) await page.getByLabel(label,{exact:true}).fill(value);
+  await expect(calculate).toBeDisabled();
+  await consent.check(); await calculate.click();
+  await expect(page.getByText('Closing cash: 29000.00',{exact:true})).toBeVisible();
+  await page.setViewportSize({width:360,height:920});
+  expect(await page.evaluate(()=>document.body.scrollWidth)).toBe(360);
+  await page.getByLabel('Selling price per unit',{exact:true}).fill('120');
+  await expect(page.getByText('Closing cash: 29000.00',{exact:true})).toHaveCount(0);
+  await expect(calculate).toBeDisabled();
+  await page.getByLabel('What do you need?').selectOption('specific_fact');
+  await page.getByLabel('Question',{exact:true}).fill('Exact current percentage of local customers buying this product?');
+  await page.getByRole('button',{name:'Check evidence'}).click();
+  await expect(page.getByText('Needs verified evidence.',{exact:false})).toBeVisible();
+  await page.getByLabel('What do you need?').selectOption('general_guidance');
+  await page.getByLabel('Question',{exact:true}).fill('customer validation paid orders interviews');
+  await page.getByRole('button',{name:'Check evidence'}).click();
+  await expect(page.getByText('General guidance only',{exact:false})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Source'}).first()).toBeVisible();
+});

@@ -33,6 +33,7 @@ import {
 } from "./api";
 import { CashChart, StrategyChart } from "./ComparisonCharts";
 import "./studio.css";
+import GuardedTools from "./GuardedTools";
 
 const initial = {
   title: "",
@@ -248,6 +249,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
     ["New analysis", LayoutGrid],
     ["Saved plans", FolderOpen],
     ["Manual tools", SlidersHorizontal],
+    ["Guarded tools", Workflow],
     ["Guide", BookOpen],
   ] as const;
   return (
@@ -608,6 +610,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
             </>
           )}
           {page === "Manual tools" && manual}
+          {page === "Guarded tools" && <GuardedTools />}
           {page === "Guide" && (
             <section>
               <h1>From idea to first test</h1>
@@ -1005,3 +1008,4 @@ function Results({
     </section>
   );
 }
+
