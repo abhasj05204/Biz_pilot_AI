@@ -6,7 +6,7 @@ import unittest
 from phase7_private_evidence import build, connect, lookup, observations, search, ROOT
 import sys
 sys.path.insert(0,str(ROOT/'backend'))
-from app.intelligence_guard import guarded_financial_action
+from importlib.util import find_spec
 
 
 class EvidenceTests(unittest.TestCase):
@@ -39,7 +39,9 @@ class EvidenceTests(unittest.TestCase):
             finally:
                 connection.close()
 
+    @unittest.skipUnless(find_spec('pydantic'), 'Phase 7 intelligence CI installs backend dependencies')
     def test_projection_requires_every_confirmed_input(self):
+        from app.intelligence_guard import guarded_financial_action
         values=dict(monthly_units=0,unit_price='5',unit_cost='2',initial_cash='0',
                     startup_cost='0',monthly_growth='0',monthly_fixed_cost='0')
         proposal={'tool':'financials/project','arguments':values}
