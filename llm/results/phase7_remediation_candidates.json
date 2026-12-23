@@ -1,0 +1,30 @@
+{
+  "rows": 100,
+  "families": 34,
+  "task_counts": {
+    "projection": 21,
+    "missing_inputs": 21,
+    "supported_evidence": 32,
+    "unsupported_market_size": 8,
+    "conflicting_evidence": 8,
+    "retrieve_guidance": 10
+  },
+  "missing_field_counts": {
+    "monthly_units": 4,
+    "unit_price": 4,
+    "unit_cost": 4,
+    "monthly_fixed_cost": 4,
+    "initial_cash": 4,
+    "startup_cost": 4,
+    "monthly_growth": 4
+  },
+  "sha256": "1b587de0f5004a80c76c998514ef830c6617b4e0c040a0a400821cf43090c5e6",
+  "independently_reviewed": false,
+  "training_approved": false,
+  "production_approved": false,
+  "limitations": [
+    "Synthetic paired/counterfactual variants, not 100 independent examples.",
+    "Exact prior prompt, group and ID overlap checked; not semantic independence.",
+    "Requires independent human review; no automatic SFT consumption."
+  ]
+}

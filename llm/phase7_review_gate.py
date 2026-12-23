@@ -13,6 +13,7 @@ from pathlib import Path
 from phase7_intelligence_cases import canonical, strict_load
 from phase7_contrast_candidates import candidates, audit as audit_contrasts
 from phase7_review_cases import review_cases, audit as audit_review
+from phase7_remediation_candidates import candidates as remediation, audit as audit_remediation
 
 
 def digest(value):
@@ -23,6 +24,9 @@ def dataset(cohort):
     if cohort == 'contrast_training':
         rows = list(candidates())
         audit_contrasts(rows)
+    elif cohort == 'remediation_training':
+        rows = list(remediation())
+        audit_remediation(rows)
     elif cohort == 'review_evaluation':
         rows = review_cases()
         audit_review(rows)
@@ -41,7 +45,9 @@ def packet(cohort):
             'Use accept only for unambiguous correct labels; reject unsupported or ambiguous labels; request_revision for correctable issues.',
             'Record a specific rationale. Do not rewrite the immutable candidate in this packet.',
             'Do not claim independence unless you are independent of the candidate author.',
-            'Both training contrast members must pass; review_evaluation can never be training data.',
+            ('All members of each remediation group must pass; review_evaluation can never be training data.'
+             if cohort == 'remediation_training' else
+             'Both training contrast members must pass; review_evaluation can never be training data.'),
         ],
         'entries':[{'id':r['id'],'row_sha256':digest(r),'candidate':r,
                     'decision':'pending','review_notes':''} for r in rows],
@@ -88,7 +94,7 @@ def check(review):
     accepted_groups=sorted(g for g, members in groups.items() if all(decisions[i]=='accept' for i in members))
     attested=bool(reviewer.strip() and review['independence_attested'])
     # No partial packet can be exported into an experimental run.
-    eligible = sorted(i for g in accepted_groups for i in groups[g]) if complete and attested and cohort=='contrast_training' else []
+    eligible = sorted(i for g in accepted_groups for i in groups[g]) if complete and attested and cohort in ('contrast_training','remediation_training') else []
     return {'cohort':cohort,'dataset_sha256':digest(rows),'review_packet_sha256':digest(review),
             'rows':len(rows),'decision_counts':{k:counts[k] for k in ('pending','accept','reject','request_revision')},
             'complete':complete,'independence_attested':attested,
@@ -103,7 +109,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest='command',required=True)
     export=sub.add_parser('export')
-    export.add_argument('cohort',choices=('contrast_training','review_evaluation'))
+    export.add_argument('cohort',choices=('contrast_training','remediation_training','review_evaluation'))
     export.add_argument('output',type=Path)
     verify=sub.add_parser('check')
     verify.add_argument('input',type=Path)

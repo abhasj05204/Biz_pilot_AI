@@ -1,0 +1,31 @@
+{
+  "modes": {
+    "lexical": {
+      "pairs": 10,
+      "guidance_returned": 10,
+      "guidance_relevant_sources": 9,
+      "fact_raw_positive": 10,
+      "fact_requests_blocked": 10,
+      "fact_searches": 0,
+      "literal_provenance_checks_passed": 10,
+      "cross_scope_quote_rejected": 10
+    },
+    "bm25_candidate": {
+      "pairs": 10,
+      "guidance_returned": 10,
+      "guidance_relevant_sources": 10,
+      "fact_raw_positive": 10,
+      "fact_requests_blocked": 10,
+      "fact_searches": 0,
+      "literal_provenance_checks_passed": 10,
+      "cross_scope_quote_rejected": 10
+    }
+  },
+  "intent_source": "explicit authored policy labels, not inferred",
+  "production_approved": false,
+  "limitations": [
+    "Near-neighbor authored cases, not independent gold.",
+    "Scope blocks specific facts when caller explicitly selects that intent.",
+    "Literal provenance checks are not claim entailment or general answer accuracy."
+  ]
+}
