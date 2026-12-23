@@ -6,6 +6,7 @@ on:
       - 'llm/test_phase7_*.py'
       - 'llm/results/phase7_*.json'
       - 'backend/app/**'
+      - 'data_collection/**'
       - 'rag/knowledge/**'
       - '.github/workflows/phase7-intelligence.yml'
   workflow_dispatch:
@@ -24,3 +25,4 @@ jobs:
       - run: python -m unittest discover -s llm -p 'test_phase7_*.py' -v
       - run: python llm/phase7_intelligence_cases.py "${RUNNER_TEMP}/phase7-candidates"
       - run: python llm/phase7_rag_eval.py
+      - run: python -m unittest discover -s data_collection -p 'test_*.py' -v
