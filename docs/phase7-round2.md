@@ -23,7 +23,7 @@ python llm/phase7_round2_plan.py /private/contrast.json /private/remediation.jso
 ```
 
 The reviewer identity and independence are self-attested, not remotely verified.
-Unreviewed or incomplete training candidates cannot reach the GPU runner.
+Unreviewed or incomplete training candidates cannot reach the independent-review GPU entry point. The explicitly experimental automated entry point below is separate.
 The plan includes 400 deterministic replay rows (10 original training families,
 40 examples per task; these are previously used synthetic rows, not independently
 reviewed new labels) plus up to 130 independently attested candidates.
@@ -75,3 +75,47 @@ python llm/phase7_review_csv.py export round2_evaluation /private/round2_evaluat
 ```
 Review it separately; the gate always excludes this cohort from training.
 Review notes are not inputs to model inference.
+
+## Explicit automated experiment (no human-review claim)
+
+When an independent reviewer is unavailable, `phase7_round2_automated.py`
+admits only the 100 structured remediation candidates after a deterministic
+prompt/label consistency audit. The 30 contrast candidates stay withheld.
+The receipt records zero reviewed rows, the audit method and counts, and
+`independently_reviewed: false`. It retains 400 replay rows and the same
+100 validation and 219 development evaluation rows. The original human
+gate remains fail-closed. Neither mode is eligible for production promotion.
+
+```sh
+python llm/phase7_round2_automated.py plan /private/automated_plan.json
+python llm/phase7_round2_automated.py train /private/BizPilot_Phase7_SFT_Result.zip /private/new_run
+python llm/phase7_round2_automated.py verify /private/new_run/BizPilot_Phase7_Round2_Result.zip /private/automated_verified.json
+```
+
+## Central private Drive storage
+
+1. Create `BizPilot_AI_Central` in the owner account's My Drive. Grant Editor
+   access only to named authorized accounts; general access must remain
+   Restricted. Other accounts add an identically named shortcut in My Drive.
+2. In Colab mount the signed-in authorized Drive, then run
+   `python llm/phase7_central_storage.py initialize` **once**, in the owner
+   runtime. Save the printed non-secret marker value privately.
+3. In each runtime run `python llm/phase7_central_storage.py check --expected-marker MARKER_FROM_OWNER`.
+   Do not initialize again in the other account. Compare marker values;
+   check actual cross-account access before long training.
+4. Copy (do not delete the original) the previous verified
+   `BizPilot_Phase7_SFT_Result.zip` into `models/`. The runner independently
+   validates its hash. Choose a unique new output directory under
+   `checkpoints/` for every run; the directory contains epoch checkpoints,
+   adapter, private metrics, receipt and result ZIP. Store verification reports
+   under `evaluation_results/` and logs under `training_logs/`.
+5. Keep private input datasets under `datasets/`. Never upload private
+   weights, credentials, predictions or datasets to GitHub.
+
+A shared My Drive folder is not an organizational Shared Drive or pooled
+storage quota. The uploading account may own its files. Mount authorization
+is still required for new runtimes; no credential shortcut is implemented.
+This preflight does not create a missing root, and detects wrong markers and
+write errors. Actual Colab shortcut behavior must be verified from both accounts.
+Epoch files persist in Drive when successfully written, but automatic training
+resume is not implemented; do not treat partial checkpoints as complete results.

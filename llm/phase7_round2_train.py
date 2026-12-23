@@ -56,9 +56,13 @@ def validation_summary(history):
 
 
 def run(archive,contrast_review,remediation_review,output):
+    return run_prepared(archive,output,prepare_files(contrast_review,remediation_review))
+
+
+def run_prepared(archive,output,prepared):
     if output.exists():
         raise ValueError('Use a new private output folder')
-    train,validation,evals,receipt=prepare_files(contrast_review,remediation_review)
+    train,validation,evals,receipt=prepared
     s=SETTINGS
     started=time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
