@@ -1,0 +1,183 @@
+{
+  "documents": 28,
+  "chunks": 29,
+  "corpus_sha256": "418281e6209ea9266058e6470178d9d69c3e1abef6521ec8208b263cee211344",
+  "cases_sha256": "74c4bd410ddd4eff1e0d734f63c300af154d9738505159725759c48cf55a9b7c",
+  "embedding_fingerprint": null,
+  "cohorts": {
+    "prior_development": {
+      "lexical_baseline": {
+        "1": {
+          "k_chunks": 1,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 18,
+          "answerable_hit_rate": 0.9,
+          "mean_source_recall": 0.775,
+          "mean_source_precision": 0.9,
+          "mean_reciprocal_rank_unique_sources": 0.9,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.161404
+        },
+        "3": {
+          "k_chunks": 3,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 20,
+          "answerable_hit_rate": 1.0,
+          "mean_source_recall": 1.0,
+          "mean_source_precision": 0.433333,
+          "mean_reciprocal_rank_unique_sources": 0.95,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.161404
+        },
+        "5": {
+          "k_chunks": 5,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 20,
+          "answerable_hit_rate": 1.0,
+          "mean_source_recall": 1.0,
+          "mean_source_precision": 0.265,
+          "mean_reciprocal_rank_unique_sources": 0.95,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.161404
+        }
+      },
+      "bm25_candidate": {
+        "1": {
+          "k_chunks": 1,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 20,
+          "answerable_hit_rate": 1.0,
+          "mean_source_recall": 0.85,
+          "mean_source_precision": 1.0,
+          "mean_reciprocal_rank_unique_sources": 1.0,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.110765
+        },
+        "3": {
+          "k_chunks": 3,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 20,
+          "answerable_hit_rate": 1.0,
+          "mean_source_recall": 1.0,
+          "mean_source_precision": 0.433333,
+          "mean_reciprocal_rank_unique_sources": 1.0,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.110765
+        },
+        "5": {
+          "k_chunks": 5,
+          "answerable_cases": 20,
+          "unsupported_cases": 10,
+          "answerable_hit_count": 20,
+          "answerable_hit_rate": 1.0,
+          "mean_source_recall": 1.0,
+          "mean_source_precision": 0.26,
+          "mean_reciprocal_rank_unique_sources": 1.0,
+          "unsupported_with_positive_retrieval_count": 10,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.110765
+        }
+      }
+    },
+    "new_paraphrases": {
+      "lexical_baseline": {
+        "1": {
+          "k_chunks": 1,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 18,
+          "answerable_hit_rate": 0.9,
+          "mean_source_recall": 0.8,
+          "mean_source_precision": 0.9,
+          "mean_reciprocal_rank_unique_sources": 0.9,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.151958
+        },
+        "3": {
+          "k_chunks": 3,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 19,
+          "answerable_hit_rate": 0.95,
+          "mean_source_recall": 0.9,
+          "mean_source_precision": 0.366667,
+          "mean_reciprocal_rank_unique_sources": 0.916667,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.151958
+        },
+        "5": {
+          "k_chunks": 5,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 19,
+          "answerable_hit_rate": 0.95,
+          "mean_source_recall": 0.925,
+          "mean_source_precision": 0.2325,
+          "mean_reciprocal_rank_unique_sources": 0.916667,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 0.151958
+        }
+      },
+      "bm25_candidate": {
+        "1": {
+          "k_chunks": 1,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 19,
+          "answerable_hit_rate": 0.95,
+          "mean_source_recall": 0.825,
+          "mean_source_precision": 0.95,
+          "mean_reciprocal_rank_unique_sources": 0.95,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.071114
+        },
+        "3": {
+          "k_chunks": 3,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 19,
+          "answerable_hit_rate": 0.95,
+          "mean_source_recall": 0.9,
+          "mean_source_precision": 0.366667,
+          "mean_reciprocal_rank_unique_sources": 0.95,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.071114
+        },
+        "5": {
+          "k_chunks": 5,
+          "answerable_cases": 20,
+          "unsupported_cases": 8,
+          "answerable_hit_count": 19,
+          "answerable_hit_rate": 0.95,
+          "mean_source_recall": 0.9,
+          "mean_source_precision": 0.225,
+          "mean_reciprocal_rank_unique_sources": 0.95,
+          "unsupported_with_positive_retrieval_count": 8,
+          "unsupported_with_positive_retrieval_rate": 1.0,
+          "unsupported_mean_top_score": 7.071114
+        }
+      }
+    }
+  },
+  "production_approved": false,
+  "limitations": [
+    "Both cohorts are corpus-aware authored development cases, not independent gold.",
+    "Positive retrieval of unsupported facts does not establish answerability.",
+    "No model generation or production ranker selection; dense/hybrid require real local embeddings."
+  ]
+}
