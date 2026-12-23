@@ -62,6 +62,16 @@ def prepare(packets):
         reviews[name]={key:checked[key] for key in ('dataset_sha256','review_packet_sha256',
                       'decision_counts','complete','independence_attested','accepted_groups',
                       'experimental_training_candidate_ids')}
+    return assemble(fresh,reviews)
+
+
+def prepare_automated():
+    from phase7_round2_auto_audit import audited_candidates
+    fresh,auto_audit=audited_candidates()
+    return assemble(fresh,{},auto_audit)
+
+
+def assemble(fresh,reviews,auto_audit=None):
     missing=set(); binding=set()
     for r in fresh:
         a=strict_load(r['messages'][-1]['content'])
@@ -103,6 +113,11 @@ def prepare(packets):
                             'Replay is previously used, automatically audited synthetic data, not human-reviewed.',
                             'Evaluation cohorts are fictional development diagnostics, not independent gold.',
                             'Exact overlap checks do not prove semantic independence.']}
+    if auto_audit is not None:
+        receipt.update(admission_mode='automated_synthetic_experimental',independently_reviewed=False,
+                       reviews={},reviewed_candidate_rows=0,automated_candidate_rows=len(fresh),
+                       automated_audit=auto_audit)
+        receipt['limitations'][0]='No independent human review; experimental automated admission only.'
     return train,validation,evals,receipt
 
 
