@@ -1,0 +1,25 @@
+{
+  "scope": "Synthetic regression only. Direct API replay uses reference inputs.",
+  "reference_api_passed": {
+    "market_size": 32,
+    "financial_metrics": 28
+  },
+  "recorded_exact_calls": {
+    "base": {
+      "market_size": 32,
+      "financial_metrics": 27
+    },
+    "previous_v2": {
+      "market_size": 1,
+      "financial_metrics": 4
+    },
+    "new": {
+      "market_size": 30,
+      "financial_metrics": 0
+    }
+  },
+  "steps": 501,
+  "epoch": 3.0,
+  "best_checkpoint": "checkpoint-167",
+  "best_validation_loss": 1.149795651435852
+}
