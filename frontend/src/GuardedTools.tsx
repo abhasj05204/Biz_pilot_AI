@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import MarketFacts, { type HistoricalFact } from './MarketFacts';
 import { post, type Grounded, type Scenario } from './api';
 
 const fields = {
@@ -20,8 +21,10 @@ type FinancialResult =
   | { status: 'ready'; intent: 'financials/project'; projection: Scenario['projection'] }
   | { status: 'ready'; intent: 'financials/scenarios'; scenarios: Scenario[] };
 type EvidenceResult = {
-  status: 'guidance_only' | 'needs_verified_evidence' | 'no_evidence';
+  status: 'guidance_only' | 'needs_verified_evidence' | 'no_evidence' | 'verified_facts';
   evidence: Grounded['evidence'];
+  facts?: HistoricalFact[];
+  detail?: string | null;
   retrieval_mode: 'lexical' | 'dense' | 'hybrid' | null;
 };
 
@@ -126,7 +129,7 @@ function EvidenceTool() {
   }
   return <section className="report">
     <h2>Evidence and guidance</h2>
-    <p>Search reviewed planning notes, or identify requests that need verified external evidence. This tool does not generate factual answers.</p>
+    <p>Search reviewed planning notes or look up supported historical country statistics. This tool does not generate facts.</p>
     <form onSubmit={e => { e.preventDefault(); void retrieve(); }}>
       <fieldset disabled={busy}>
         <label>What do you need?<select required value={intent} onChange={e => { setIntent(e.target.value as EvidenceIntent | ''); invalidate(); }}>
@@ -141,6 +144,8 @@ function EvidenceTool() {
     </form>
     {error && <p role="alert" className="error">{error}</p>}
     {result?.status === 'needs_verified_evidence' && <p role="status">Needs verified evidence. Planning notes cannot establish this specific fact. No factual answer or citation was generated.</p>}
+    {result?.status === 'verified_facts' && <div role="status"><p>{result.detail}</p><MarketFacts facts={result.facts ?? []} /></div>}
+    {result?.status === 'needs_verified_evidence' && result.detail && <p>{result.detail}</p>}
     {result?.status === 'no_evidence' && <p role="status">No relevant guidance found.</p>}
     {result?.status === 'guidance_only' && <div>
       <p role="status">General guidance only · {result.retrieval_mode} retrieval. These notes do not establish local statistics or claim accuracy.</p>
