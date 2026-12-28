@@ -3,6 +3,8 @@ import { post, type Grounded } from './api';
 
 type Task = {
   intent: string;
+  recommendation?: string;
+  origin?: string;
   status: string;
   message: string;
   inputs: Record<string, string>;
@@ -24,6 +26,7 @@ const labels: Record<string, string> = {
 const label = (key: string) => labels[key] ?? key.replaceAll('_', ' ');
 
 export default function QuestionRouter() {
+  const [useAI, setUseAI] = useState(false);
   const [query, setQuery] = useState('');
   const [turns, setTurns] = useState<string[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -35,7 +38,7 @@ export default function QuestionRouter() {
     setBusy(true);
     setError('');
     try {
-      const response = await post<Task[]>('guarded/route', { ...turn, confirmed });
+      const response = await post<Task[]>('guarded/route', { ...turn, confirmed, use_ai: useAI });
       setTasks(response);
       if (!confirmed) {
         setTurns([...turn.history, turn.query].slice(-5));
@@ -62,6 +65,10 @@ export default function QuestionRouter() {
       <textarea id="business-question" value={query} onChange={event => setQuery(event.target.value)}
         required maxLength={2000} rows={4} disabled={busy}
         placeholder="Calculate profit. Monthly units 150, price ₹400, unit cost ₹240, fixed cost ₹12,000, cash ₹50,000." />
+      <label><input type="checkbox" checked={useAI} disabled={busy}
+        onChange={event => setUseAI(event.target.checked)} />
+        Let the configured AI provider choose advice using this question, recent questions and guidance excerpts
+      </label>
       <button type="submit" disabled={busy || !query.trim()}>{busy ? 'Working…' : 'Ask'}</button>
       {turns.length > 0 && <button type="button" disabled={busy} onClick={() => {
         setTurns([]); setTasks([]); setSubmitted(undefined); setQuery(''); setError('');
@@ -73,6 +80,10 @@ export default function QuestionRouter() {
       {tasks.map(task => <section key={task.intent}>
         <h3>{label(task.intent)}</h3>
         <p>{task.message}</p>
+        {task.recommendation && <div>
+          <strong>Suggested next step ({task.origin})</strong>
+          <p>{task.recommendation}</p>
+        </div>}
         {task.missing.length > 0 && <p>Missing inputs: {task.missing.map(label).join(', ')}</p>}
         {Object.keys(task.issues).length > 0 && <ul>
           {Object.entries(task.issues).map(([key, issue]) => <li key={key}>{label(key)} — {issue}</li>)}

@@ -5,6 +5,9 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
 
+from .advisory import OPTIONS, PROMPTS, local_option, render, topic_for
+from .config import get_settings
+from .llm import CompatibleProvider, ProviderError
 from .calculators import FinancialCall, MarketCall, calculate
 from .guarded_routes import EvidenceRequest, ScopedEvidenceResponse, evidence
 from .intent_routing import COUNT, FIELDS, FOLLOW, classify, clean, extract, sections
@@ -20,6 +23,7 @@ class RouteRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     query: Query
     history: list[Query] = Field(default_factory=list, max_length=5)
+    use_ai: StrictBool = False
     confirmed: StrictBool = False
     strategy: StrategyInput | None = None
 
@@ -34,6 +38,8 @@ class RoutedTask(BaseModel):
     currency: str | None = None
     result: dict[str, str | int | None] | None = None
     evidence: ScopedEvidenceResponse | None = None
+    recommendation: str | None = None
+    origin: Literal["local", "provider", "fallback"] | None = None
     candidates: list[Candidate] | None = None
 
 
@@ -124,7 +130,7 @@ def guidance_task(intent, source, payload, request):
     )
     try:
         result = evidence(EvidenceRequest(intent="specific_fact" if factual else "general_guidance",
-                                          query=source), request)
+                                          query=source[:4000]), request)
     except HTTPException as exc:
         if exc.status_code not in {429, 503}:
             raise
@@ -134,7 +140,30 @@ def guidance_task(intent, source, payload, request):
         "guidance_only": "Related guidance from the knowledge base.",
         "no_evidence": "No relevant guidance was found. Add details about the business or goal.",
     }
-    return RoutedTask(intent=intent, status=result.status, message=messages[result.status], evidence=result)
+    task = RoutedTask(intent=intent, status=result.status, message=messages[result.status], evidence=result)
+    topic = topic_for(intent, source)
+    if factual or topic not in OPTIONS:
+        return task
+    context = " ".join([*payload.history, payload.query])
+    option = local_option(context)
+    task.origin = "local"
+    if payload.use_ai and not payload.confirmed:
+        task.origin = "fallback"
+        settings = get_settings()
+        if settings.llm_base_url and settings.llm_api_key and settings.llm_model:
+            try:
+                provider = CompatibleProvider(settings.llm_base_url, settings.llm_api_key.get_secret_value(),
+                                              settings.llm_model, timeout=8)
+                option = provider.select_advice(
+                    PROMPTS[topic] + (" " + PROMPTS["follow"] if payload.history else ""),
+                    dict(question=payload.query, history=payload.history, options=OPTIONS[topic],
+                         guidance=[item.excerpt[:400] for item in result.evidence[:2]]),
+                )
+                task.origin = "provider"
+            except (ProviderError, ValueError):
+                pass
+    task.recommendation = render(topic, context, option)
+    return task
 
 
 @router.post("/route", response_model=list[RoutedTask])
@@ -148,6 +177,10 @@ def route_question(payload: RouteRequest, request: Request):
         matches = [intent for intent in previous_intents if applicable_history(payload.history, intent) and any(extract(clean(payload.query), intent))]
         if len(matches) == 1:
             tasks = {matches[0]: clean(payload.query)}
+        elif not matches and re.search(r"^(what if|and if|now |ab |aur agar|instead|same for)", clean(payload.query)):
+            prior = classify(payload.history[-1])
+            if len(prior) == 1 and prior[0] in OPTIONS:
+                tasks = {prior[0]: clean(payload.history[-1] + " " + payload.query)[:3900]}
         elif matches:
             return [RoutedTask(intent="general", status="clarify",
                                message="Specify which calculation these inputs belong to.")]
