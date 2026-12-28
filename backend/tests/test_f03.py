@@ -85,3 +85,25 @@ def test_followup_preserves_industry_and_language():
     assert row["intent"] == "gtm"
     assert "actual visits" in row["recommendation"]
     assert row["origin"] == "local"
+
+
+@pytest.mark.parametrize("option", [0, 1])
+def test_provider_accepts_only_valid_option(option):
+    provider = CompatibleProvider("https://example.org", "test", "example")
+    with patch("httpx.Client.stream") as stream:
+        stream.return_value.__enter__.return_value = httpx.Response(
+            200, request=httpx.Request("POST", provider.url),
+            json={"choices": [{"message": {"content": f'{{"option":{option}}}'}}]})
+        assert provider.select_advice("pick", {}) == option
+        assert stream.call_count == 1
+
+
+def test_provider_malformed_message_retries():
+    provider = CompatibleProvider("https://example.org", "test", "example")
+    with patch("httpx.Client.stream") as stream:
+        stream.return_value.__enter__.return_value = httpx.Response(
+            200, request=httpx.Request("POST", provider.url),
+            json={"choices": [{"message": None}]})
+        with pytest.raises(ProviderError, match="invalid_structured_response"):
+            provider.select_advice("pick", {})
+        assert stream.call_count == 2
