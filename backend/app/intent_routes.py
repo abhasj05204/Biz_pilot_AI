@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
 from .advisory import OPTIONS, PROMPTS, local_option, render, topic_for
 from .config import get_settings
 from .llm import CompatibleProvider, ProviderError
+from .market_data import parse_question
+from .guidance_search import factual_request
 from .calculators import FinancialCall, MarketCall, calculate
 from .guarded_routes import EvidenceRequest, ScopedEvidenceResponse, evidence
 from .intent_routing import COUNT, FIELDS, FOLLOW, classify, clean, extract, sections
@@ -16,7 +18,7 @@ from .strategy import StrategyInput, recommend, Candidate
 router = APIRouter(prefix="/api/v1/guarded", tags=["guarded tools"])
 Query = Annotated[str, Field(min_length=1, max_length=2000)]
 Status = Literal["clarify", "confirm", "calculated", "needs_verified_evidence",
-                 "guidance_only", "no_evidence", "unavailable", "recommended"]
+                 "guidance_only", "no_evidence", "unavailable", "recommended", "verified_facts"]
 
 
 class RouteRequest(BaseModel):
@@ -125,7 +127,7 @@ def guidance_task(intent, source, payload, request):
     if intent == "strategy" and payload.strategy is not None:
         return RoutedTask(intent=intent, status="recommended", message="Provisional business model comparison.",
                           candidates=recommend(payload.strategy))
-    factual = intent in {"market_research", "competitors"} or bool(
+    factual = intent in {"market_research", "competitors"} or factual_request(source) or bool(
         re.search(r"\b(?:exact|actual|current|latest|statistics|market share|kitna percent)\b", source)
     )
     try:
@@ -136,13 +138,14 @@ def guidance_task(intent, source, payload, request):
             raise
         return RoutedTask(intent=intent, status="unavailable", message=str(exc.detail))
     messages = {
+        "verified_facts": "Historical country-level evidence retrieved; not a live market estimate.",
         "needs_verified_evidence": "A verified source covering the business, location and period is needed.",
         "guidance_only": "Related guidance from the knowledge base.",
         "no_evidence": "No relevant guidance was found. Add details about the business or goal.",
     }
-    task = RoutedTask(intent=intent, status=result.status, message=messages[result.status], evidence=result)
+    task = RoutedTask(intent=intent, status=result.status, message=result.detail or messages[result.status], evidence=result)
     topic = topic_for(intent, source)
-    if factual or topic not in OPTIONS:
+    if factual or result.status in {"verified_facts", "needs_verified_evidence"} or topic not in OPTIONS:
         return task
     context = " ".join([*payload.history, payload.query])
     option = local_option(context)
@@ -168,6 +171,9 @@ def guidance_task(intent, source, payload, request):
 
 @router.post("/route", response_model=list[RoutedTask])
 def route_question(payload: RouteRequest, request: Request):
+    # Preserve complete comparison questions rather than splitting on "and".
+    if parse_question(payload.query):
+        return [guidance_task("market_research", payload.query, payload, request)]
     tasks = group(payload.query)
     if set(tasks) == {"general"} and payload.history:
         # A continuation must contain recognized calculator fields.

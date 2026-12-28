@@ -9,6 +9,7 @@ from .finance import Projection
 from .grounded_analysis import EvidenceItem
 from .intelligence_guard import guarded_financial_action, scoped_retrieval
 from .rag_service import load_index
+from .market_data import market_answer
 from .rate_limit import RateLimiter
 from .scenarios import ScenarioResult
 
@@ -76,21 +77,46 @@ class EvidenceRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
 
 
+class HistoricalFact(BaseModel):
+    evidence_id: str
+    source_id: str
+    title: str
+    country: str
+    country_code: str
+    indicator: str
+    year: int
+    value: str
+    unit: str
+    url: str
+    snapshot_date: str
+    publication_date: str | None = None
+    source_sha256: str
+    license: str
+    license_url: str
+    scope: str
+    kind: Literal["historical_statistic"]
+
+
 class ScopedEvidenceResponse(BaseModel):
-    status: Literal['guidance_only', 'needs_verified_evidence', 'no_evidence']
+    status: Literal['guidance_only', 'needs_verified_evidence', 'no_evidence', 'verified_facts']
     evidence: list[EvidenceItem]
     retrieval_mode: Literal['lexical', 'dense', 'hybrid'] | None
+    facts: list[HistoricalFact] = Field(default_factory=list)
+    detail: str | None = None
 
 
 @router.post('/evidence', response_model=ScopedEvidenceResponse)
 def evidence(payload: EvidenceRequest, request: Request):
-    # A request for specific facts never searches a methodology-only corpus.
-    if payload.intent == 'specific_fact':
-        decision = scoped_retrieval(None, payload.query, intent=payload.intent)
-        return ScopedEvidenceResponse(status=decision.status, evidence=[], retrieval_mode=None)
+    # Both lanes have bounded request rates; facts never search methodology.
     if not retrieval_limit.allow(request.client.host if request.client else 'unknown'):
         raise HTTPException(429, 'Try searching again in a minute.', headers={'Retry-After':'60'})
     settings = get_settings()
+    from .guidance_search import factual_request
+    from .market_data import parse_question
+    if payload.intent == 'specific_fact' or factual_request(payload.query) or parse_question(payload.query):
+        facts, detail = market_answer(settings.market_snapshot_path, payload.query)
+        return ScopedEvidenceResponse(status='verified_facts' if facts else 'needs_verified_evidence',
+                                      evidence=[], facts=facts, detail=detail, retrieval_mode=None)
     try:
         index = load_index(settings.rag_manifest or str(DEFAULT_MANIFEST), settings.rag_retrieval_mode,
                            settings.rag_embedding_model_path, settings.rag_index_path)

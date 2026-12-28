@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { post, type Grounded } from './api';
 
+import MarketFacts, { type HistoricalFact } from './MarketFacts';
+
 type Task = {
   intent: string;
   recommendation?: string;
@@ -12,7 +14,7 @@ type Task = {
   issues: Record<string, string>;
   currency: string | null;
   result: Record<string, string | number | null> | null;
-  evidence: { evidence: Grounded['evidence'] } | null;
+  evidence: { evidence: Grounded['evidence']; facts?: HistoricalFact[] } | null;
 };
 
 const labels: Record<string, string> = {
@@ -97,8 +99,9 @@ export default function QuestionRouter() {
             <dd>{value ?? (key === 'runway_months' ? 'No operating loss' : 'Unreachable at this price')}</dd>
           </div>)}
         </dl>}
+        {task.evidence?.facts && <MarketFacts facts={task.evidence.facts} />}
         {task.evidence?.evidence.map(item => <blockquote key={item.evidence_id}>
-          <p>{item.excerpt}</p><cite>{item.title}</cite>
+          <p>{item.excerpt}</p><cite><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a> · {item.evidence_id}</cite><p>{item.scope || "General methodology; not verified local statistics."}</p>
         </blockquote>)}
       </section>)}
     </div>
