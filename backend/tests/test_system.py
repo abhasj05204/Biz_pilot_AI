@@ -31,3 +31,39 @@ def test_openapi():
 def test_environment_configuration(monkeypatch):
     monkeypatch.setenv('BIZPILOT_ENVIRONMENT', 'test')
     assert Settings().environment == 'test'
+
+
+def test_readiness_waits_for_account_schema(monkeypatch):
+    from sqlalchemy import create_engine, text
+    from sqlalchemy.pool import StaticPool
+
+    engine = create_engine(
+        'sqlite://', connect_args={'check_same_thread': False}, poolclass=StaticPool
+    )
+    monkeypatch.setattr('app.main.get_engine', lambda: engine)
+    monkeypatch.setattr(
+        'app.main.get_settings',
+        lambda: Settings(auth_required=True, database_url='sqlite://'),
+    )
+    try:
+        with engine.begin() as connection:
+            for table in ('business_ideas', 'analysis_runs', 'saved_plans'):
+                connection.execute(text(f'CREATE TABLE {table} (id INTEGER PRIMARY KEY)'))
+
+        with TestClient(create_app()) as client:
+            assert client.get('/health').status_code == 200
+            assert client.get('/ready').status_code == 503
+
+            with engine.begin() as connection:
+                connection.execute(text('CREATE TABLE user_accounts (id INTEGER PRIMARY KEY)'))
+                connection.execute(text('CREATE TABLE login_sessions (token_hash TEXT PRIMARY KEY)'))
+                connection.execute(text('ALTER TABLE business_ideas ADD COLUMN owner_id INTEGER'))
+
+            assert client.get('/ready').status_code == 503
+
+            with engine.begin() as connection:
+                connection.execute(text('ALTER TABLE saved_plans ADD COLUMN owner_id INTEGER'))
+
+            assert client.get('/ready').status_code == 200
+    finally:
+        engine.dispose()

@@ -34,6 +34,8 @@ Local mode uses explicit rules and retrieves related project notes. It cannot me
 
 ## Development
 
+See the [final master plan](docs/FINAL_MASTER_PLAN.md) and [phase progress](docs/FINAL_PROGRESS.md).
+
 See [verification and release gaps](docs/STUDIO.md), [architecture](docs/ARCHITECTURE.md) and [API schema](http://127.0.0.1:8000/docs). Historical setup docs describe earlier milestones. For host development, use Python 3.13, Node 22 and a disposable PostgreSQL database. Set BIZPILOT_DATABASE_URL to a host-accessible postgresql+psycopg URL, not the container hostname. Run in separate terminals.
 
 ```powershell
@@ -52,4 +54,4 @@ npm run build
 npm run dev
 ```
 
-The two Playwright tests require a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.
+The Playwright suite require a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.
