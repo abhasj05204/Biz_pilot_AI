@@ -1,5 +1,5 @@
-from decimal import Decimal, ROUND_HALF_UP
-from pydantic import BaseModel, Field
+from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING, localcontext
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 CENT = Decimal('0.01')
 
@@ -7,6 +7,15 @@ def money(value: Decimal) -> Decimal:
     return value.quantize(CENT, rounding=ROUND_HALF_UP)
 
 class FinancialInputs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def reject_boolean(cls,value):
+        if isinstance(value,bool):
+            raise ValueError("Boolean is not a financial input")
+        return value
+
     monthly_units: int = Field(ge=0, le=100000000)
     unit_price: Decimal = Field(ge=0, max_digits=14, decimal_places=2)
     unit_cost: Decimal = Field(ge=0, max_digits=14, decimal_places=2)
@@ -32,12 +41,28 @@ class Projection(BaseModel):
     closing_cash: Decimal
 
 
-def project(inputs: FinancialInputs) -> Projection:
+def break_even_units(price: Decimal, cost: Decimal, fixed: Decimal) -> int | None:
+    if not fixed:
+        return 0
+    margin = price - cost
+    return int((fixed / margin).to_integral_value(rounding=ROUND_CEILING)) if margin > 0 else None
+
+
+def project(inputs: FinancialInputs, horizon: int = 12) -> Projection:
+    if horizon not in (12, 24, 36):
+        raise ValueError("Unsupported projection horizon")
+    # Long-horizon compound growth can exceed default Decimal precision.
+    with localcontext() as ctx:
+        ctx.prec = 60
+        return _project(inputs, horizon)
+
+
+def _project(inputs: FinancialInputs, horizon: int) -> Projection:
     opening = money(inputs.initial_cash - inputs.startup_cost)
     cash = opening
     demand = Decimal(inputs.monthly_units)
     months = []
-    for month in range(1, 13):
+    for month in range(1, horizon+1):
         units = int(demand.to_integral_value(rounding=ROUND_HALF_UP))
         revenue = money(units * inputs.unit_price)
         variable = money(units * inputs.unit_cost)

@@ -174,6 +174,11 @@ def route_question(payload: RouteRequest, request: Request):
     # Preserve complete comparison questions rather than splitting on "and".
     if parse_question(payload.query):
         return [guidance_task("market_research", payload.query, payload, request)]
+    # Advanced financial metrics have additional assumptions. Never answer them
+    # with the legacy operating-profit calculation or a generative substitute.
+    if re.search(r"\b(?:net profit|gross profit|gross margin|net margin|roi|return on investment|payback|cac|ltv|unit economics|mrr|arr|churn|working capital|sensitivity|24.month|36.month|top.down|bottom.up|funding shortfall|financial projection|scenario analysis)\b", clean(payload.query)):
+        return [RoutedTask(intent="financial_analysis", status="clarify",
+            message="Use Advanced finance to enter and confirm the required assumptions. No advanced estimate was generated from incomplete or ambiguous text.")]
     tasks = group(payload.query)
     if set(tasks) == {"general"} and payload.history:
         # A continuation must contain recognized calculator fields.

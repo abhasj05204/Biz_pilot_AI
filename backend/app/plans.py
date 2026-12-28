@@ -1,4 +1,5 @@
 """Compose a transparent plan without inventing financial assumptions."""
+from typing import Literal
 from pydantic import BaseModel, Field, ConfigDict
 from .intelligence import AnalysisInput
 from .grounded_analysis import GroundedResponse
@@ -10,6 +11,7 @@ from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 
 class Options(BaseModel):
     selected_model: str | None = None
+    horizon: Literal[12,24,36] = 12
     downside_sales_factor: float = Field(default=0.7, ge=0, le=1)
     upside_sales_factor: float = Field(default=1.3, ge=1, le=2)
 
@@ -43,10 +45,10 @@ def compose_plan(payload: PlanInput) -> BusinessPlan:
     selected = payload.selected_model or ranked[0].model
     if selected not in {c.model for c in ranked}:
         raise ValueError('Unknown model')
-    scenarios = compare_scenarios(ScenarioInput(base=payload.financials,
+    scenarios = compare_scenarios(ScenarioInput(base=payload.financials, horizon=payload.horizon,
         downside_sales_factor=payload.downside_sales_factor,
         upside_sales_factor=payload.upside_sales_factor))
-    return BusinessPlan(selected_model=selected, scenarios=scenarios,
+    return BusinessPlan(selected_model=selected, scenarios=scenarios, horizon=payload.horizon,
         downside_sales_factor=payload.downside_sales_factor,
         upside_sales_factor=payload.upside_sales_factor, title=payload.title, currency=payload.currency,
         request=payload.request, grounded=payload.grounded,

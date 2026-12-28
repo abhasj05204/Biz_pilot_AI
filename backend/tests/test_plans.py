@@ -33,3 +33,13 @@ def test_invalid_citation():
     p=payload()
     p['grounded']['citations']=['unknown']
     assert TestClient(app).post('/api/v1/plans',json=p).status_code==422
+
+def test_extended_plan_projection_and_pdf():
+    p=payload()
+    p["horizon"]=36
+    r=TestClient(app).post('/api/v1/plans',json=p)
+    assert r.status_code==200
+    assert r.json()["horizon"]==36
+    assert len(r.json()["projection"]["months"])==36
+    assert r.json()["projection"]["closing_cash"]=="77000.00"
+    assert TestClient(app).post('/api/v1/plans/pdf',json=p).content.startswith(b'%PDF-')

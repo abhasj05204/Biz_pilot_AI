@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test';
+
+test('confirmed advanced financial projection and market estimate use real calculator APIs',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Manual tools',exact:true}).click();
+ await page.getByRole('button',{name:'Advanced finance',exact:true}).click();
+ await page.getByLabel('Projection horizon').selectOption('24');
+ const fields=[['Starting monthly units / active subscribers','100'],['Price per sale / monthly subscriber / transaction value','10'],['All variable costs per unit','4'],['Monthly fixed expenses','200'],['Initial available cash','1000'],['Upfront startup cost','500'],['Net monthly unit growth (%)','0']];
+ for(const [label,value] of fields) await page.getByLabel(label,{exact:true}).fill(value);
+ await expect(page.getByRole('button',{name:'Calculate advanced finance'})).toBeDisabled();
+ await page.getByLabel('I confirm these assumptions and periods are correct.').check();
+ const api=page.waitForResponse(r=>r.url().endsWith('/guarded/financial-analysis'));
+ await page.getByRole('button',{name:'Calculate advanced finance'}).click();
+ const response=await api;expect(response.status()).toBe(200);
+ const data=await response.json();expect(data.base.projection.closing_cash).toBe('10100.00');
+ await expect(page.getByText('INR 1000.00',{exact:true}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Annual projection totals'})).toBeVisible();
+ await expect(page.getByRole('cell',{name:'10100.00',exact:true}).first()).toBeVisible();
+ await page.getByRole('button',{name:'Market sizing methods'}).click();
+ await page.getByLabel('name',{exact:true}).fill('Pilot');
+ await page.getByLabel('geography',{exact:true}).fill('India');
+ await page.getByLabel('Potential buyers').fill('1000');
+ await page.getByLabel('Annual spend per buyer').fill('100');
+ await page.getByLabel('Serviceable share (%)').fill('50');
+ await page.getByLabel('Capture of serviceable share (%)').fill('10');
+ await page.getByLabel('I confirm all sizing assumptions.').check();
+ await page.getByRole('button',{name:'Calculate market estimates'}).click();
+ await expect(page.getByText('TAM: INR 100000.00',{exact:true})).toBeVisible();
+ await expect(page.getByText('SOM: INR 5000.00',{exact:true})).toBeVisible();
+});

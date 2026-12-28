@@ -41,7 +41,7 @@ export async function post<T>(path:string, payload:unknown):Promise<T> {
 export type AnalysisRequest={idea:string;geography:string;constraints:string};
 export type StrategyRequest={delivery:string;recurring_need:boolean;has_inventory:boolean;serves_businesses:boolean;low_capital:boolean};
 export type FinanceRequest=Record<string,string|number>;
-export type PlanRequest={title:string;currency:string;request:AnalysisRequest;grounded:Grounded;strategy:StrategyRequest;financials:FinanceRequest};
+export type PlanRequest={title:string;currency:string;request:AnalysisRequest;grounded:Grounded;strategy:StrategyRequest;financials:FinanceRequest;horizon?:number};
 export type Plan={title:string;currency:string;grounded:Grounded;strategies:Candidate[];projection:Scenario['projection'];limitations:string[]};
 export async function downloadPlan(payload:PlanRequest){
  const r=await apiFetch('/api/v1/plans/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});

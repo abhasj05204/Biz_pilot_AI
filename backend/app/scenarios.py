@@ -1,9 +1,11 @@
 from decimal import Decimal
+from typing import Literal
 from pydantic import BaseModel, Field
-from .finance import FinancialInputs, Projection, project, money
+from .finance import FinancialInputs, Projection, project, break_even_units
 
 class ScenarioInput(BaseModel):
     base: FinancialInputs
+    horizon: Literal[12,24,36] = 12
     downside_sales_factor: Decimal = Field(default=Decimal('0.7'), ge=0, le=1)
     upside_sales_factor: Decimal = Field(default=Decimal('1.3'), ge=1, le=2)
 
@@ -20,9 +22,8 @@ def compare_scenarios(request: ScenarioInput) -> list[ScenarioResult]:
         units = int((request.base.monthly_units * factor).to_integral_value(rounding=ROUND_HALF_UP))
         # Derived demand may exceed the cap on user-entered starting units.
         inputs = request.base.model_copy(update={'monthly_units': units})
-        p = project(inputs)
-        margin = inputs.unit_price - inputs.unit_cost
-        threshold = int((inputs.monthly_fixed_cost / margin).to_integral_value(rounding=ROUND_CEILING)) if margin > 0 else None
+        p = project(inputs, request.horizon)
+        threshold = break_even_units(inputs.unit_price, inputs.unit_cost, inputs.monthly_fixed_cost)
         first = 0 if p.opening_cash_after_startup < 0 else next((m.month for m in p.months if m.closing_cash < 0),None)
         results.append(ScenarioResult(name=name,projection=p,break_even_units=threshold,first_negative_cash_month=first))
     return results
