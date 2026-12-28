@@ -142,6 +142,8 @@ class CompatibleProvider:
         try:
             payload = json.loads(raw)
             choice = payload["choices"][0]
+            if not isinstance(choice, dict):
+                raise ValueError("Malformed choice")
             message = choice["message"]
             if not message.get("content"):
                 raise ValueError("Missing assistant content")

@@ -75,3 +75,13 @@ def test_rate_limit_fallback():
         row, = client.post("/api/v1/guarded/route", json={"query": "launch a clinic", "use_ai": True}).json()
         assert row["origin"] == "fallback" and row["recommendation"]
         assert send.call_count == 1
+
+
+def test_followup_preserves_industry_and_language():
+    with patch("app.intent_routes.evidence", library):
+        row, = client.post("/api/v1/guarded/route", json={
+            "query": "Ab budget kam hai", "history": ["How should I launch a salon?"]
+        }).json()
+    assert row["intent"] == "gtm"
+    assert "actual visits" in row["recommendation"]
+    assert row["origin"] == "local"

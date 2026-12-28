@@ -68,6 +68,34 @@ def local_option(query):
     return int(bool(re.search(r"\b(existing|repeat|renewal|churn|retention|current buyers|purane|late payments)\b", query, re.I)))
 
 
-def render(topic, query, option):
+def render(topic, turns, option):
+    query = " ".join(turns)
     hindi = bool(re.search(r"\b(kaise|mera|meri|batao|kya|chahiye|karo|karu|mujhe|hai|liye|badha)\b", query, re.I))
-    return OPTIONS[topic][option][int(hindi)]
+    advice = OPTIONS[topic][option][int(hindi)]
+    return " ".join(filter(None, (advice, contextual_test(turns, hindi))))
+
+
+def contextual_test(context, hindi):
+    """Use the most recent business description when choosing a validation metric."""
+    tests = [
+        (r"salon|appointment|clinic|alterations|tailor",
+         "Offer a bookable slot and track attended appointments separately from enquiries.",
+         "Booking slot offer karo aur enquiries se alag actual visits gino."),
+        (r"delivery|courier|milk|dairy|tiffin|lunch",
+         "Start with a single delivery route and track orders per stop, spoilage and repeat orders.",
+         "Ek delivery route par har stop ke orders, wastage aur repeat orders track karo."),
+        (r"factory|b2b|supplier|export|manufacturer",
+         "Ask the purchasing lead to approve a sample and measure time from approval to a paid order.",
+         "Purchase team se sample approve karao aur paid order tak ka time track karo."),
+        (r"software|app\\b|saas|subscription",
+         "Track the first completed customer task and whether that same account returns without prompting.",
+         "Pehla task complete hone ke baad dekho ki customer khud wapas aata hai ya nahi."),
+        (r"school|hostel|tuition|tutor|coaching",
+         "Separate the person using the service from the person paying, and test commitment with the payer.",
+         "Service use karne wale aur payment karne wale ko alag samjho. Payer se commitment lo."),
+    ]
+    for turn in reversed(context):
+        for pattern, english, hinglish in tests:
+            if re.search(pattern, turn, re.I):
+                return hinglish if hindi else english
+    return ""

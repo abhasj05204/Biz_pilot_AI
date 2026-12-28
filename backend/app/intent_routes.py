@@ -162,7 +162,7 @@ def guidance_task(intent, source, payload, request):
                 task.origin = "provider"
             except (ProviderError, ValueError):
                 pass
-    task.recommendation = render(topic, context, option)
+    task.recommendation = render(topic, [*payload.history, payload.query], option)
     return task
 
 
