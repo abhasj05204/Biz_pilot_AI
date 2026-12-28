@@ -158,6 +158,28 @@
         "SL.UEM.TOTL.ZS",
         "NE.CON.PRVT.CD"
       ]
+    },
+    {
+      "id": "ilo-stat",
+      "url": "https://ilostat.ilo.org/",
+      "status": "hold",
+      "purpose": "labor-market research, six prior collected series",
+      "license": "resource-specific license and metadata review required",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false,
+      "review_note": "Historical receipt global_batch4_audit.json reports 2,228,435 numeric values. Actual raw scope, units, country codes and rights unverified here."
+    },
+    {
+      "id": "eurostat-greece",
+      "url": "https://ec.europa.eu/eurostat/",
+      "status": "hold",
+      "purpose": "historical business demography and structural business statistics",
+      "license": "resource-specific license and metadata review required",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false,
+      "review_note": "Prior receipt reports 7 nonempty and 9 empty files; no substitution or null-to-zero. Inspect actual country/industry/year and rights before use."
     }
   ]
 }
