@@ -1,0 +1,148 @@
+"""Deterministic routing and conservative extraction for the guarded workspace."""
+import re
+from decimal import Decimal
+from unicodedata import normalize
+
+PATTERNS = {
+    "market_size": r"tam\b|\bsam\b|\bsom\b|market siz(?:e|ing)|bazaar ka size|market kitna bada",
+    "financial": r"profit|revenue(?! model)|break[ -]?even|runway|cash burn|cash flow|financial|munafa|kamai|kitna kama|kharcha",
+    "competitors": r"competit(?:ors?|ion|ive landscape)|rivals?|pratidvandvi",
+    "market_research": r"market research|market (?:data|trends?|demand|statistics|share)|industry (?:data|trends?|statistics)|\bgdp\b|inflation|bazaar ki jankari",
+    "gtm": r"go[ -]to[ -]market|\bgtm\b|launch|customer acquisition|pehle customers|first customers|market entry",
+    "growth": r"scal(?:e|ing)|expan(?:d|sion)|growth strategy|grow (?:my|our|the)|business kaise badha",
+    "risk": r"risks?|\bswot\b|mitigat(?:e|ion)|jokhim|khatre",
+    "strategy": r"business (?:plan|model|strategy)|monetiz(?:e|ation)|pricing strategy|vyapar ki yojana|business ka plan|revenue model|subscription model|commission model",
+}
+FIELDS = {
+    "financial": {
+        "units": r"(?:(?:monthly|yearly|annual|mahine ke|saal ke) )?(?:units(?: sold)?|sales volume|units bikte hain)",
+        "price": r"(?:(?:selling|unit) )?price(?: per unit)?|bikri daam",
+        "variable_cost": r"variable cost(?: per unit)?|unit cost|per unit cost|prati unit kharcha",
+        "fixed_cost": r"(?:(?:monthly|yearly|annual|mahine ka|saal ka) )?(?:fixed costs?|overhead)|pakka kharcha",
+        "cash": r"(?:available |initial )?cash(?: balance| available)?|nakad",
+    },
+    "market_size": {
+        "buyers": r"(?:potential )?(?:buyers|customers)|kharidaar",
+        "annual_spend": r"(?:(?:annual|yearly|monthly|saalana|mahine ka) )?spend(?: per buyer)?|saalana kharch",
+        "serviceable_pct": r"serviceable (?:share|percentage)|reachable share|reach|pahunch",
+        "capture_pct": r"(?:expected )?capture(?: share| percentage| rate)?|obtainable share",
+    },
+}
+MONEY = r"₹|\$|€|£|\binr\b|\busd\b|\beur\b|\bgbp\b|\brs\b\.?"
+CURRENCIES = {"₹": "INR", "rs": "INR", "$": "USD", "€": "EUR", "£": "GBP"}
+NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)(?:\.\d+)?"
+SCALE = r"crores?|lakhs?|lacs?|thousand|million|k"
+PERIOD = r"per month|per year|monthly|yearly|annually|/month|/year|mahine mein|saal mein"
+SEPARATOR = re.compile(r"[;!?\n]+|(?<!rs)\.(?!\d)|\b(?:and then|then|also|aur phir|aur|and)\b")
+FOLLOW = re.compile(r"\b(?:change|update|instead|actually|now|badlo|kar do|what if|ab)\b")
+COUNT = {"units", "buyers"}
+SHARE = {"serviceable_pct", "capture_pct"}
+
+
+def clean(query: str) -> str:
+    return normalize("NFKC", query).lower().replace("−", "-").replace("’", "'")
+
+
+def classify(query: str) -> list[str]:
+    query = clean(query)
+    hits = []
+    for intent, pattern in PATTERNS.items():
+        match = re.search(rf"\b(?:{pattern})\b", query)
+        if match:
+            hits.append((match.start(), intent))
+    hits.sort()
+    return [intent for _, intent in hits] or ["general"]
+
+
+def sections(query: str) -> list[tuple[str, str]]:
+    """Keep input fields with the nearest explicit task."""
+    tasks: list[tuple[str, str]] = []
+    pending = []
+    for clause in filter(None, map(str.strip, SEPARATOR.split(clean(query)))):
+        intents = classify(clause)
+        if intents == ["general"]:
+            if tasks:
+                intent, source = tasks[-1]
+                tasks[-1] = (intent, source + "; " + clause)
+            else:
+                pending.append(clause)
+            continue
+        source = "; ".join([*pending, clause])
+        pending.clear()
+        tasks.extend((intent, source) for intent in intents)
+    return tasks or [("general", clean(query))]
+
+
+def quantity(label, match, field):
+    number = Decimal(match["number"].replace(",", ""))
+    scale = match["scale"] or ""
+    if scale.startswith(("lakh", "lac")):
+        number *= 100000
+    elif scale.startswith("crore"):
+        number *= 10000000
+    elif scale in {"thousand", "k"}:
+        number *= 1000
+    elif scale == "million":
+        number *= 1000000
+    period = label + " " + (match["period"] or "")
+    yearly = bool(re.search(r"annual|year|saal", period))
+    monthly = bool(re.search(r"month|mahin", period))
+    if yearly and monthly:
+        raise ValueError("conflicting periods")
+    if field in {"units", "fixed_cost"} and yearly:
+        number /= 12
+    if field == "annual_spend" and monthly:
+        number *= 12
+    if field in {"buyers", "price", "variable_cost", "cash", *SHARE} and (yearly or monthly):
+        raise ValueError("unexpected period")
+    currency = match["before"] or match["after"]
+    if match["before"] and match["after"]:
+        codes = {CURRENCIES.get(token.rstrip("."), token.upper()) for token in (match["before"], match["after"])}
+        if len(codes) != 1:
+            raise ValueError("conflicting currency")
+    if (currency and field in COUNT | SHARE) or (match["pct"] and field not in SHARE):
+        raise ValueError("incompatible unit")
+    if field in COUNT and number != number.to_integral_value():
+        raise ValueError("fractional count")
+    return number, CURRENCIES.get(currency.rstrip("."), currency.upper()) if currency else None
+
+
+def extract(query: str, intent: str) -> tuple[dict, dict, dict]:
+    values, currencies, issues = {}, {}, {}
+    for field, alias in FIELDS[intent].items():
+        label = rf"(?P<label>\b(?:{alias})\b)"
+        value = (
+            rf"(?:(?P<before>{MONEY})\s*)?(?P<number>{NUMBER})(?!\d|[.,]\d)"
+            rf"(?:\s*(?P<scale>{SCALE})\b)?(?:\s*(?P<after>{MONEY}))?"
+            rf"(?:\s*(?P<pct>%|percent\b))?(?:\s*(?P<period>{PERIOD})\b)?"
+        )
+        pattern = label + rf"\s*(?:[:=]\s*|(?:is|are|hai|hain|to|of)\s+)?{value}"
+        # Inspect every explicit mention so incompatible repeats are never overwritten.
+        for match in re.finditer(pattern, query):
+            tail = query[match.end():]
+            if re.match(r"\s*(?:[–—/~+;-]|(?:to|or|ya|se)\s+)\s*(?:₹|\$)?\s*\d", tail):
+                issues[field] = "enter one value"
+                continue
+            if re.match(r"\s*(?:per\s+(?:day|week|quarter|hour)|/(?:day|week|quarter)|daily|weekly|quarterly|rozana)\b", tail):
+                issues[field] = "use a monthly or yearly period"
+                continue
+            if re.match(r"\s*\?", tail) or re.search(r"\b(?:not|nahi)\s*$", query[:match.start()]):
+                issues[field] = "confirm the value"
+                continue
+            if match["period"] and re.match(r"\s*(?:" + PERIOD + r")\b", tail):
+                issues[field] = "conflicting periods"
+                continue
+            try:
+                number, currency = quantity(match["label"], match, field)
+            except ValueError as exc:
+                issues[field] = str(exc)
+                continue
+            previous_currency = currencies.get(field)
+            if field in values and (
+                values[field] != number or (previous_currency and currency and previous_currency != currency)
+            ):
+                issues[field] = "conflicting values"
+            values[field] = number
+            if currency:
+                currencies[field] = currency
+    return values, currencies, issues

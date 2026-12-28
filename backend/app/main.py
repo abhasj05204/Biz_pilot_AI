@@ -11,6 +11,7 @@ from .rag_service import load_index
 from .studio import router as studio_router
 from .calculators import router as calculator_router
 from .guarded_routes import router as guarded_router
+from .intent_routes import router as intent_router
 from .grounded_analysis import GroundedResponse, analyze_with_retrieval
 from .db import get_engine
 from sqlalchemy import text
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(studio_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(calculator_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(guarded_router, dependencies=[Depends(require_account_if_enabled)])
+    app.include_router(intent_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(ideas_router)
     app.include_router(plan_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(saved_plan_router)

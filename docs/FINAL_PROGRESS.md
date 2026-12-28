@@ -1,4 +1,5 @@
 # Final phase progress
 
 - F01 audit and stabilization changes are in this delivery. See [the audit](F01_REPOSITORY_AUDIT.md) for the baseline and verification requirements. GitHub records the sign-off when checks pass and the PR merges to develop.
-- F02–F12 are pending and follow the [master plan](FINAL_MASTER_PLAN.md).
+- F02 routing and input validation are tracked in [the implementation and evaluation report](F02_INTENT_ROUTING.md). The pull request records final check and merge status.
+- F03–F12 are pending and follow the [master plan](FINAL_MASTER_PLAN.md).
