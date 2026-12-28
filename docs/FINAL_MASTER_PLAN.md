@@ -6,7 +6,7 @@ The three-day target is a tested, demo-ready MVP. Public deployment depends on F
 |---|---|
 | F01 | Inventory the repository, preserve a baseline, fix stabilization blockers, pass CI and merge to develop. |
 | [F02](F02_INTENT_ROUTING.md) | Route calculation, strategy, evidence and clarification requests. Reject invalid inputs and ask for required missing values. |
-| F03 | Separate prompts by task, compare model answers with fresh cases, and verify fallback behavior. |
+| [F03](F03.md) | Separate prompts by task, compare model answers with fresh cases, and verify fallback behavior. |
 | F04 | Inventory approved sources, integrate selected evidence and validate citations, geography and period. |
 | F05 | Connect deterministic finance, scenarios and market sizing. Verify formulas and assumptions against reference cases. |
 | F06 | Deliver business models, buyer profiles, competitor evidence, pricing, GTM, SWOT, risks and execution milestones. |
