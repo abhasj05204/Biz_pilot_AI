@@ -57,7 +57,12 @@ class GuardedRouteTests(unittest.TestCase):
         with patch('app.guarded_routes.load_index', side_effect=AssertionError('must not retrieve')):
             response = client.post('/api/v1/guarded/evidence',json={'intent':'specific_fact','query':'Exact local market size?'})
         self.assertEqual(response.status_code,200)
-        self.assertEqual(response.json(),{'status':'needs_verified_evidence','evidence':[],'retrieval_mode':None})
+        data = response.json()
+        self.assertEqual(data['status'],'needs_verified_evidence')
+        self.assertEqual(data['evidence'],[])
+        self.assertEqual(data['facts'],[])
+        self.assertIsNone(data['retrieval_mode'])
+        self.assertTrue(data['detail'])
 
     def test_real_corpus_and_no_evidence(self):
         with patch('app.guarded_routes.get_settings', return_value=Settings(rag_manifest=str(DEFAULT_MANIFEST), rag_retrieval_mode='lexical')):

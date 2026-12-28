@@ -55,3 +55,11 @@ npm run dev
 ```
 
 The Playwright suite require a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.
+
+## Optional historical market evidence (F04 preview)
+
+Ask BizPilot supports exact annual national WDI indicators when a reviewed
+snapshot is configured. Without one, factual requests safely abstain.
+See [F04 evidence setup and evaluation](docs/F04.md) for the CPU-only Drive
+notebook, source scope, configuration and test results. Market data is not
+a current city-level market forecast.

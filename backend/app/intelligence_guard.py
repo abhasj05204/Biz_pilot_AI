@@ -13,6 +13,7 @@ from typing import Literal
 from .finance import FinancialInputs, project
 from .scenarios import ScenarioInput, compare_scenarios
 from .rag_context import build_context
+from .guidance_search import search_guidance, factual_request
 
 FINANCE_FIELDS = frozenset(FinancialInputs.model_fields)
 FACTOR_FIELDS = frozenset({'downside_sales_factor', 'upside_sales_factor'})
@@ -111,7 +112,9 @@ def scoped_retrieval(index, query: str, *, intent: str, k: int = 3):
         return EvidenceDecision('needs_verified_evidence')
     if intent != 'general_guidance':
         raise ValueError('Unknown evidence intent')
-    evidence = build_context(index.search(query, k=k))
+    if factual_request(query):
+        return EvidenceDecision('needs_verified_evidence')
+    evidence = build_context(search_guidance(index, query, k=k))
     if not evidence:
         return EvidenceDecision('no_evidence')
     return EvidenceDecision('guidance_only', tuple(evidence))

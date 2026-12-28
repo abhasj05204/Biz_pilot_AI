@@ -135,6 +135,29 @@
       "review_note": "Written permission required for current edition AI ingestion",
       "approved_for_training": false,
       "approved_for_rag": false
+    },
+    {
+      "id": "world-bank-wdi-selected",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "license": "CC BY-4.0 with additional World Bank terms; indicator-specific exceptions must be checked",
+      "purpose": "Exact annual country-level lookup of seven selected WDI indicators",
+      "status": "conditional_runtime_pending_snapshot_review",
+      "approved_for_training": false,
+      "approved_for_rag": false,
+      "release_approved": false,
+      "reviewed_on": "2026-12-29",
+      "permitted_scope": "Only explicitly reviewed historical annual observations, with source, country, units, period and snapshot access date; never local market size or live facts",
+      "review_note": "Public indicator pages list CC BY-4.0. Private raw bundle and country metadata not yet inspected; require build receipt and source rights confirmation before release.",
+      "commercial_license_basis": "https://datacatalog.worldbank.org/public-licenses",
+      "indicator_codes": [
+        "NY.GDP.MKTP.CD",
+        "NY.GDP.PCAP.CD",
+        "NY.GDP.MKTP.KD.ZG",
+        "SP.POP.TOTL",
+        "FP.CPI.TOTL.ZG",
+        "SL.UEM.TOTL.ZS",
+        "NE.CON.PRVT.CD"
+      ]
     }
   ]
 }

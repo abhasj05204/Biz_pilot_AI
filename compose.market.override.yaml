@@ -1,0 +1,12 @@
+# Optional only after the F04 reviewed WDI snapshot is built and verified.
+services:
+  api:
+    volumes:
+      - type: bind
+        source: ${BIZPILOT_MARKET_SNAPSHOT_HOST:?Set an absolute path to the reviewed market.sqlite3}
+        target: /market/market.sqlite3
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      BIZPILOT_MARKET_SNAPSHOT_PATH: /market/market.sqlite3
