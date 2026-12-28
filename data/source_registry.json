@@ -141,13 +141,13 @@
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
       "license": "CC BY-4.0 with additional World Bank terms; indicator-specific exceptions must be checked",
       "purpose": "Exact annual country-level lookup of seven selected WDI indicators",
-      "status": "conditional_runtime_pending_snapshot_review",
+      "status": "owner_snapshot_verified_development_only",
       "approved_for_training": false,
       "approved_for_rag": false,
       "release_approved": false,
       "reviewed_on": "2026-12-29",
       "permitted_scope": "Only explicitly reviewed historical annual observations, with source, country, units, period and snapshot access date; never local market size or live facts",
-      "review_note": "Public indicator pages list CC BY-4.0. Private raw bundle and country metadata not yet inspected; require build receipt and source rights confirmation before release.",
+      "review_note": "Seven official indicator pages list CC BY-4.0; owner Colab receipt confirms selected source and 42 raw-cell checks. Uploaded snapshot digest, all 73,611 rows and real guarded routes verified. Raw CSV not independently available in this workspace. Public deployment/redistribution not approved.",
       "commercial_license_basis": "https://datacatalog.worldbank.org/public-licenses",
       "indicator_codes": [
         "NY.GDP.MKTP.CD",
@@ -157,7 +157,17 @@
         "FP.CPI.TOTL.ZG",
         "SL.UEM.TOTL.ZS",
         "NE.CON.PRVT.CD"
-      ]
+      ],
+      "snapshot_summary": {
+        "snapshot_access_date": "2026-12-28",
+        "observations": 73611,
+        "economies": 217,
+        "indicators": 7,
+        "missing_cells": 26643,
+        "raw_cell_checks_passed": 42,
+        "runtime_checks_passed": 148,
+        "publication_date": null
+      }
     },
     {
       "id": "ilo-stat",
