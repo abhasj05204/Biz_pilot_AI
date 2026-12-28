@@ -1,0 +1,98 @@
+import { useState, type FormEvent } from 'react';
+import { post, type Grounded } from './api';
+
+type Task = {
+  intent: string;
+  status: string;
+  message: string;
+  inputs: Record<string, string>;
+  missing: string[];
+  issues: Record<string, string>;
+  currency: string | null;
+  result: Record<string, string | number | null> | null;
+  evidence: { evidence: Grounded['evidence'] } | null;
+};
+
+const labels: Record<string, string> = {
+  financial: 'Financial calculation', units: 'Monthly units',
+  fixed_cost: 'Monthly fixed cost', price: 'Price per unit',
+  variable_cost: 'Variable cost per unit', annual_spend: 'Annual spend per buyer',
+  capture_pct: 'Capture share (%)', serviceable_pct: 'Serviceable share (%)',
+  revenue: 'Monthly revenue', profit: 'Monthly operating profit',
+  contribution: 'Contribution per unit', runway_months: 'Runway (months)',
+};
+const label = (key: string) => labels[key] ?? key.replaceAll('_', ' ');
+
+export default function QuestionRouter() {
+  const [query, setQuery] = useState('');
+  const [turns, setTurns] = useState<string[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [submitted, setSubmitted] = useState<{ query: string; history: string[] }>();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function send(turn: { query: string; history: string[] }, confirmed: boolean) {
+    setBusy(true);
+    setError('');
+    try {
+      const response = await post<Task[]>('guarded/route', { ...turn, confirmed });
+      setTasks(response);
+      if (!confirmed) {
+        setTurns([...turn.history, turn.query].slice(-5));
+        setSubmitted(turn);
+        setQuery('');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not route this question.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function ask(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (query.trim()) void send({ query: query.trim(), history: turns }, false);
+  }
+
+  return <section>
+    <h2>Ask BizPilot</h2>
+    <p>Ask for a calculation or business guidance. For a calculation, name each input and its period.</p>
+    <form onSubmit={ask}>
+      <label htmlFor="business-question">{turns.length ? 'Follow-up question' : 'Business question'}</label>
+      <textarea id="business-question" value={query} onChange={event => setQuery(event.target.value)}
+        required maxLength={2000} rows={4} disabled={busy}
+        placeholder="Calculate profit. Monthly units 150, price ₹400, unit cost ₹240, fixed cost ₹12,000, cash ₹50,000." />
+      <button type="submit" disabled={busy || !query.trim()}>{busy ? 'Working…' : 'Ask'}</button>
+      {turns.length > 0 && <button type="button" disabled={busy} onClick={() => {
+        setTurns([]); setTasks([]); setSubmitted(undefined); setQuery(''); setError('');
+      }}>Start a new question</button>}
+    </form>
+    {error && <p role="alert">{error}</p>}
+    <div aria-live="polite">
+      {submitted && <p><strong>Your question</strong> {submitted.query}</p>}
+      {tasks.map(task => <section key={task.intent}>
+        <h3>{label(task.intent)}</h3>
+        <p>{task.message}</p>
+        {task.missing.length > 0 && <p>Missing inputs: {task.missing.map(label).join(', ')}</p>}
+        {Object.keys(task.issues).length > 0 && <ul>
+          {Object.entries(task.issues).map(([key, issue]) => <li key={key}>{label(key)} — {issue}</li>)}
+        </ul>}
+        {Object.keys(task.inputs).length > 0 && <dl>
+          {Object.entries(task.inputs).map(([key, value]) => <div key={key}><dt>{label(key)}</dt><dd>{value}</dd></div>)}
+        </dl>}
+        {task.currency && <p>Currency: {task.currency}</p>}
+        {task.result && <dl>
+          {Object.entries(task.result).map(([key, value]) => <div key={key}><dt>{label(key)}</dt>
+            <dd>{value ?? (key === 'runway_months' ? 'No operating loss' : 'Unreachable at this price')}</dd>
+          </div>)}
+        </dl>}
+        {task.evidence?.evidence.map(item => <blockquote key={item.evidence_id}>
+          <p>{item.excerpt}</p><cite>{item.title}</cite>
+        </blockquote>)}
+      </section>)}
+    </div>
+    {submitted && tasks.some(task => task.status === 'confirm') &&
+      <button type="button" disabled={busy || Boolean(query.trim())}
+        onClick={() => void send(submitted, true)}>Confirm and calculate</button>}
+  </section>;
+}

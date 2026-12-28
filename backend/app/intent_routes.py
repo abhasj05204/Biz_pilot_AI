@@ -1,0 +1,157 @@
+"""Authenticated entry point for routing user questions to existing services."""
+import re
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
+
+from .calculators import FinancialCall, MarketCall, calculate
+from .guarded_routes import EvidenceRequest, ScopedEvidenceResponse, evidence
+from .intent_routing import COUNT, FIELDS, FOLLOW, classify, clean, extract, sections
+from .strategy import StrategyInput, recommend, Candidate
+
+router = APIRouter(prefix="/api/v1/guarded", tags=["guarded tools"])
+Query = Annotated[str, Field(min_length=1, max_length=2000)]
+Status = Literal["clarify", "confirm", "calculated", "needs_verified_evidence",
+                 "guidance_only", "no_evidence", "unavailable", "recommended"]
+
+
+class RouteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    query: Query
+    history: list[Query] = Field(default_factory=list, max_length=5)
+    confirmed: StrictBool = False
+    strategy: StrategyInput | None = None
+
+
+class RoutedTask(BaseModel):
+    intent: str
+    status: Status
+    message: str
+    inputs: dict[str, str] = Field(default_factory=dict)
+    missing: list[str] = Field(default_factory=list)
+    issues: dict[str, str] = Field(default_factory=dict)
+    currency: str | None = None
+    result: dict[str, str | int | None] | None = None
+    evidence: ScopedEvidenceResponse | None = None
+    candidates: list[Candidate] | None = None
+
+
+def group(query):
+    grouped = {}
+    for intent, source in sections(query):
+        grouped.setdefault(intent, []).append(source)
+    return {intent: "; ".join(parts) for intent, parts in grouped.items()}
+
+
+def applicable_history(history, intent):
+    """Only reuse context from the current calculator conversation."""
+    matching = []
+    for turn in history:
+        tasks = group(turn)
+        if intent in tasks:
+            matching.append(tasks[intent])
+        elif set(tasks) == {"general"} and matching:
+            matching.append(clean(turn))
+        else:
+            matching.clear()
+    return matching
+
+
+def checked_inputs(intent, source, history):
+    values, currencies, issues = {}, {}, {}
+    for turn in [*applicable_history(history, intent), source]:
+        new_values, new_currencies, new_issues = extract(turn, intent)
+        for field, value in new_values.items():
+            old_currency, new_currency = currencies.get(field), new_currencies.get(field)
+            changed = field in values and (
+                values[field] != value or (old_currency and new_currency and old_currency != new_currency)
+            )
+            if changed and not FOLLOW.search(turn):
+                issues[field] = "conflicts with earlier input; specify an update"
+                continue
+            issues.pop(field, None)
+            values[field] = value
+            if new_currency:
+                currencies[field] = new_currency
+        issues.update(new_issues)
+
+    codes = set(currencies.values())
+    if len(codes) > 1:
+        issues["currency"] = "use one currency throughout"
+    if len(codes) == 1:
+        bare_money = set(values) - set(currencies) - COUNT - {"serviceable_pct", "capture_pct"}
+        if bare_money:
+            issues["currency"] = "specify the same currency for each monetary input"
+    schema = FinancialCall if intent == "financial" else MarketCall
+    args = {field: int(value) if field in COUNT else value for field, value in values.items()}
+    missing = [field for field in FIELDS[intent] if field not in values and field not in issues]
+    tool = "financial_metrics" if intent == "financial" else "market_size"
+    try:
+        call = schema(tool=tool, arguments=args)
+    except ValidationError as exc:
+        call = None
+        for error in exc.errors(include_input=False):
+            if error["type"] != "missing":
+                field = str(error["loc"][-1])
+                issues.setdefault(field, error["msg"])
+    return call, dict(
+        inputs={field: format(value, "f") for field, value in values.items()},
+        missing=missing,
+        issues=issues,
+        currency=next(iter(codes)) if len(codes) == 1 else None,
+    )
+
+
+def calculator_task(intent, source, payload):
+    call, details = checked_inputs(intent, source, payload.history)
+    if call is None or details["issues"]:
+        return RoutedTask(intent=intent, status="clarify",
+                          message="Provide or correct the listed inputs.", **details)
+    if not payload.confirmed:
+        return RoutedTask(intent=intent, status="confirm",
+                          message="Confirm these inputs before calculating.", **details)
+    return RoutedTask(intent=intent, status="calculated", message="Calculated from confirmed inputs.",
+                      result=calculate(call), **details)
+
+
+def guidance_task(intent, source, payload, request):
+    if intent == "strategy" and payload.strategy is not None:
+        return RoutedTask(intent=intent, status="recommended", message="Provisional business model comparison.",
+                          candidates=recommend(payload.strategy))
+    factual = intent in {"market_research", "competitors"} or bool(
+        re.search(r"\b(?:exact|actual|current|latest|statistics|market share|kitna percent)\b", source)
+    )
+    try:
+        result = evidence(EvidenceRequest(intent="specific_fact" if factual else "general_guidance",
+                                          query=source), request)
+    except HTTPException as exc:
+        if exc.status_code not in {429, 503}:
+            raise
+        return RoutedTask(intent=intent, status="unavailable", message=str(exc.detail))
+    messages = {
+        "needs_verified_evidence": "A verified source covering the business, location and period is needed.",
+        "guidance_only": "Related guidance from the knowledge base.",
+        "no_evidence": "No relevant guidance was found. Add details about the business or goal.",
+    }
+    return RoutedTask(intent=intent, status=result.status, message=messages[result.status], evidence=result)
+
+
+@router.post("/route", response_model=list[RoutedTask])
+def route_question(payload: RouteRequest, request: Request):
+    tasks = group(payload.query)
+    if set(tasks) == {"general"} and payload.history:
+        # A continuation must contain recognized calculator fields.
+        previous_intents = list(dict.fromkeys(
+            intent for turn in payload.history for intent in classify(turn) if intent in FIELDS
+        ))
+        matches = [intent for intent in previous_intents if applicable_history(payload.history, intent) and any(extract(clean(payload.query), intent))]
+        if len(matches) == 1:
+            tasks = {matches[0]: clean(payload.query)}
+        elif matches:
+            return [RoutedTask(intent="general", status="clarify",
+                               message="Specify which calculation these inputs belong to.")]
+    return [
+        calculator_task(intent, source, payload) if intent in FIELDS else guidance_task(intent, source, payload, request)
+        for intent, source in tasks.items()
+    ]
