@@ -49,3 +49,23 @@ def test_saved_advanced_plan_roundtrip():
         assert client.get(path+"/pdf").content.startswith(b"%PDF-")
     finally:
         assert client.delete(path).status_code==204
+
+
+def test_f06_strategy_snapshot_roundtrip():
+    client = TestClient(app)
+    p = payload()
+    p["title"] = "F06 strategy " + str(uuid4())
+    p["profile"] = dict(stage="growing", buyer="office meal buyers", capacity="one route",
+                        channel="B2C", pilot_budget="100", budget_currency="INR", use_plan_financials=True)
+    response = client.post("/api/v1/saved-plans", json=p)
+    assert response.status_code == 201, response.text
+    body = response.json()
+    path = "/api/v1/saved-plans/" + body["id"]
+    try:
+        decision = body["plan"]["decision_brief"]
+        assert decision["financial_metrics"]["operating_profit"] == "2000.00"
+        assert decision["competitor_status"] == "needs_verified_evidence"
+        assert client.get(path).json() == body
+        assert client.get(path + "/pdf").content.startswith(b"%PDF-")
+    finally:
+        assert client.delete(path).status_code == 204

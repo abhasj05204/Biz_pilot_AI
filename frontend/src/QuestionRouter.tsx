@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
 };
 const label = (key: string) => labels[key] ?? key.replaceAll('_', ' ');
 
-export default function QuestionRouter({onAdvanced}:{onAdvanced?:()=>void}) {
+export default function QuestionRouter({onAdvanced,onStrategy}:{onAdvanced?:()=>void;onStrategy?:(q:string)=>void}) {
   const [useAI, setUseAI] = useState(false);
   const [query, setQuery] = useState('');
   const [turns, setTurns] = useState<string[]>([]);
@@ -83,6 +83,7 @@ export default function QuestionRouter({onAdvanced}:{onAdvanced?:()=>void}) {
         <h3>{label(task.intent)}</h3>
         <p>{task.message}</p>
         {task.intent === "financial_analysis" && onAdvanced && <button type="button" onClick={onAdvanced}>Open advanced finance</button>}
+        {onStrategy && ['strategy','competitors','market_research','gtm','risk','growth'].includes(task.intent) && <button type="button" onClick={()=>onStrategy(submitted?.query??turns[turns.length-1]??'')}>Open strategy brief</button>}
         {task.recommendation && <div>
           <strong>Suggested next step ({task.origin})</strong>
           <p>{task.recommendation}</p>

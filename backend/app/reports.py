@@ -53,6 +53,24 @@ def render_plan(plan: BusinessPlan) -> bytes:
     heading('Go-to-market')
     for i, item in enumerate(a.launch_steps, 1):
         add(f'{i}. {item.action} | Channel: {item.channel} | Measure: {item.success_metric}')
+    if plan.decision_brief:
+        brief = plan.decision_brief
+        heading('Strategy decisions')
+        add(brief.decision.replace('_', ' '))
+        for line in brief.assumptions + brief.questions:
+            add(line)
+        add('Competitor evidence unavailable. Use the positioning worksheet to verify each alternative.')
+        for block in brief.sections:
+            heading(block.title)
+            for row in block.rows:
+                add(row.topic, 'Heading3')
+                add(row.action)
+                add(row.decision)
+        for key, value in brief.financial_metrics.items():
+            if value is not None:
+                add(f'{key.replace("_", " ")}: {value}')
+        for source in brief.guidance:
+            add(f'Methodology: {source.title} | {source.source_id} | {source.url}')
     heading('Financial assumptions (' + plan.currency + ')')
     for key, value in plan.financial_inputs.model_dump().items():
         add(f'{key.replace("_", " ")}: {value}')

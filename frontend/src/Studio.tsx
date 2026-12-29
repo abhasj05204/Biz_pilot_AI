@@ -1,3 +1,4 @@
+import StrategyDecisions, { ProfileFields, emptyProfile } from "./StrategyDecisions";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -36,6 +37,7 @@ import "./studio.css";
 import GuardedTools from "./GuardedTools";
 
 const initial = {
+  profile: emptyProfile,
   title: "",
   currency: "INR",
   request: { idea: "", geography: "India", constraints: "" },
@@ -133,6 +135,7 @@ const trade: Record<string, string> = {
   Wholesale: "Confirm minimum orders. Slow buyer payments can tie up cash.",
 };
 const tabs = [
+  "Decisions",
   "Overview",
   "Models",
   "Audience",
@@ -153,6 +156,7 @@ function payload(p: Report): PlanRequest {
     currency: p.currency,
     request: p.request,
     grounded: p.grounded,
+    profile: p.profile,
     strategy: p.strategy_inputs,
     financials: p.financial_inputs,
     ...{
@@ -233,6 +237,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
         title: p.title,
         currency: p.currency,
         request: p.request,
+        profile: p.profile ?? emptyProfile,
         downside_sales_factor: p.downside_sales_factor,
         upside_sales_factor: p.upside_sales_factor,
         financials: p.financial_inputs,
@@ -379,6 +384,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
                   </div>
                   {advanced && (
                     <div className="details">
+                      <ProfileFields profile={brief.profile} currency={brief.currency} change={profile=>edit({...brief,profile})}/>
                       <h3>Business profile</h3>
                       <div className="fields">
                         <label>
@@ -423,6 +429,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
                               edit({
                                 ...brief,
                                 currency: e.target.value.toUpperCase(),
+                                profile:{...brief.profile, pilot_budget:null, budget_currency:null},
                               })
                             }
                           />
@@ -799,6 +806,7 @@ function Results({
     on = (x: string) => tab === x || tab === "Full plan";
   return (
     <section className="report">
+      {on("Decisions") && <StrategyDecisions data={p.decision_brief}/>}
       {on("Overview") && (
         <>
           <h2>Executive summary</h2>
@@ -1008,4 +1016,3 @@ function Results({
     </section>
   );
 }
-

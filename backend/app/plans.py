@@ -10,7 +10,11 @@ from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .financial_analysis import AnalysisRequest as FinancialAnalysisRequest, MarketRequest, financial_analysis, market_analysis, projection_inputs
 
 
+from .strategy_brief import Profile, DecisionBrief, build_decisions
+
+
 class Options(BaseModel):
+    profile: Profile | None = None
     selected_model: str | None = None
     horizon: Literal[12,24,36] = 12
     downside_sales_factor: float = Field(default=0.7, ge=0, le=1)
@@ -29,6 +33,7 @@ class PlanInput(Options):
     market_estimates: MarketRequest | None = None
 
 class BusinessPlan(Options):
+    decision_brief: DecisionBrief | None = None
     scenarios: list[ScenarioResult] = Field(default_factory=list)
     title: str
     currency: str
@@ -64,7 +69,31 @@ def compose_plan(payload: PlanInput) -> BusinessPlan:
     scenarios = compare_scenarios(ScenarioInput(base=payload.financials, horizon=payload.horizon,
         downside_sales_factor=payload.downside_sales_factor,
         upside_sales_factor=payload.upside_sales_factor))
-    return BusinessPlan(selected_model=selected, scenarios=scenarios, horizon=payload.horizon,
+    decision = None
+    if payload.profile is not None:
+        f = payload.financials
+        base_case = scenarios[1]
+        first_month = base_case.projection.months[0]
+        contribution = f.unit_price - f.unit_cost
+        legacy_metrics = {
+            "monthly_revenue": str(first_month.revenue),
+            "operating_profit": str(first_month.operating_cash_flow),
+            "contribution_per_unit": str(contribution),
+            "break_even_units": base_case.break_even_units,
+        }
+        warnings = []
+        if contribution <= 0:
+            warnings.append(dict(code="nonpositive_contribution", message="Each unit fails to cover variable cost.", mitigation="Repair unit economics before increasing volume."))
+        if scenarios[0].first_negative_cash_month is not None or base_case.first_negative_cash_month is not None:
+            warnings.append(dict(code="funding_shortfall", message="Base or downside projected cash becomes negative.", mitigation="Reduce commitments and reassess cash coverage."))
+        if first_month.operating_cash_flow < 0 and base_case.projection.opening_cash_after_startup < -3 * first_month.operating_cash_flow:
+            warnings.append(dict(code="short_runway", message="Opening cash covers less than three months of starting losses.", mitigation="Recheck collections and fixed costs."))
+        if advanced and scenarios[0].first_negative_cash_month is not None:
+            advanced["base"]["risks"].append(dict(code="scenario_shortfall", message="Plan downside cash becomes negative.", mitigation="Review the downside before increasing commitments."))
+        decision = build_decisions(payload.request, payload.profile, payload.strategy, advanced,
+                                   payload.currency if advanced or payload.profile.use_plan_financials else None,
+                                   legacy=(legacy_metrics, warnings) if payload.profile.use_plan_financials else None, markets=markets)
+    return BusinessPlan(profile=payload.profile, decision_brief=decision, selected_model=selected, scenarios=scenarios, horizon=payload.horizon,
         advanced_finance_result=advanced, market_estimates_result=markets,
         downside_sales_factor=payload.downside_sales_factor,
         upside_sales_factor=payload.upside_sales_factor, title=payload.title, currency=payload.currency,
