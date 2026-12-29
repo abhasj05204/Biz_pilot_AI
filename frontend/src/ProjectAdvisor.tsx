@@ -90,9 +90,9 @@ export default function ProjectAdvisor(){
  {Object.keys(a.pending).length>0&&<Table title="Pending changes" values={a.pending}/>}
  {Object.entries(a.issues).map(([k,v])=><p key={k}>{label(k)}: {v}</p>)}{!Object.keys(a.confirmed).length&&!Object.keys(a.pending).length&&<p>No inputs confirmed.</p>}</details>})}
  {pending&&<><button type="button" disabled={busy||!!query.trim()} onClick={()=>void send('confirm')}>Confirm project assumptions</button><button type="button" disabled={busy} onClick={()=>void send('reject')}>Reject pending revisions</button></>}
- {last?.answer.current_finance&&!pending&&<Table title="Current operating metrics" values={last.answer.current_finance}/>}
- {last?.answer.current_market&&!pending&&<Table title="Current market estimates" values={last.answer.current_market}/>}</section>
- <section className="report"><h3>Conversation</h3>{project.state.turns.length===0&&<p>Ask your first business question.</p>}
+ {last?.answer.current_finance&&<Table title="Current operating metrics" values={last.answer.current_finance}/>}
+ {last?.answer.current_market&&<Table title="Current market estimates" values={last.answer.current_market}/>}</section>
+ <section className="report"><h3>Conversation</h3>{project.state.turns.length===0&&<p>Ask your first business question. You can also supply explicit context, e.g. “buyer: office workers; stage: early”.</p>}
  <div aria-live="polite">{project.state.turns.map((t,i)=><details key={i} open={i===project.state.turns.length-1}><summary>{t.query||label(t.action)} {i!==project.state.turns.length-1?' · historical':''}</summary><ResponseCard answer={t.answer}/></details>)}</div>
  <form onSubmit={e=>{e.preventDefault();void send('ask',{query,use_ai:useAI});}}><label>Project question<textarea required maxLength={2000} rows={3} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Calculate monthly profit, or ask for a go-to-market strategy."/></label>
  <label><input type="checkbox" checked={useAI} onChange={e=>setUseAI(e.target.checked)}/>Allow configured optional AI to choose guarded advice</label><button type="submit" className="primary" disabled={busy||!query.trim()}>Send project message</button></form></section>

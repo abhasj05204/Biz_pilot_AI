@@ -64,6 +64,14 @@ def test_readiness_waits_for_account_schema(monkeypatch):
             with engine.begin() as connection:
                 connection.execute(text('ALTER TABLE saved_plans ADD COLUMN owner_id INTEGER'))
 
+            # F07 must not claim readiness until the project memory migration exists.
+            assert client.get('/ready').status_code == 503
+            with engine.begin() as connection:
+                connection.execute(text('CREATE TABLE conversation_projects (id INTEGER PRIMARY KEY, owner_id INTEGER, title TEXT, version INTEGER)'))
+            assert client.get('/ready').status_code == 503
+            with engine.begin() as connection:
+                connection.execute(text('ALTER TABLE conversation_projects ADD COLUMN state TEXT'))
             assert client.get('/ready').status_code == 200
     finally:
         engine.dispose()
+

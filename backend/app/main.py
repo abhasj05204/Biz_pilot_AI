@@ -60,7 +60,7 @@ def create_app() -> FastAPI:
                 connection.execute(text('SELECT 1 FROM business_ideas LIMIT 1'))
                 connection.execute(text('SELECT 1 FROM analysis_runs LIMIT 1'))
                 connection.execute(text('SELECT 1 FROM saved_plans LIMIT 1'))
-                connection.execute(text('SELECT version FROM conversation_projects LIMIT 1'))
+                connection.execute(text('SELECT id, owner_id, title, version, state FROM conversation_projects LIMIT 1'))
                 if settings.auth_required:
                     connection.execute(text('SELECT id FROM user_accounts LIMIT 1'))
                     connection.execute(text('SELECT token_hash FROM login_sessions LIMIT 1'))

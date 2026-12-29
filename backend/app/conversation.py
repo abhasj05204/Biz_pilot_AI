@@ -14,7 +14,7 @@ from .strategy import StrategyInput
 from .strategy_brief import Profile, DecisionBrief, build_decisions
 
 Currency = Literal["INR", "USD", "EUR", "GBP"]
-ADVANCED = re.compile(r"\b(?:net profit|gross profit|gross margin|net margin|roi|return on investment|payback|cac|ltv|unit economics|mrr|arr|churn|working capital|sensitivity|24.month|36.month|financial projection|scenario analysis)\b")
+ADVANCED = re.compile(r"\b(?:net profit|gross profit|gross margin|net margin|roi|return on investment|payback|cac|ltv|unit economics|mrr|arr|churn|working capital|sensitivity|24.month|36.month|financial projections?|cash flow projections?|scenario analysis|financial scenarios?)\b")
 MARKET_ADVANCED = re.compile(r"\b(?:top.down|bottom.up|population.assumption)\b")
 STRATEGY = {"strategy", "gtm", "growth", "risk", "competitors", "market_research"}
 QUICK = ("financial", "market_size")
@@ -205,8 +205,11 @@ def confirmed_market_request(state):
     if len(state.project.request.geography)>100:
         return None
     values={**a.confirmed,"buyers":int(Decimal(a.confirmed["buyers"]))}
-    return MarketRequest(confirmed=True,currency=state.project.currency,estimates=[dict(
-        name="Confirmed buyer estimate",method="bottom_up",geography=state.project.request.geography,**values)])
+    try:
+        return MarketRequest(confirmed=True,currency=state.project.currency,estimates=[dict(
+            name="Confirmed buyer estimate",method="bottom_up",geography=state.project.request.geography,**values)])
+    except ValidationError:
+        return None
 
 
 def available_market(state):
@@ -246,6 +249,36 @@ def decisions(state, question, finance, market, quick):
                            legacy=legacy, markets=market)
 
 
+def explicit_profile(state, query):
+    """Only explicitly labelled non-financial context, never inferred facts.
+    Keep these user statements separate from financial inputs/evidence."""
+    updates={}
+    labels={"buyer":"buyer","target customers":"buyer","paying customer":"buyer",
+            "industry":"industry","weekly capacity":"capacity","capacity":"capacity"}
+    for match in re.finditer(r"(?:^|[;\n])\s*(buyer|target customers|paying customer|industry|weekly capacity|capacity|business stage|stage)\s*:\s*([^;\n]+)",query,re.I):
+        label=match[1].lower()
+        value=match[2].strip()
+        if not value or len(value)>200:
+            continue
+        if label in {"business stage","stage"}:
+            if value.lower() in {"idea","early","growing","established"}:
+                updates["stage"]=value.lower()
+        else:
+            updates[labels[label]]=value
+    if updates:
+        state.project.profile=state.project.profile.model_copy(update=updates)
+    return updates
+
+
+def earlier_result(state, intent):
+    live=current(state,intent)
+    for turn in reversed(state.turns):
+        for task in turn.answer.tasks:
+            if task.intent==intent and task.status=="calculated" and task.result and task.result!=live and not task.message.startswith("Historical saved calculation"):
+                return task.model_copy(update={"message":"Historical saved calculation — not the current assumption set."})
+    return RoutedTask(intent=intent,status="clarify",message="No different earlier confirmed calculation found in this project.")
+
+
 def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
     """Pure state transition except bounded existing retrieval/provider calls.
     Persistence is a separate compare-and-swap transaction."""
@@ -259,6 +292,10 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
     if payload.action == "ask":
         if not q or payload.finance or payload.market:
             raise HTTPException(422, "Send a nonempty question, or use the typed finance/market action.")
+        profile_changes=explicit_profile(state,payload.query)
+        if profile_changes:
+            changes["profile"]=profile_changes
+            answer.note="Updated explicitly supplied business context."
         # A narrow exact historical year continuation; all other factual scope is preserved.
         year = re.fullmatch(r"(?:and |aur |what about |in |for |ab )*(?:in |for )?(\d{4})(?: mein| me)?[?]?", q)
         if year and state.last_fact_query and parse_question(state.last_fact_query):
@@ -293,9 +330,17 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
                 tasks = {}
             elif re.search(r"^(?:what about|what if|and |aur |ab |now |same )", q) and len(state.last_intents)==1 and state.last_intents[0] in STRATEGY:
                 tasks = {state.last_intents[0]: q}
+        if all(i in tasks for i in QUICK):
+            # In multi-intent sentences users often name both tasks before listing
+            # all inputs. Each schema only recognizes its own named fields.
+            for i in QUICK:
+                tasks[i]=q
         # Execute calculator dependencies before strategy synthesis, regardless of word order.
         for intent in QUICK:
             if intent not in tasks:
+                continue
+            if re.search(r"\b(?:previous|earlier|before the (?:change|increase|decrease|revision)|purana|pehle wala)\b",tasks[intent]) and not any(extract(tasks[intent],intent)):
+                answer.tasks.append(earlier_result(state,intent))
                 continue
             a = getattr(state, intent)
             changes[intent] = stage_values(a, tasks[intent], intent, p.currency)
