@@ -17,7 +17,7 @@ test('renders a synthetic historical evidence response in both tools', async ({ 
     inputs: {}, missing: [], issues: {}, currency: null, result: null, evidence,
   }] }));
   await page.route('**/api/v1/guarded/evidence', route => route.fulfill({ json: evidence }));
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button', { name: 'Manual tools', exact: true }).click();
   await page.getByRole('button', { name: 'Ask BizPilot', exact: true }).click();
   await page.getByLabel('Business question', { exact: true }).fill('India GDP 2020');
@@ -25,9 +25,9 @@ test('renders a synthetic historical evidence response in both tools', async ({ 
   await expect(page.getByText('123.45 current US$', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /World Bank WDI/ })).toHaveAttribute('href', fact.url);
   await page.getByRole('button', { name: 'Guarded tools', exact: true }).click();
-  await page.getByLabel('What do you need?').selectOption('specific_fact');
-  await page.getByLabel('Question', { exact: true }).fill('India GDP 2020');
+  await page.locator('.guarded-tools').getByLabel('What do you need?').selectOption('specific_fact');
+  await page.locator('.guarded-tools').getByLabel('Question', { exact: true }).fill('India GDP 2020');
   await page.getByRole('button', { name: 'Check evidence' }).click();
-  await expect(page.getByText('123.45 current US$', { exact: true })).toBeVisible();
+  await expect(page.locator('.guarded-tools').getByText('123.45 current US$', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', fact.license_url);
 });

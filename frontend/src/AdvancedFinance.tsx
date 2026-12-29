@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { post, type FinanceRequest } from './api';
+import BrandedLoader from './BrandedLoader';
 import MarketFacts, {type HistoricalFact} from './MarketFacts';
 
 type Values = Record<string,string>;
@@ -71,7 +72,7 @@ function Finance({onComplete}:{onComplete:(v:AdvancedSelection|null)=>void}){
  <label><input type="checkbox" checked={confirmed} onChange={e=>{setConfirmed(e.target.checked);if(!e.target.checked){setResult(undefined);onComplete(null);}}}/>I confirm these assumptions and periods are correct.</label>
  <button type="submit" disabled={!confirmed||busy}>{busy?'Calculating…':'Calculate advanced finance'}</button>
  </fieldset></form>
- {error&&<p role="alert">{error}</p>}
+ {busy&&<BrandedLoader kind="metal" label="Calculating confirmed inputs" compact/>}{error&&<p role="alert">{error}</p>}
  {result&&<div aria-live="polite"><h3>Base results ({result.currency})</h3><Metrics result={result.base} currency={result.currency}/>
  {result.scenarios.length>0&&<><h3>Scenario comparison</h3><table><thead><tr><th>Scenario</th><th>Revenue</th><th>Operating cash flow</th><th>Closing cash</th></tr></thead><tbody>{[{name:'Base',...result.base},...result.scenarios].map(s=><tr key={s.name}><td>{s.name}</td><td>{s.projection.total_revenue}</td><td>{s.projection.total_operating_cash_flow}</td><td>{s.projection.closing_cash}</td></tr>)}</tbody></table>{result.scenarios.map(s=><details key={s.name}><summary>{s.name} details</summary><Metrics result={s} currency={result.currency}/></details>)}</>}
  {result.sensitivity.length>0&&<><h3>Sensitivity ranked by closing cash impact</h3><table><thead><tr><th>Variation</th><th>Input</th><th>Cash delta</th><th>Profit delta</th><th>Runway delta (months)</th></tr></thead><tbody>{result.sensitivity.map(s=><tr key={s.name}><td>{s.name}</td><td>{labels[s.field]??title(s.field)}</td><td>{s.closing_cash_delta}</td><td>{s.operating_profit_delta}</td><td>{s.runway_delta??'Not comparable'}</td></tr>)}</tbody></table></>}
@@ -98,7 +99,7 @@ function Market({onComplete}:{onComplete:(v:Record<string,unknown>|null)=>void})
  {items.length>1&&<button type="button" onClick={()=>{changed();setItems(old=>old.filter((_,j)=>j!==i))}}>Remove estimate</button>}</fieldset>)}
  <button type="button" disabled={items.length>=4} onClick={()=>{changed();setItems([...items,{method:'top_down',values:{}}])}}>Add comparison estimate</button>
  <label><input type="checkbox" checked={confirmed} onChange={e=>{setConfirmed(e.target.checked);if(!e.target.checked){setResult(undefined);onComplete(null);}}}/>I confirm all sizing assumptions.</label><button disabled={!confirmed||busy}>{busy?'Calculating…':'Calculate market estimates'}</button></fieldset></form>
- {error&&<p role="alert">{error}</p>}{result&&<div aria-live="polite">{result.results.map((r,i)=><article key={i}><h3>{r.name} · {r.geography}</h3>{Object.entries(r.estimates).map(([k,v])=><div key={k}><strong>{k.toUpperCase()}: {result.currency} {v}</strong><div style={{height:8,background:'#168067',width:Number(r.estimates.tam)>0?Number(v)/Number(r.estimates.tam)*100+'%':'0%'}}/></div>)}{r.evidence&&<MarketFacts facts={[r.evidence]}/>}</article>)}<ul>{result.limitations.map(x=><li key={x}>{x}</li>)}</ul></div>}
+ {busy&&<BrandedLoader kind="metal" label="Calculating confirmed inputs" compact/>}{error&&<p role="alert">{error}</p>}{result&&<div aria-live="polite">{result.results.map((r,i)=><article key={i}><h3>{r.name} · {r.geography}</h3>{Object.entries(r.estimates).map(([k,v])=><div key={k}><strong>{k.toUpperCase()}: {result.currency} {v}</strong><div style={{height:8,background:'#168067',width:Number(r.estimates.tam)>0?Number(v)/Number(r.estimates.tam)*100+'%':'0%'}}/></div>)}{r.evidence&&<MarketFacts facts={[r.evidence]}/>}</article>)}<ul>{result.limitations.map(x=><li key={x}>{x}</li>)}</ul></div>}
  </section>;
 }
-export default function AdvancedFinance({onFinance,onMarket}:{onFinance:(v:AdvancedSelection|null)=>void;onMarket:(v:Record<string,unknown>|null)=>void}){const [tab,setTab]=useState('finance');return <section><nav><button aria-pressed={tab==='finance'} onClick={()=>setTab('finance')}>Financial projections</button><button aria-pressed={tab==='market'} onClick={()=>setTab('market')}>Market sizing methods</button></nav><div hidden={tab!=='finance'}><Finance onComplete={onFinance}/></div><div hidden={tab!=='market'}><Market onComplete={onMarket}/></div></section>}
+export default function AdvancedFinance({onFinance,onMarket,initialTab='finance'}:{onFinance:(v:AdvancedSelection|null)=>void;onMarket:(v:Record<string,unknown>|null)=>void;initialTab?:'finance'|'market'}){const [tab,setTab]=useState(initialTab);useEffect(()=>setTab(initialTab),[initialTab]);return <section><nav><button aria-pressed={tab==='finance'} onClick={()=>setTab('finance')}>Financial projections</button><button aria-pressed={tab==='market'} onClick={()=>setTab('market')}>Market sizing methods</button></nav><div hidden={tab!=='finance'}><Finance onComplete={onFinance}/></div><div hidden={tab!=='market'}><Market onComplete={onMarket}/></div></section>}

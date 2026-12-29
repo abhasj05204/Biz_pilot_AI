@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('routes a follow-up, shows its inputs and calculates after confirmation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button', { name: 'Manual tools', exact: true }).click();
   await page.getByRole('button', { name: 'Ask BizPilot', exact: true }).click();
   await page.getByLabel('Business question', { exact: true }).fill(

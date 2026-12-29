@@ -5,7 +5,7 @@ test('compose, save, retrieve and export a plan',async({page,request})=>{
  await page.route('**/api/v1/intelligence/grounded',route=>route.fulfill({json:{
  analysis:{summary:'Fixture analysis',assumptions:['Demand unknown'],risks:[{category:'market',description:'Demand',likelihood:'unknown',impact:'unknown',mitigation:'Pilot'}],audiences:[{segment:'Students',needs:['Meals'],validation_method:'Interview'}],monetization:[{revenue_model:'Subscription',pricing_approach:'Pilot',assumptions:['Price unknown']}],launch_steps:[{action:'Pilot',channel:'Campus',success_metric:'Orders'}],validation_questions:['Will customers pay?']},citations:['E1'],evidence:[{evidence_id:'E1',source_id:'s1',title:'Notes',url:'https://example.org',word_offset:0,excerpt:'Fixture evidence'}]}}));
  try{
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button',{name:'Manual tools'}).click();
   await page.getByRole('button',{name:'Business plan',exact:true}).click();
   await expect(page.getByRole('button',{name:'Preview business plan'})).toBeDisabled();

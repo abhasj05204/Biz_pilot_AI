@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { apiFetch, post, downloadSaved, type Grounded, type StrategyRequest, type Plan } from './api';
 import MarketFacts, { type HistoricalFact } from './MarketFacts';
 import StrategyDecisions, { emptyProfile, ProfileFields, type Profile, type Decisions } from './StrategyDecisions';
+import BrandedLoader from './BrandedLoader';
 import AdvancedFinance, { type AdvancedSelection } from './AdvancedFinance';
 
 type Metrics = Record<string,string|number|null>;
@@ -45,13 +46,13 @@ async function request<T>(path:string,init:RequestInit={}):Promise<T>{
  if(!r.ok){const b=await r.json().catch(()=>null);throw Error(typeof b?.detail==='string'?b.detail:'Project request failed (HTTP '+r.status+').');}
  return r.status===204?undefined as T:await r.json() as T;
 }
-export default function ProjectAdvisor(){
+export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:string}={}){
  const [rows,setRows]=useState<Row[]>([]),[project,setProject]=useState<Project|null>(null),[draft,setDraft]=useState<Setup>(setup),[editor,setEditor]=useState(false),[query,setQuery]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[useAI,setUseAI]=useState(false),[advanced,setAdvanced]=useState(false),[finance,setFinance]=useState<AdvancedSelection|null>(null),[market,setMarket]=useState<Record<string,unknown>|null>(null),[opened,setOpened]=useState<{id:string;plan:Plan}|null>(null),[deleteCheck,setDeleteCheck]=useState(false),[offset,setOffset]=useState(0);
  const run=async(fn:()=>Promise<void>)=>{setBusy(true);setError('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Request failed.');}finally{setBusy(false);}};
  async function refresh(skip=0){setRows(await request<Row[]>('?limit=50&offset='+skip));setOffset(skip);}
  function accept(p:Project){setProject(p);setDraft(p.state.project);}
  function choose(p:Project){accept(p);setEditor(false);setQuery('');setAdvanced(false);setFinance(null);setMarket(null);setOpened(null);setDeleteCheck(false);}
- useEffect(()=>{void run(()=>refresh());},[]);
+ useEffect(()=>{void run(async()=>{await refresh();if(initialProjectId)choose(await request<Project>('/'+encodeURIComponent(initialProjectId)));});},[initialProjectId]);
  async function open(id:string){await run(async()=>choose(await request<Project>('/'+id)));}
  async function saveSetup(e:FormEvent){e.preventDefault();await run(async()=>{
   const p=project?await request<Project>('/'+project.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:project.version,project:draft})}):await post<Project>('conversations',draft);
@@ -71,7 +72,7 @@ export default function ProjectAdvisor(){
  {rows.length===0&&<p>No projects yet.</p>}{rows.map(r=><button type="button" key={r.id} aria-pressed={r.id===project?.id} disabled={busy} onClick={()=>void open(r.id)}>{r.title}</button>)}
  <div><button type="button" disabled={busy||offset===0} onClick={()=>void run(()=>refresh(Math.max(0,offset-50)))}>Previous</button> <button type="button" disabled={busy||rows.length<50} onClick={()=>void run(()=>refresh(offset+50))}>Next</button></div>
  <button type="button" disabled={busy} onClick={()=>void run(async()=>{await refresh(offset);if(project)choose(await request<Project>('/'+project.id));})}>Reload projects</button></div>
- <div className="advisor-main">{error&&<p role="alert" className="error">{error}</p>}{busy&&<p role="status">Working…</p>}
+ <div className="advisor-main">{error&&<p role="alert" className="error">{error}</p>}{busy&&<BrandedLoader kind="glass" label="Updating your project" compact/>}
  {editor&&<section className="report"><h2>{project?'Edit business context':'Create business project'}</h2><form onSubmit={saveSetup}><fieldset disabled={busy}>
  <label>Project title<input required maxLength={200} value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>
  <label>Business description<textarea required minLength={10} maxLength={10000} value={draft.request.idea} onChange={e=>update('idea',e.target.value)}/></label>
@@ -93,13 +94,13 @@ export default function ProjectAdvisor(){
  {last?.answer.current_finance&&<Table title="Current operating metrics" values={last.answer.current_finance}/>}
  {last?.answer.current_market&&<Table title="Current market estimates" values={last.answer.current_market}/>}</section>
  <section className="report"><h3>Conversation</h3>{project.state.turns.length===0&&<p>Ask your first business question. You can also supply explicit context, e.g. “buyer: office workers; stage: early”.</p>}
- <div aria-live="polite">{project.state.turns.map((t,i)=><details key={i} open={i===project.state.turns.length-1}><summary>{t.query||label(t.action)} {i!==project.state.turns.length-1?' · historical':''}</summary><ResponseCard answer={t.answer}/></details>)}</div>
- <form onSubmit={e=>{e.preventDefault();void send('ask',{query,use_ai:useAI});}}><label>Project question<textarea required maxLength={2000} rows={3} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Calculate monthly profit, or ask for a go-to-market strategy."/></label>
+ <div className="advisor-timeline" aria-live="polite">{project.state.turns.map((t,i)=><details key={i} open={i===project.state.turns.length-1}><summary>{t.query||label(t.action)} {i!==project.state.turns.length-1?' · historical':''}</summary><ResponseCard answer={t.answer}/></details>)}</div>
+ <div className="advisor-starters" aria-label="Suggested questions">{["Calculate my monthly operating profit","Plan a go-to-market strategy","What risks should I validate first?"].map(q=><button type="button" key={q} disabled={busy} onClick={()=>setQuery(q)}>{q}</button>)}</div><form className="advisor-composer" onSubmit={e=>{e.preventDefault();void send('ask',{query,use_ai:useAI});}}><label>Project question<textarea required maxLength={2000} rows={3} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Calculate monthly profit, or ask for a go-to-market strategy."/></label>
  <label><input type="checkbox" checked={useAI} onChange={e=>setUseAI(e.target.checked)}/>Allow configured optional AI to choose guarded advice</label><button type="submit" className="primary" disabled={busy||!query.trim()}>Send project message</button></form></section>
  <section className="report"><h3>Advanced calculation inputs</h3><p>Use confirmed structured inputs for projections, CAC/LTV, scenarios, ROI and sizing. The form is a preview until you attach its confirmed result to the project using its currency.</p><button type="button" onClick={()=>setAdvanced(!advanced)}>{advanced?'Hide':'Open'} advanced project inputs</button>
  {advanced&&<><AdvancedFinance key={project.id} onFinance={setFinance} onMarket={setMarket}/><button type="button" disabled={busy||!finance} onClick={()=>void send('finance',{finance:finance?.request})}>Attach confirmed finance</button><button type="button" disabled={busy||!market} onClick={()=>void send('market',{market})}>Attach confirmed market sizing</button></>}</section>
  <section className="report"><h3>Saved project plans</h3><p>Save a complete confirmed advanced-finance plan and strategy profile. Revisions create new immutable snapshots.</p><button type="button" disabled={busy||!!pending||!project.state.project.strategy||!project.state.advanced_finance} onClick={()=>void run(async()=>{accept(await post<Project>('conversations/'+project.id+'/plans',{version:project.version}));setOpened(null);})}>Save current project plan</button>
  {project.state.saved_plan_ids.map((id,i)=><div key={id}><button type="button" disabled={busy} onClick={()=>void run(async()=>setOpened(await request<{id:string;plan:Plan}>('/'+project.id+'/plans/'+id)))}>Open snapshot {i+1}</button> <button type="button" disabled={busy} onClick={()=>void run(()=>downloadSaved(id))}>Download PDF {i+1}</button></div>)}
- {opened&&<article><h4>{opened.plan.title} · saved snapshot</h4><p>{opened.plan.grounded.analysis.summary}</p><p>Closing cash: {opened.plan.projection.closing_cash}</p><StrategyDecisions data={opened.plan.decision_brief}/><button type="button" onClick={()=>setOpened(null)}>Close snapshot</button></article>}</section>
+ {opened&&<article className="report-document"><h4>{opened.plan.title} · saved snapshot</h4><p>{opened.plan.grounded.analysis.summary}</p><p>Closing cash: {opened.plan.projection.closing_cash}</p><StrategyDecisions data={opened.plan.decision_brief}/><button type="button" onClick={()=>setOpened(null)}>Close snapshot</button></article>}</section>
  </>}</div></div></div>;
 }

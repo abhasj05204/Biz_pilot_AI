@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('project advisor confirms, revises, resumes and isolates projects on desktop and mobile', async ({page}) => {
   const title='Tiffin '+Date.now();
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button',{name:'Project advisor',exact:true}).click();
   await page.getByRole('button',{name:'New project',exact:true}).click();
   await page.getByLabel('Project title').fill(title);
@@ -38,7 +38,7 @@ test('project advisor confirms, revises, resumes and isolates projects on deskto
 
 test('project advisor saves and reopens immutable confirmed plans and PDF', async ({page}) => {
   const title='Advisor snapshots '+Date.now();
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button',{name:'Project advisor',exact:true}).click();
   await page.getByRole('button',{name:'New project',exact:true}).click();
   await page.getByLabel('Project title').fill(title);
@@ -47,14 +47,14 @@ test('project advisor saves and reopens immutable confirmed plans and PDF', asyn
   await page.getByLabel('Provide business model assumptions').check();
   await page.getByRole('button',{name:'Create project',exact:true}).click();
   await page.getByRole('button',{name:'Open advanced project inputs'}).click();
-  await page.getByLabel('Starting monthly units / active subscribers').fill('100');
-  await page.getByLabel('Price per sale / monthly subscriber / transaction value').fill('100');
-  await page.getByLabel('All variable costs per unit').fill('40');
-  await page.getByLabel('Monthly fixed expenses',{exact:true}).fill('1000');
-  await page.getByLabel('Initial available cash').fill('10000');
-  await page.getByLabel('Upfront startup cost').fill('0');
-  await page.getByLabel('Net monthly unit growth (%)').fill('0');
-  await page.getByLabel('I confirm these assumptions and periods are correct.').check();
+  await page.locator('.advisor-main').getByLabel('Starting monthly units / active subscribers').fill('100');
+  await page.locator('.advisor-main').getByLabel('Price per sale / monthly subscriber / transaction value').fill('100');
+  await page.locator('.advisor-main').getByLabel('All variable costs per unit').fill('40');
+  await page.locator('.advisor-main').getByLabel('Monthly fixed expenses',{exact:true}).fill('1000');
+  await page.locator('.advisor-main').getByLabel('Initial available cash').fill('10000');
+  await page.locator('.advisor-main').getByLabel('Upfront startup cost').fill('0');
+  await page.locator('.advisor-main').getByLabel('Net monthly unit growth (%)').fill('0');
+  await page.locator('.advisor-main').getByLabel('I confirm these assumptions and periods are correct.').check();
   await page.getByRole('button',{name:'Calculate advanced finance'}).click();
   await expect(page.getByRole('heading',{name:'Base results (INR)'})).toBeVisible();
   await page.getByRole('button',{name:'Attach confirmed finance'}).click();
@@ -64,7 +64,7 @@ test('project advisor saves and reopens immutable confirmed plans and PDF', asyn
   await expect(page.getByText('Closing cash: 70000.00',{exact:true})).toBeVisible();
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download PDF 1',exact:true}).click()]);
   expect(download.suggestedFilename()).toBe('bizpilot-plan.pdf');
-  await page.getByLabel('Project question').fill('update price 150');
+  await page.locator('.advisor-main').getByLabel('Project question').fill('update price 150');
   await page.getByRole('button',{name:'Send project message'}).click();
   await page.getByRole('button',{name:'Confirm project assumptions'}).click();
   await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('10000.00');
@@ -73,7 +73,7 @@ test('project advisor saves and reopens immutable confirmed plans and PDF', asyn
   await expect(page.getByText('Closing cash: 130000.00',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Open snapshot 1',exact:true}).click();
   await expect(page.getByText('Closing cash: 70000.00',{exact:true})).toBeVisible();
-  await page.getByLabel('Confirm project deletion').check();
+  await page.locator('.advisor-main').getByLabel('Confirm project deletion').check();
   await page.getByRole('button',{name:'Delete project',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Start with your business'})).toBeVisible();
 });

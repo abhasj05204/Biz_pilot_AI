@@ -18,11 +18,11 @@ docker compose up --build -d
 docker compose logs -f api
 ```
 
-Open [the studio](http://127.0.0.1:5173) after [readiness](http://127.0.0.1:8000/ready) returns ok. Compose enables accounts. Register with a password of at least 12 characters. Sessions stay in memory, so sign in again after refreshing. Stop with `docker compose down` to retain the database volume. Keep ports bound to loopback.
+Open [the public site](http://127.0.0.1:5173) and choose Get started, or [open the workspace directly](http://127.0.0.1:5173/workspace) after [readiness](http://127.0.0.1:8000/ready) returns ok. Compose enables accounts. Register with a password of at least 12 characters. Sessions stay in memory, so sign in again after refreshing. Stop with `docker compose down` to retain the database volume. Keep ports bound to loopback.
 
 ## First walkthrough
 
-1. Select Meal subscription. Edit the description and geography.
+1. In the workspace, open New analysis. Select Meal subscription. Edit the description and geography.
 2. Open Assumptions. Confirm the delivery method, business buyer, inventory and recurring demand flags. Enter a plan name, goals, operating constraints and your own price, costs and starting cash. The initial figures are examples.
 3. Choose Analyze idea. Look at Models and the trade-offs before selecting a different model. A unit must reflect the model, such as a paid account-month or commission received per booking. Edit the inputs if the unit changes.
 4. Review audience, pricing tests, launch gates and risks. In Financials, compare starting demand and inspect negative balances. With the unmodified sample the three closing balances are INR 14,600, 29,000 and 43,400.
@@ -54,7 +54,7 @@ npm run build
 npm run dev
 ```
 
-The Playwright suite require a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.
+The standard Playwright suite requires a disposable local API with auth disabled, Vite stopped and Chromium installed via `npx playwright install chromium`. Run `npm run test:e2e` in frontend. Never expose single-user mode on a shared server. Source license and commercial use remain undecided.
 
 ## Optional historical market evidence (F04 preview)
 
@@ -71,3 +71,7 @@ Open **Project advisor** in Studio, or **Persistent advisor** in Manual tools / 
 Use Advanced project inputs for confirmed projections, subscription economics, scenarios, sensitivity and advanced market sizing; attach them to the project. Complete advanced finance and the strategy profile before saving an immutable plan snapshot. Reopen the project after sign-in, open saved snapshots and export their PDFs. Deleting a project deletes its conversation, not independently saved plan snapshots.
 
 Apply Alembic migration `0004_conversations` (included in `alembic upgrade head`) before running the API. Account mode is required on shared environments; auth-disabled mode is an explicitly single-user local workspace. See [F07 architecture and verification](docs/F07.md).
+
+## Premium website (F08)
+
+The public homepage and workspace use Glacier & Cobalt liquid-glass styling, a real interactive desktop WebGL hero with accessible fallback, persistent light/dark/system themes and three context-specific branded loaders. See [design blueprint](docs/F08_DESIGN_BLUEPRINT.md) and [verification ledger](docs/F08.md). Use the workspace menu to open project advisor, finance, market data, strategy, scenarios, saved plans and reports. No new backend service is needed.

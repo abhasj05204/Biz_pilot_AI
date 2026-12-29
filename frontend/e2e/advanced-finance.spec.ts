@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('confirmed advanced financial projection and market estimate use real calculator APIs',async({page})=>{
- await page.goto('/');
+ await page.goto('/workspace?view=new-analysis');
  await page.getByRole('button',{name:'Manual tools',exact:true}).click();
  await page.getByRole('button',{name:'Advanced finance',exact:true}).click();
  await page.getByLabel('Projection horizon').selectOption('24');
