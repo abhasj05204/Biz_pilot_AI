@@ -63,3 +63,11 @@ snapshot is configured. Without one, factual requests safely abstain.
 See [F04 evidence setup and evaluation](docs/F04.md) for the CPU-only Drive
 notebook, source scope, configuration and test results. Market data is not
 a current city-level market forecast.
+
+## Project advisor (F07)
+
+Open **Project advisor** in Studio, or **Persistent advisor** in Manual tools / Ask BizPilot. Create a named business project with a currency, context and (optionally) explicit strategy inputs. Ask a question, confirm proposed financial or sizing assumptions, then revise individual values with “update price to …” or “price … kar do”. The server retains confirmed and pending values separately and does not calculate from a pending revision. Cash is optional for operating profit, but required for runway.
+
+Use Advanced project inputs for confirmed projections, subscription economics, scenarios, sensitivity and advanced market sizing; attach them to the project. Complete advanced finance and the strategy profile before saving an immutable plan snapshot. Reopen the project after sign-in, open saved snapshots and export their PDFs. Deleting a project deletes its conversation, not independently saved plan snapshots.
+
+Apply Alembic migration `0004_conversations` (included in `alembic upgrade head`) before running the API. Account mode is required on shared environments; auth-disabled mode is an explicitly single-user local workspace. See [F07 architecture and verification](docs/F07.md).

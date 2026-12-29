@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test';
+
+test('project advisor confirms, revises, resumes and isolates projects on desktop and mobile', async ({page}) => {
+  const title='Tiffin '+Date.now();
+  await page.goto('/');
+  await page.getByRole('button',{name:'Project advisor',exact:true}).click();
+  await page.getByRole('button',{name:'New project',exact:true}).click();
+  await page.getByLabel('Project title').fill(title);
+  await page.getByLabel('Business description').fill('Indore tiffin service for office customers');
+  await page.getByLabel('Geography',{exact:true}).fill('Indore');
+  await page.getByRole('button',{name:'Create project',exact:true}).click();
+  await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  await page.getByLabel('Project question').fill('Calculate profit; monthly units 1500; price ₹150; unit cost ₹90; fixed cost ₹60,000');
+  await page.getByRole('button',{name:'Send project message'}).click();
+  await expect(page.getByText('Review and confirm these assumptions before calculating.')).toBeVisible();
+  await page.getByRole('button',{name:'Confirm project assumptions'}).click();
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('30000.00');
+  await page.getByLabel('Project question').fill('Price ₹180 kar do, baaki sab same rakho');
+  await page.getByRole('button',{name:'Send project message'}).click();
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Confirm project assumptions'}).click();
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('75000.00');
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('667');
+  await page.reload();
+  await page.getByRole('button',{name:'Project advisor',exact:true}).click();
+  await page.getByRole('button',{name:title,exact:true}).click();
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('75000.00');
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  await page.getByLabel('Project question').fill('Update units to 1000');
+  await page.getByRole('button',{name:'Send project message'}).click();
+  await page.getByRole('button',{name:'Confirm project assumptions'}).click();
+  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('30000.00');
+  await page.getByLabel('Confirm project deletion').check();
+  await page.getByRole('button',{name:'Delete project',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Start with your business'})).toBeVisible();
+});

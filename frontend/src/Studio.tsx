@@ -35,6 +35,7 @@ import {
 import { CashChart, StrategyChart } from "./ComparisonCharts";
 import "./studio.css";
 import GuardedTools from "./GuardedTools";
+import ProjectAdvisor from "./ProjectAdvisor";
 
 const initial = {
   profile: emptyProfile,
@@ -252,6 +253,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
   }
   const nav = [
     ["New analysis", LayoutGrid],
+    ["Project advisor", Sparkles],
     ["Saved plans", FolderOpen],
     ["Manual tools", SlidersHorizontal],
     ["Guarded tools", Workflow],
@@ -618,6 +620,7 @@ export default function Studio({ manual }: { manual: ReactNode }) {
           )}
           {page === "Manual tools" && manual}
           {page === "Guarded tools" && <GuardedTools />}
+          {page === "Project advisor" && <ProjectAdvisor />}
           {page === "Guide" && (
             <section>
               <h1>From idea to first test</h1>

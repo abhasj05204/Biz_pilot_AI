@@ -1,5 +1,6 @@
 import logging
-from fastapi import FastAPI, Response, status, HTTPException, Depends
+from fastapi import FastAPI, Response, status, HTTPException, Depends, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from .config import get_settings
 from .auth import router as auth_router, require_account_if_enabled
@@ -20,6 +21,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .ideas import router as ideas_router
 from .plan_routes import router as plan_router
 from .saved_plans import router as saved_plan_router
+from .conversation_routes import router as conversation_router
 from .finance import FinancialInputs, Projection, project
 from .strategy import StrategyInput, Candidate, recommend
 
@@ -38,6 +40,12 @@ def create_app() -> FastAPI:
 
     app.add_middleware(RequestBoundary)
 
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(request: Request, exc: SQLAlchemyError):
+        logging.getLogger("bizpilot").warning("Database request failed: %s", type(exc).__name__)
+        return JSONResponse(status_code=503, content={"detail":"Database temporarily unavailable. Reload before retrying a write."})
+
+
     @app.get('/health', response_model=Health, tags=['system'])
     def health() -> Health:
         return Health(status='ok')
@@ -52,6 +60,7 @@ def create_app() -> FastAPI:
                 connection.execute(text('SELECT 1 FROM business_ideas LIMIT 1'))
                 connection.execute(text('SELECT 1 FROM analysis_runs LIMIT 1'))
                 connection.execute(text('SELECT 1 FROM saved_plans LIMIT 1'))
+                connection.execute(text('SELECT version FROM conversation_projects LIMIT 1'))
                 if settings.auth_required:
                     connection.execute(text('SELECT id FROM user_accounts LIMIT 1'))
                     connection.execute(text('SELECT token_hash FROM login_sessions LIMIT 1'))
@@ -71,6 +80,7 @@ def create_app() -> FastAPI:
     app.include_router(ideas_router)
     app.include_router(plan_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(saved_plan_router)
+    app.include_router(conversation_router)
 
     @app.post('/api/v1/financials/project', response_model=Projection, tags=['financials'], dependencies=[Depends(require_account_if_enabled)])
     def financial_projection(payload: FinancialInputs) -> Projection:

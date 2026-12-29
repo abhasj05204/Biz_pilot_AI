@@ -1,5 +1,6 @@
 from functools import lru_cache
 from sqlalchemy import create_engine
+from fastapi import HTTPException
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from .config import get_settings
 
@@ -14,5 +15,7 @@ def get_engine():
     return create_engine(url, pool_pre_ping=True, connect_args={'connect_timeout': 5})
 
 def get_session():
+    if not get_settings().database_url:
+        raise HTTPException(503, 'Database not configured. Start the local database to use persistent features.')
     with sessionmaker(bind=get_engine())() as session:
         yield session
