@@ -30,3 +30,22 @@ def test_saved_plan_lifecycle():
 
 def test_missing_plan():
     assert TestClient(app).get('/api/v1/saved-plans/'+str(uuid4())).status_code==404
+
+def test_saved_advanced_plan_roundtrip():
+    client=TestClient(app)
+    p=payload()
+    p["title"]="Advanced integration "+str(uuid4())
+    p["horizon"]=24
+    p["advanced_finance"]=dict(confirmed=True,currency="INR",horizon=24,base=dict(model="product",monthly_units=100,unit_price="100",unit_cost="60",monthly_fixed_cost="2000",initial_cash="10000",startup_cost="5000",monthly_growth_pct="0"))
+    p["market_estimates"]=dict(confirmed=True,currency="INR",estimates=[dict(name="Pilot",method="bottom_up",geography="India",buyers=1000,annual_spend="100",serviceable_pct="50",capture_pct="10")])
+    response=client.post("/api/v1/saved-plans",json=p)
+    assert response.status_code==201,response.text
+    body=response.json()
+    path="/api/v1/saved-plans/"+body["id"]
+    try:
+        assert body["plan"]["advanced_finance_result"]["base"]["projection"]["closing_cash"]=="53000.00"
+        assert body["plan"]["market_estimates_result"]["results"][0]["estimates"]["som"]=="5000.00"
+        assert client.get(path).json()==body
+        assert client.get(path+"/pdf").content.startswith(b"%PDF-")
+    finally:
+        assert client.delete(path).status_code==204

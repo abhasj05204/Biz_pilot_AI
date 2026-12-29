@@ -41,8 +41,8 @@ export async function post<T>(path:string, payload:unknown):Promise<T> {
 export type AnalysisRequest={idea:string;geography:string;constraints:string};
 export type StrategyRequest={delivery:string;recurring_need:boolean;has_inventory:boolean;serves_businesses:boolean;low_capital:boolean};
 export type FinanceRequest=Record<string,string|number>;
-export type PlanRequest={title:string;currency:string;request:AnalysisRequest;grounded:Grounded;strategy:StrategyRequest;financials:FinanceRequest;horizon?:number};
-export type Plan={title:string;currency:string;grounded:Grounded;strategies:Candidate[];projection:Scenario['projection'];limitations:string[]};
+export type PlanRequest={title:string;currency:string;request:AnalysisRequest;grounded:Grounded;strategy:StrategyRequest;financials:FinanceRequest;horizon?:number;advanced_finance?:Record<string,unknown>;market_estimates?:Record<string,unknown>};
+export type Plan={title:string;currency:string;grounded:Grounded;strategies:Candidate[];projection:Scenario['projection'];limitations:string[];advanced_finance_result?:{base:{metrics:Record<string,string|null>};scenarios:{name:string;projection:{closing_cash:string}}[]}|null;market_estimates_result?:{results:{name:string;estimates:Record<string,string>}[]}|null};
 export async function downloadPlan(payload:PlanRequest){
  const r=await apiFetch('/api/v1/plans/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});
  if(!r.ok)throw Error('PDF export failed (HTTP '+r.status+')');

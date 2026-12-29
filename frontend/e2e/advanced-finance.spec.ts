@@ -21,8 +21,8 @@ test('confirmed advanced financial projection and market estimate use real calcu
  await page.getByLabel('geography',{exact:true}).fill('India');
  await page.getByLabel('Potential buyers').fill('1000');
  await page.getByLabel('Annual spend per buyer').fill('100');
- await page.getByLabel('Serviceable share (%)').fill('50');
- await page.getByLabel('Capture of serviceable share (%)').fill('10');
+ await page.getByLabel('Serviceable share (%)',{exact:true}).fill('50');
+ await page.getByLabel('Capture of serviceable share (%)',{exact:true}).fill('10');
  await page.getByLabel('I confirm all sizing assumptions.').check();
  await page.getByRole('button',{name:'Calculate market estimates'}).click();
  await expect(page.getByText('TAM: INR 100000.00',{exact:true})).toBeVisible();

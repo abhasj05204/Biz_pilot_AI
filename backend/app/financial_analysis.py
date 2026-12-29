@@ -90,15 +90,18 @@ def market_values(tam, serviceable_pct, capture_pct):
     sam = tam * serviceable_pct / 100
     return dict(tam=tam, sam=sam, som=sam * capture_pct / 100)
 
+def projection_inputs(a: Assumptions) -> FinancialInputs:
+    price = a.unit_price if a.take_rate_pct is None else money(a.unit_price*a.take_rate_pct/100)
+    return FinancialInputs(monthly_units=a.monthly_units,unit_price=price,unit_cost=a.unit_cost,
+        monthly_fixed_cost=a.monthly_fixed_cost,initial_cash=a.initial_cash,startup_cost=a.startup_cost,
+        monthly_growth=a.monthly_growth_pct/100)
+
 def analyse(a, horizon):
     with localcontext() as ctx:
         ctx.prec=60
         units=D(a.monthly_units)
-        price=a.unit_price if a.take_rate_pct is None else money(a.unit_price*a.take_rate_pct/100)
-        # Use the existing projection engine, with explicit horizon and converted recognised price.
-        legacy=FinancialInputs(monthly_units=a.monthly_units,unit_price=price,unit_cost=a.unit_cost,
-            monthly_fixed_cost=a.monthly_fixed_cost,initial_cash=a.initial_cash,startup_cost=a.startup_cost,
-            monthly_growth=a.monthly_growth_pct/100)
+        legacy=projection_inputs(a)
+        price=legacy.unit_price
         projection=project(legacy,horizon)
         margin=price-a.unit_cost
         revenue=units*price; variable=units*a.unit_cost; profit=revenue-variable-a.monthly_fixed_cost
@@ -178,7 +181,7 @@ def financial_analysis(payload: AnalysisRequest):
             if (baseline_profit>0 and baseline_profit+delta<=0) or (baseline_profit!=0 and abs(delta)>=abs(baseline_profit)/2):
                 base["risks"].append(dict(code="sensitivity_"+case["field"],message="A supplied sensitivity case changes starting profit by at least 50% or crosses zero (heuristic).",mitigation="Validate the changed assumption and test conservative alternatives."))
                 break
-        return dict(currency=payload.currency,horizon=payload.horizon,base=base,scenarios=scenarios,sensitivity=sensitivity,
+        return dict(currency=payload.currency,horizon=payload.horizon,legacy_inputs=projection_inputs(payload.base).model_dump(mode="json"),base=base,scenarios=scenarios,sensitivity=sensitivity,
             limitations=["Hypothetical constant-price operating cash model; financing, collection timing, taxes and working capital excluded from projection.",
                 "Net profit is a separate starting-month estimate only when tax and interest are supplied.",
                 "Subscription demand is explicitly net growth; churn is used only for the simplified contribution LTV, not subtracted twice.",
