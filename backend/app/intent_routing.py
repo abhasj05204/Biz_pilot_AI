@@ -31,7 +31,7 @@ FIELDS = {
 MONEY = r"₹|\$|€|£|\binr\b|\busd\b|\beur\b|\bgbp\b|\brs\b\.?"
 CURRENCIES = {"₹": "INR", "rs": "INR", "$": "USD", "€": "EUR", "£": "GBP"}
 NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)(?:\.\d+)?"
-SCALE = r"crores?|lakhs?|lacs?|thousand|million|k"
+SCALE = r"crores?|lakhs?|lacs?|thousand|million|billion|k"
 PERIOD = r"per month|per year|monthly|yearly|annually|/month|/year|mahine mein|saal mein"
 SEPARATOR = re.compile(r"[;!?\n]+|(?<!rs)\.(?!\d)|\b(?:and then|then|also|aur phir|aur|and)\b")
 FOLLOW = re.compile(r"\b(?:change|update|instead|actually|now|badlo|kar do|what if|ab)\b")
@@ -84,6 +84,8 @@ def quantity(label, match, field):
         number *= 1000
     elif scale == "million":
         number *= 1000000
+    elif scale == "billion":
+        number *= 1000000000
     period = label + " " + (match["period"] or "")
     yearly = bool(re.search(r"annual|year|saal", period))
     monthly = bool(re.search(r"month|mahin", period))

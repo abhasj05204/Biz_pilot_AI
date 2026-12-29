@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
 };
 const label = (key: string) => labels[key] ?? key.replaceAll('_', ' ');
 
-export default function QuestionRouter() {
+export default function QuestionRouter({onAdvanced}:{onAdvanced?:()=>void}) {
   const [useAI, setUseAI] = useState(false);
   const [query, setQuery] = useState('');
   const [turns, setTurns] = useState<string[]>([]);
@@ -82,6 +82,7 @@ export default function QuestionRouter() {
       {tasks.map(task => <section key={task.intent}>
         <h3>{label(task.intent)}</h3>
         <p>{task.message}</p>
+        {task.intent === "financial_analysis" && onAdvanced && <button type="button" onClick={onAdvanced}>Open advanced finance</button>}
         {task.recommendation && <div>
           <strong>Suggested next step ({task.origin})</strong>
           <p>{task.recommendation}</p>

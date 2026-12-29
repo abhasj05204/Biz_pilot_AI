@@ -56,7 +56,7 @@ def render_plan(plan: BusinessPlan) -> bytes:
     heading('Financial assumptions (' + plan.currency + ')')
     for key, value in plan.financial_inputs.model_dump().items():
         add(f'{key.replace("_", " ")}: {value}')
-    heading('12-month cash projection')
+    heading(f'{len(plan.projection.months)}-month cash projection')
     rows = [['Month','Units','Revenue','Cash flow','Closing cash']]
     for m in plan.projection.months:
         rows.append([str(m.month),str(m.units),str(m.revenue),str(m.operating_cash_flow),str(m.closing_cash)])
@@ -69,12 +69,35 @@ def render_plan(plan: BusinessPlan) -> bytes:
     story.append(table)
     add(f'Total revenue: {plan.projection.total_revenue} {plan.currency}')
     add(f'Closing cash: {plan.projection.closing_cash} {plan.currency}')
-    add(f'Annual operating cash flow: {plan.projection.total_operating_cash_flow} {plan.currency}')
-    add(f'Annual variable costs: {sum(m.variable_cost for m in plan.projection.months)} | Fixed costs: {sum(m.fixed_cost for m in plan.projection.months)}')
+    add(f'Total operating cash flow: {plan.projection.total_operating_cash_flow} {plan.currency}')
+    add(f'Total variable costs: {sum(m.variable_cost for m in plan.projection.months)} | Fixed costs: {sum(m.fixed_cost for m in plan.projection.months)}')
     if plan.scenarios:
         heading('Starting demand scenarios')
         for case, factor in zip(plan.scenarios, [plan.downside_sales_factor,1,plan.upside_sales_factor]):
             add(f'{case.name.title()} x{factor} | Closing cash {case.projection.closing_cash} | Break-even units {case.break_even_units if case.break_even_units is not None else "unreachable"} | First negative month {case.first_negative_cash_month if case.first_negative_cash_month is not None else "none"}')
+    if plan.advanced_finance_result:
+        advanced = plan.advanced_finance_result
+        heading('Confirmed advanced financial analysis')
+        for key,value in advanced['base']['metrics'].items():
+            if value is not None: add(f'{key.replace("_"," ")}: {value}')
+        for risk in advanced['base']['risks']: add(risk['message'] + ' ' + risk['mitigation'])
+        for scenario in advanced['scenarios']:
+            add(f"{scenario['name']}: closing cash {scenario['projection']['closing_cash']} {plan.currency}")
+        for sensitivity in advanced['sensitivity']:
+            add(f"{sensitivity['name']}: closing cash change {sensitivity['closing_cash_delta']} {plan.currency}")
+        for limit in advanced['limitations']: add(limit)
+    if plan.market_estimates_result:
+        heading('Conditional annual market estimates')
+        for market in plan.market_estimates_result['results']:
+            add(f"{market['name']} | {market['geography']} | {market['method']}")
+            for key,value in market['estimates'].items(): add(f"{key.upper()}: {value} {plan.currency}")
+            for key,value in market['assumptions'].items():
+                if value is not None: add(f"{key}: {value}")
+            if market['evidence']:
+                fact=market['evidence']
+                add(f"{fact['evidence_id']} | {fact['title']} | {fact['country']} {fact['year']} | {fact['value']} {fact['unit']}")
+                add(fact['url'])
+        for limit in plan.market_estimates_result['limitations']: add(limit)
     heading('Validation questions')
     for q in a.validation_questions: add(q)
     heading('Evidence supplied with analysis')
