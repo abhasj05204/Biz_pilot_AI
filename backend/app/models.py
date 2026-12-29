@@ -46,3 +46,13 @@ class SavedPlan(Base):
     schema_version: Mapped[str] = mapped_column(String(20), default='1')
     snapshot: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+
+class ConversationProject(Base):
+    """One persisted advisor thread per business project; optimistic revision."""
+    __tablename__ = 'conversation_projects'
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    owner_id: Mapped[UUID | None] = mapped_column(ForeignKey('user_accounts.id', ondelete='CASCADE'), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    version: Mapped[int]
+    state: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

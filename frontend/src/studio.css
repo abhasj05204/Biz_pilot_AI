@@ -567,3 +567,15 @@
 .guarded-tools th,.guarded-tools td{text-align:right;padding:8px;border-bottom:1px solid currentColor}
 .guarded-tools th:first-child,.guarded-tools td:first-child{text-align:left}
 .guarded-tools details{padding:12px 0}.guarded-tools summary{cursor:pointer;font-weight:600}
+
+/* F07 functional project workspace; visual redesign is reserved for F08. */
+.advisor-layout { display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr);gap:16px;align-items:start; }
+.advisor-project-list { display:flex;flex-direction:column;gap:8px; }
+.advisor-main { min-width:0; }
+.advisor-main .report { margin-bottom:16px; }
+.advisor-answer { overflow-wrap:anywhere; }
+.advisor-main summary { cursor:pointer;padding:8px 0; }
+.advisor-main table { width:100%; }
+.advisor-main .guard-table { overflow:auto; }
+.advisor-main button { margin:4px 4px 4px 0; }
+@media(max-width:760px){.advisor-layout{grid-template-columns:minmax(0,1fr);}.advisor-project-list{max-height:300px;overflow:auto;}.advisor-main textarea{width:100%;}}
