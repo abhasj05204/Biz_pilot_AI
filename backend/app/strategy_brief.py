@@ -61,6 +61,13 @@ class Entry(BaseModel):
     topic: str
     action: str
     decision: str
+    likelihood: str | None = None
+    impact: str | None = None
+    indicator: str | None = None
+    contingency: str | None = None
+    priority: str | None = None
+    dependency: str | None = None
+    kpi: str | None = None
 
 
 class Section(BaseModel):
@@ -197,21 +204,44 @@ def build_decisions(request, profile, flags, finance=None, currency=None, legacy
     rows = [(name, TRADEOFF[name], f"Test with {buyer} in {geo}. Compare paid conversion, repeat use and cost per fulfilled order.") for name in models]
     rows[0]=(rows[0][0],rows[0][1],f"First model to test on the stated delivery and demand assumptions. {rows[0][2]}")
     acquisition = "Founder outreach and partner introductions" if flags.low_capital or hold or profile.pilot_budget in (None, 0) else "Compare founder outreach with one capped channel pilot"
-    risk_rows = [(w["code"],w["message"],w["mitigation"]+" If the warning persists, defer new commitments.") for w in warnings]
-    risk_rows.extend([
-        ("Demand and substitution","Likelihood unknown; high impact heuristic if repeat demand fails. Buyers may retain their present workaround.","Track paid trials per qualified offer. If trials stall, interview refusals and narrow the segment."),
-        ("Operational capacity","Likelihood unknown; heuristic high impact if the promised delivery window slips.","Track late jobs and rework. Cap bookings or switch to a backup provider."),
+    risk_rows = []
+    for warning in warnings:
+        risk_rows.append(Entry(topic=warning["code"], action=warning["message"],
+            decision=warning["mitigation"], likelihood="Unknown; conditional on supplied inputs",
+            impact="High (heuristic)" if hold else "Review (heuristic)", indicator=warning["message"],
+            contingency="Defer new commitments; rerun the confirmed downside after corrective action."))
+    for label, description, indicator, mitigation, contingency in [
+        ("Demand and substitution","Buyers may retain their present workaround.","Paid trials per qualified offer and lost-deal reason.",
+         "Interview refusals and narrow the segment.","Revise the proposition or pause this segment."),
+        ("Operational capacity","Promised delivery may exceed reliable capacity.","Late jobs, rework and fulfilment backlog.",
+         "Measure one repeatable service window.","Cap bookings or use a backup operator."),
         ("Supply chain" if flags.has_inventory else "Technology and continuity",
-         "Stockouts or excess stock can strand cash." if flags.has_inventory else "A failed service dependency can interrupt fulfilment.",
-         "Monitor unfilled orders and recovery time. Pilot a second supplier or manual fallback."),
+         "Stockouts or excess stock can strand cash." if flags.has_inventory else "A failed dependency can interrupt fulfilment.",
+         "Unfilled orders and recovery time.","Pilot a second supplier or a manual fallback.","Suspend new orders until recovery."),
         ("Permissions and privacy",f"Local obligations in {geo} require verification before launch.",
-         "Assign an owner to obtain authoritative requirements. Hold the affected activity while clearance is outstanding."),
-        ("Acquisition and pricing","Likelihood unknown; impact depends on paid acquisition cost. Paid leads can consume more contribution than they return.","Compare cohort CAC and realised margin. Pause the channel when acquisition cost cannot be recovered."),
-        ("Business model and retention", "Likelihood unknown. A billing model may fail to match buying frequency.",
-         "Track repeat paid use and cancellations. Switch to a simpler paid offer if recurring demand is absent."),
-        ("Scaling and concentration", "Likelihood unknown. Dependence on a single buyer or operator can interrupt cash receipts.",
-         "Track revenue concentration, fulfilment backlog and cash coverage. Use a backup owner and postpone expansion if capacity fails."),
-    ])
+         "Unresolved permits, consents or data handling checks.","Identify the relevant local authority and obtain requirements.",
+         "Hold the affected activity until the requirement is resolved."),
+        ("Acquisition and pricing","Paid leads can consume more contribution than they return.",
+         "Cohort acquisition cost and realised contribution.","Compare acquisition costs and repeat paid purchases.",
+         "Pause channels when costs cannot be recovered."),
+        ("Business model and retention","Billing may fail to match buying frequency.",
+         "Repeat paid use and cancellations.","Test renewal and pay-per-use against actual purchases.",
+         "Switch to a simpler paid offer if recurring demand is absent."),
+        ("Scaling and concentration","Dependence on one buyer or operator may interrupt receipts.",
+         "Revenue concentration, fulfilment backlog and cash floor.","Validate backup ownership and cash coverage.",
+         "Postpone expansion if capacity or cash fails."),
+    ]:
+        risk_rows.append(Entry(topic=label,action=description,decision=mitigation,
+            likelihood="Unknown",impact="Potentially high (heuristic)",indicator=indicator,contingency=contingency))
+    milestones = roadmap(buyer,geo,pilot,channel,gate,hold,profile.stage)
+    milestone_dependencies = ["Confirm buyer and objective", "Require recurring pain and approved pilot spend",
+                              "Record paid pilot and actual delivery cost", "Demonstrate repeat fulfilment and cash coverage",
+                              "Review downside and capacity", "Review cohort economics and constraints"]
+    milestone_kpis = ["Documented buyer interviews", "Paid commitments per qualified offer", "Repeat purchase and contribution",
+                      "Delivery backlog and projected cash floor", "Retention, cash and on-time fulfilment", "Cohort contribution and renewal"]
+    milestones = [Entry(topic=t,action=a,decision=d,priority="Immediate" if i<2 else "Conditional",
+                       dependency=milestone_dependencies[i],kpi=milestone_kpis[i])
+                  for i,(t,a,d) in enumerate(milestones)]
     components = [
         section("Business models",rows),
         section("Buyers and positioning",[(route,route_test,"Document payer, user, approval process and purchase trigger."),
@@ -242,11 +272,44 @@ def build_decisions(request, profile, flags, finance=None, currency=None, legacy
             ("Weakness to validate","Check inventory cash exposure." if flags.has_inventory else "Measure founder time per delivery.","Compare measured capacity to promised volume."),
             ("Opportunity hypothesis",f"Interview underserved {buyer} in {geo}.","Require evidence of paid switching before expanding."),
             ("Threat hypothesis","Observe how buyers respond when offered their current substitute.","Record lost deals and the switching barrier."),
-            ("Five forces and business model canvas",f"Map {route} payers, channel partners, substitutes, costs and bottlenecks.","Trial the dependency with the highest switching cost before committing fixed spend."),
-            ("PESTLE and Ansoff","Check local permissions and supplier exposure before a territory pilot.",gate if hold else "Test deeper penetration of the current segment first. "+gate)]),
-        section("Risk register",risk_rows),
-        section("Execution milestones",roadmap(buyer,geo,pilot,channel,gate,hold,profile.stage)),
+            ("Product-market fit",f"Observe whether {buyer} repeat the paid pilot without founder prompting.","Compare repeat purchases and contribution by cohort.")]),
+        Section(title="Risk register",rows=risk_rows),
+        Section(title="Execution milestones",rows=milestones),
     ]
+    if profile.stage in {"idea","early","unspecified"} or re.search(r"canvas|business model", profile.question,re.I):
+        components.append(section("Business model canvas",[
+            ("Customer segments",f"Test {buyer} in {geo}.",route_test),
+            ("Value proposition",f"Validate {need} against the current workaround.",pilot),
+            ("Channels",f"Start with {channel}.","Measure paid conversion per introduction."),
+            ("Customer relationships","Test onboarding and repeat support.","Track time and return use."),
+            ("Revenue streams",f"Compare {', '.join(models)}.","Verify paid commitments and contribution."),
+            ("Key resources",f"Assess {profile.capacity or 'available hours and equipment'}.","Record cost and capacity."),
+            ("Key activities","Deliver one complete pilot.","Measure fulfilment time and rework."),
+            ("Key partners","Identify the supplier, channel or distribution dependency.","Obtain a real quote and test handoff."),
+            ("Cost structure","List variable delivery costs and recurring commitments.",gate),
+        ]))
+    if profile.stage in {"growing","established"} or re.search(r"porter|five forces|competit|market|pestle|ansoff|swot|risk",profile.question,re.I):
+        components.append(section("Five forces research",[
+            ("Rivalry","Compare direct offers for the same buyer and outcome.","Record dated price, scope and switching friction."),
+            ("Buyer power","Measure alternatives and repeat negotiation by payer.","Record discounts needed to retain a buyer."),
+            ("Supplier power","Identify the hardest resource to replace.","Obtain alternative quote and lead time."),
+            ("Entry barriers","Identify access, capacity and permission prerequisites.","Check actual local requirements and time to pilot."),
+            ("Substitutes","Observe what the buyer uses today.","Record actual expense and reasons not to switch."),
+        ]))
+        components.append(section("PESTLE verification",[
+            ("Political",f"Check trade or procurement restrictions relevant to {geo}.","Obtain dated authoritative guidance."),
+            ("Economic","Test the buyer's budget and supplier quote sensitivity.","Rerun confirmed finance downside."),
+            ("Social","Interview buyers about purchase norms and access barriers.","Compare responses with actual paid commitments."),
+            ("Technological","Test reliability and support requirements.","Record downtime and recovery."),
+            ("Legal","Identify relevant permissions and data obligations.","Check with appropriate local authority before committing."),
+            ("Environmental","Measure packaging, waste and delivery resource use.","Compare measured waste and cost per order."),
+        ]))
+        components.append(section("Ansoff growth choices",[
+            ("Market penetration","Test repeat purchases in the current segment.",gate),
+            ("Market development","Compare one adjacent territory with the proven segment.",gate),
+            ("Product development","Offer one optional add-on to current buyers.","Require incremental contribution and spare capacity."),
+            ("Diversification","Investigate adjacent outcomes with buyer interviews.","Defer commitment until original model and cash are sustainable."),
+        ]))
     if finance is not None and finance["scenarios"]:
         components.append(section("Confirmed pricing and operating scenarios", [
             (case["name"], f'Contribution per unit {currency} {case["metrics"]["contribution_per_unit"]}, monthly operating profit {currency} {case["metrics"]["operating_profit"]}, break-even units {case["break_even_units"]}.',

@@ -66,6 +66,10 @@ def render_plan(plan: BusinessPlan) -> bytes:
                 add(row.topic, 'Heading3')
                 add(row.action)
                 add(row.decision)
+                for field in ('likelihood','impact','indicator','contingency','priority','dependency','kpi'):
+                    value = getattr(row, field)
+                    if value:
+                        add(f'{field.capitalize()}: {value}')
         for key, value in brief.financial_metrics.items():
             if value is not None:
                 add(f'{key.replace("_", " ")}: {value}')

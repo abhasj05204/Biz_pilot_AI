@@ -11,7 +11,7 @@ export type Decisions = {
   decision: 'stabilize' | 'validate' | 'controlled_pilot'; questions: string[]; assumptions: string[];
   financial_metrics: Record<string, string | number | null>; currency: string | null;
   competitor_status: string; evidence_status: string; guidance: Grounded['evidence'];
-  sections: {title: string; rows: {topic: string; action: string; decision: string}[]}[];
+  sections: {title: string; rows: {topic: string; action: string; decision: string; likelihood?:string|null; impact?:string|null; indicator?:string|null; contingency?:string|null; priority?:string|null; dependency?:string|null; kpi?:string|null}[]}[];
 };
 
 export function ProfileFields({profile, change, currency}: {profile: Profile; change:(p:Profile)=>void; currency:string}) {
@@ -38,8 +38,8 @@ export default function StrategyDecisions({data}:{data?:Decisions|null}) {
       {Object.entries(data.financial_metrics).filter(([,v])=>v!==null).map(([k,v])=><div key={k}><dt>{k.replaceAll('_',' ')}</dt><dd>{v}</dd></div>)}</dl></details>}
     {data.sections.map(block=><details key={block.title}><summary>{block.title}</summary>
       {block.title==='Competitive positioning'&&<p>Verified competitor records are unavailable. Use these research questions to fill the comparison.</p>}
-      <table><thead><tr><th>Decision area</th><th>Action</th><th>How to decide</th></tr></thead><tbody>
-        {block.rows.map(r=><tr key={r.topic}><th scope="row">{r.topic}</th><td>{r.action}</td><td>{r.decision}</td></tr>)}</tbody></table></details>)}
+      <div style={{overflowX:"auto"}}><table><thead><tr><th>Decision area</th><th>Action</th><th>How to decide</th></tr></thead><tbody>
+        {block.rows.map(r=><tr key={r.topic}><th scope="row">{r.topic}</th><td>{r.action}{r.likelihood&&<p>Likelihood: {r.likelihood} · Impact: {r.impact}</p>}{r.priority&&<p>Priority: {r.priority} · Depends on: {r.dependency}</p>}</td><td>{r.decision}{r.indicator&&<p>Monitor: {r.indicator}</p>}{r.contingency&&<p>Contingency: {r.contingency}</p>}{r.kpi&&<p>Measure: {r.kpi}</p>}</td></tr>)}</tbody></table></div></details>)}
     <details><summary>Research sources</summary>{data.guidance.length?data.guidance.map(s=><p key={s.evidence_id}>
       <a href={s.url} rel="noreferrer" target="_blank">{s.title}</a> · Methodology · {s.source_id}</p>):<p>Guidance evidence is unavailable for this brief.</p>}</details>
   </article>;

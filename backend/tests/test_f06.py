@@ -74,6 +74,14 @@ class StrategyBenchmark(unittest.TestCase):
                     self.assertIn(row[2],str(b["Buyers and positioning"]))
                     self.assertIn(row[8],str(b["Buyers and positioning"]))
                     self.assertTrue(all(x["action"] and x["decision"] for rows in b.values() for x in rows))
+                    self.assertTrue(all(x["likelihood"] and x["impact"] and x["indicator"] and x["contingency"] for x in b["Risk register"]))
+                    self.assertTrue(all(x["priority"] and x["dependency"] and x["kpi"] for x in b["Execution milestones"]))
+                    if variant == "unknown":
+                        self.assertEqual(len(b["Business model canvas"]),9)
+                    else:
+                        self.assertEqual(len(b["Five forces research"]),5)
+                        self.assertEqual(len(b["PESTLE verification"]),6)
+                        self.assertEqual(len(b["Ansoff growth choices"]),4)
                     names=[x["topic"] for x in b["Business models"]]
                     matches_after+=int(row[9] in names)
                     matches_before+=int(row[9] in [x.model for x in recommend(StrategyInput(**payload["strategy"]))[:3]])

@@ -954,7 +954,7 @@ function Results({
             </>
           )}
           <div className="table-wrap">
-            <table>
+            <table aria-label="Monthly financial projection">
               <thead>
                 <tr>
                   {[
