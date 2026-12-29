@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('manual calculations use the API and clear stale results', async ({page}) => {
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button', {name:'Manual tools', exact:true}).click();
   await page.getByRole('button', {name:'Calculators', exact:true}).click();
   const panel = page.locator('section').filter({has:page.getByRole('heading', {name:'Business calculators'})}).last();

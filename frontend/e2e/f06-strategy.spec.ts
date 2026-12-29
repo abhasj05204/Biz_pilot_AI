@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('strategy brief uses confirmed context and returns a practical research plan',async({page})=>{
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   await page.getByRole('button',{name:'Manual tools',exact:true}).click();
   await page.getByRole('button',{name:'Business models',exact:true}).click();
   await page.getByRole('button',{name:'Compare models',exact:true}).click();

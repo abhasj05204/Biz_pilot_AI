@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('local founder report fits mobile, recalculates and saves without a provider',async({page,request})=>{
-  await page.goto('/');
+  await page.goto('/workspace?view=new-analysis');
   for(const width of [1440,768,360]){
     await page.setViewportSize({width,height:920});
     await expect(page.getByRole('heading',{name:'What are you building?'})).toBeVisible();
@@ -20,6 +20,7 @@ test('local founder report fits mobile, recalculates and saves without a provide
   await click('Save plan');
   const {id}=await (await response).json();
   try{
+    await page.getByRole('button',{name:'Open workspace menu'}).click();
     await click('Saved plans');
     await click('Open');
     await click('Full plan');

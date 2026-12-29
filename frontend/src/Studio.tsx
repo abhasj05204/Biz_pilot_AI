@@ -1,5 +1,9 @@
 import StrategyDecisions, { ProfileFields, emptyProfile } from "./StrategyDecisions";
-import { useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { ThemeToggle, useTheme } from "./Theme";
+import BrandedLoader from "./BrandedLoader";
+import { ChartNoAxesCombined, Target, Settings2, PanelLeftClose, PanelLeftOpen, Menu } from "lucide-react";
+const Overview = lazy(()=>import("./Overview"));
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,13 +16,10 @@ import {
   Globe2,
   LayoutGrid,
   Lightbulb,
-  Moon,
   Plus,
-  Send,
   ShoppingBag,
   SlidersHorizontal,
   Sparkles,
-  Sun,
   Trash2,
   Utensils,
   Workflow,
@@ -35,7 +36,7 @@ import {
 import { CashChart, StrategyChart } from "./ComparisonCharts";
 import "./studio.css";
 import GuardedTools from "./GuardedTools";
-import ProjectAdvisor from "./ProjectAdvisor";
+const ProjectAdvisor = lazy(()=>import("./ProjectAdvisor"));
 
 const initial = {
   profile: emptyProfile,
@@ -168,21 +169,30 @@ function payload(p: Report): PlanRequest {
   };
 }
 
-export default function Studio({ manual }: { manual: ReactNode }) {
-  const [page, setPage] = useState("New analysis"),
+const toolEntries:Record<string,string>={"Manual tools":"analysis","Financial intelligence":"advanced","Market intelligence":"market","Business strategy":"decisions","Scenario analysis":"finance","Reports":"plan"};
+const routes:Record<string,string>={"Overview":"overview","New analysis":"new-analysis","Project advisor":"advisor","My projects":"projects","Saved plans":"saved-plans","Manual tools":"tools","Guarded tools":"guarded","Guide":"guide","Financial intelligence":"finance","Market intelligence":"market","Business strategy":"strategy","Scenario analysis":"scenarios","Reports":"reports","Settings":"settings"};
+const fromLocation=()=>Object.keys(routes).find(k=>routes[k]===new URLSearchParams(location.search).get("view"))||"Overview";
+export default function Studio({ manual }: { manual: (entry:string,revision:number)=>ReactNode }) {
+  const [page, setPage] = useState(fromLocation),
     [brief, set] = useState(initial),
     [plan, show] = useState<Report | null>(null);
   const [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [notice, say] = useState(""),
-    [dark, theme] = useState(false),
+    [collapsed, collapse] = useState(false), [mobileNav,setMobileNav]=useState(false), [projectStart,setProjectStart]=useState<string|undefined>(), [manualEntry,setManualEntry]=useState(toolEntries[fromLocation()]||"analysis"),
     [advanced, expand] = useState(false);
+  const [entryRevision, setEntryRevision] = useState(0);
   const [tab, select] = useState("Overview"),
     [rows, list] = useState<RecordRow[]>([]),
     [query, search] = useState(""),
     [offset, move] = useState(0);
+  const {dark,preference,setPreference}=useTheme();
+  useEffect(()=>{const listener=()=>{const next=fromLocation();setPage(next);if(toolEntries[next]){setManualEntry(toolEntries[next]);setEntryRevision(v=>v+1);}setMobileNav(false);};addEventListener("popstate",listener);return()=>removeEventListener("popstate",listener);},[]);
   function go(name: string) {
-    setPage(name);
+    if(toolEntries[name]){setManualEntry(toolEntries[name]);setEntryRevision(v=>v+1);}
+    if(name!=="Project advisor"&&name!=="My projects")setProjectStart(undefined);
+    if(routes[name]&&name!==page){const url=new URL(location.href);url.searchParams.set("view",routes[name]);url.searchParams.delete("register");history.pushState(null,"",url);}
+    setMobileNav(false);setPage(name);
     fail("");
     say("");
     window.scrollTo(0, 0);
@@ -252,32 +262,29 @@ export default function Studio({ manual }: { manual: ReactNode }) {
     });
   }
   const nav = [
-    ["New analysis", LayoutGrid],
-    ["Project advisor", Sparkles],
-    ["Saved plans", FolderOpen],
-    ["Manual tools", SlidersHorizontal],
-    ["Guarded tools", Workflow],
-    ["Guide", BookOpen],
+    ["Overview",LayoutGrid],["Project advisor",Sparkles],["My projects",FolderOpen],
+    ["Financial intelligence",ChartNoAxesCombined],["Market intelligence",Globe2],["Business strategy",Target],
+    ["Scenario analysis",SlidersHorizontal],["New analysis",Plus],["Saved plans",BookOpen],["Reports",FileText],
+    ["Manual tools",Workflow],["Guarded tools",Compass],["Settings",Settings2],["Guide",BookOpen],
   ] as const;
   return (
-    <div className={"studio" + (dark ? " night" : "")}>
-      <aside>
-        <div className="brand">
-          <i>
-            <Send size={20} />
-          </i>
-          BizPilot <span>AI</span>
-        </div>
-        <div className="sidenav">
+    <div className={"studio" + (dark ? " night" : "")+(collapsed?" collapsed":"")}>
+      <button className="workspace-mobile-toggle" type="button" aria-expanded={mobileNav} aria-label={mobileNav?"Close workspace menu":"Open workspace menu"} onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X/>:<Menu/>}</button>
+      <aside className={mobileNav?"mobile-open":""}>
+        <a className="bp-wordmark studio-brand" href="/">BizPilot<span> AI</span></a>
+        <button type="button" className="collapse-sidebar" aria-label={collapsed?"Expand sidebar":"Collapse sidebar"} onClick={()=>collapse(!collapsed)}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}</button>
+        <div className="sidenav" role="group" aria-label="Workspace navigation">
           {nav.map(([label, Icon]) => (
             <button
               key={label}
               disabled={busy}
+              aria-label={label}
+              title={label}
               aria-current={page === label ? "page" : undefined}
               onClick={() => go(label)}
             >
               <Icon />
-              {label}
+              <span>{label}</span>
             </button>
           ))}
           {plan && (
@@ -287,29 +294,23 @@ export default function Studio({ manual }: { manual: ReactNode }) {
               onClick={() => go("Strategy report")}
             >
               <FileText />
-              Strategy report
+              <span>Strategy report</span>
             </button>
           )}
         </div>
-        <div className="bottom">
-          <Compass />
-          Founder workspace
-        </div>
+        <div className="bottom"><Compass /><span>Founder workspace</span></div>
       </aside>
       <div className="body">
         <div className="bar">
           <span>Workspace</span>
           <ChevronRight />
           {page}
-          <button
-            className="icon"
-            aria-label="Toggle theme"
-            onClick={() => theme(!dark)}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </button>
+          <ThemeToggle/>
         </div>
         <div className="canvas">
+          {busy && <BrandedLoader kind={page==="Project advisor"?"glass":"metal"} label="Preparing your results" compact/>}
+          {page==="Overview" && <Suspense fallback={<BrandedLoader kind="glass" label="Opening overview"/>}><Overview navigate={go} openProject={id=>{setProjectStart(id);go("Project advisor");}}/></Suspense>}
+          {page==="Settings" && <section className="glass-panel settings-panel"><h1>Settings</h1><h2>Appearance</h2><label>Theme preference<select value={preference} onChange={e=>setPreference(e.target.value as "dark"|"light"|"system")}><option value="dark">Glacier dark</option><option value="light">Glacier light</option><option value="system">System preference</option></select></label><p>Theme preferences are saved on this device. Account sessions remain in memory; use the account bar to sign out.</p><h2>Privacy and evidence</h2><p>Local guarded planning is the default. Optional AI provider use requires the relevant explicit opt-in. Historical evidence and confirmed assumptions are labelled in results.</p><a href="/">Return to public website</a></section>}
           {error && (
             <p role="alert" className="error">
               {error}
@@ -618,9 +619,9 @@ export default function Studio({ manual }: { manual: ReactNode }) {
               </div>
             </>
           )}
-          {page === "Manual tools" && manual}
+          <div hidden={!toolEntries[page]}>{manual(manualEntry,entryRevision)}</div>
           {page === "Guarded tools" && <GuardedTools />}
-          {page === "Project advisor" && <ProjectAdvisor />}
+          {(page === "Project advisor"||page==="My projects") && <Suspense fallback={<BrandedLoader kind="glass" label="Opening projects"/>}><ProjectAdvisor initialProjectId={projectStart}/></Suspense>}
           {page === "Guide" && (
             <section>
               <h1>From idea to first test</h1>

@@ -51,3 +51,26 @@ jobs:
         working-directory: frontend
       - if: failure()
         run: cat /tmp/bizpilot-api.log
+      - name: Authenticated F08 browser workflow
+        env:
+          BIZPILOT_AUTH_REQUIRED: 'true'
+          BIZPILOT_API_TARGET: http://127.0.0.1:8001
+          BIZPILOT_BROWSER_AUTH: '1'
+        run: |
+          (cd backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 > /tmp/bizpilot-auth-api.log 2>&1) &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8001/ready; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8001/ready
+          cd frontend
+          npm run test:e2e
+      - if: failure()
+        run: cat /tmp/bizpilot-auth-api.log || true
+      - name: Upload F08 browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f08-browser-evidence
+          path: frontend/test-results/
+          if-no-files-found: warn

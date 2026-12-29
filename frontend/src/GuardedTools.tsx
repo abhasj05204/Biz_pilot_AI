@@ -1,3 +1,4 @@
+import BrandedLoader from './BrandedLoader';
 import { useState } from 'react';
 import MarketFacts, { type HistoricalFact } from './MarketFacts';
 import { post, type Grounded, type Scenario } from './api';
@@ -98,7 +99,7 @@ function FinancialTool() {
         <button type="submit" className="primary" disabled={!confirmed || busy}>{busy ? 'Checking…' : 'Check and calculate'}</button>
       </fieldset>
     </form>
-    {error && <p role="alert" className="error">{error}</p>}
+    {busy&&<BrandedLoader kind="metal" label="Checking your request" compact/>}{error && <p role="alert" className="error">{error}</p>}
     {result?.status === 'clarify' && <div role="status"><h3>More information needed</h3>
       <p>No calculation performed. Please enter:</p>
       <ul>{result.missing.map(field => <li key={field}>{fields[field]}</li>)}</ul>
@@ -115,7 +116,7 @@ function FinancialTool() {
   </section>;
 }
 
-function EvidenceTool() {
+export function EvidenceTool() {
   const [intent, setIntent] = useState<EvidenceIntent | ''>('');
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<EvidenceResult | null>(null);
@@ -142,7 +143,7 @@ function EvidenceTool() {
         <button type="submit" className="primary" disabled={!intent || !query.trim() || busy}>{busy ? 'Checking…' : 'Check evidence'}</button>
       </fieldset>
     </form>
-    {error && <p role="alert" className="error">{error}</p>}
+    {busy&&<BrandedLoader kind="metal" label="Checking your request" compact/>}{error && <p role="alert" className="error">{error}</p>}
     {result?.status === 'needs_verified_evidence' && <p role="status">Needs verified evidence. Planning notes cannot establish this specific fact. No factual answer or citation was generated.</p>}
     {result?.status === 'verified_facts' && <div role="status"><p>{result.detail}</p><MarketFacts facts={result.facts ?? []} /></div>}
     {result?.status === 'needs_verified_evidence' && result.detail && <p>{result.detail}</p>}
