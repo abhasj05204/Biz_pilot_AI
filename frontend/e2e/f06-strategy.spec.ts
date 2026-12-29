@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+
+test('strategy brief uses confirmed context and returns a practical research plan',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Manual tools',exact:true}).click();
+  await page.getByRole('button',{name:'Business models',exact:true}).click();
+  await page.getByRole('button',{name:'Compare models',exact:true}).click();
+  await expect(page.getByText('Rule score:',{exact:false}).first()).toBeVisible();
+  await page.getByRole('button',{name:'Strategy brief',exact:true}).click();
+  const panel=page.getByRole('heading',{name:'Strategy brief',exact:true}).locator('..');
+  await panel.getByLabel('Strategy offer description').fill('Prepaid tiffin lunch delivery for office workers');
+  await panel.getByLabel('Strategy geography').fill('Indore, India');
+  await panel.getByLabel('Business stage').selectOption('early');
+  await panel.getByLabel('Distribution model').selectOption('B2C');
+  await panel.getByLabel('Paying customer').fill('office workers');
+  await panel.getByLabel('Strategy question (English or Hinglish)').fill('Pricing aur growth kaise karein?');
+  await panel.getByLabel('Available team and weekly capacity').fill('One route');
+  const response=page.waitForResponse(r=>r.url().endsWith('/guarded/strategy-brief'));
+  await panel.getByRole('button',{name:'Generate strategy brief'}).click();
+  const result=await response;expect(result.status()).toBe(200);
+  const body=await result.json();
+  expect(body.decision).toBe('validate');
+  expect(body.financial_metrics).toEqual({});
+  await expect(panel.getByRole('heading',{name:'Validate the offer'})).toBeVisible();
+  await panel.getByText('Competitive positioning',{exact:true}).click();
+  await expect(panel.getByText('Verified competitor records are unavailable.',{exact:false})).toBeVisible();
+  await panel.getByText('Execution milestones',{exact:true}).click();
+  await expect(panel.getByRole('rowheader',{name:'12 months'})).toBeVisible();
+  await panel.getByLabel('Strategy geography').fill('Bhopal, India');
+  await expect(panel.getByRole('heading',{name:'Validate the offer'})).not.toBeVisible();
+});

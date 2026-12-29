@@ -11,7 +11,7 @@ test('local founder report fits mobile, recalculates and saves without a provide
   await page.getByRole('button',{name:/Meal subscription/}).click();
   await click('Analyze idea');
   await click('Financials');
-  await expect(page.locator('table')).toContainText('29,000');
+  await expect(page.getByRole('table',{name:'Monthly financial projection'})).toContainText('29,000');
   await click('Edit assumptions');
   await page.getByLabel('Starting capital').fill('11000');
   await click('Generate report');
@@ -23,7 +23,7 @@ test('local founder report fits mobile, recalculates and saves without a provide
     await click('Saved plans');
     await click('Open');
     await click('Full plan');
-    await expect(page.locator('table')).toContainText('30,000');
+    await expect(page.getByRole('table',{name:'Monthly financial projection'})).toContainText('30,000');
     expect(await page.evaluate(()=>document.body.scrollWidth)).toBe(360);
     const pdf=page.waitForEvent('download');
     await click('Export PDF');

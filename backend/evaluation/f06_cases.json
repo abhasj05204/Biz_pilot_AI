@@ -1,0 +1,22 @@
+[
+ ["food","Prepaid tiffin lunch subscription for office workers","Indore, India","physical",true,true,false,"B2C","regular lunch buyers","Subscription"],
+ ["software","SaaS inventory software for small warehouses","Bengaluru, India","digital",true,false,true,"B2B","teams doing the task manually","Subscription"],
+ ["retail","Fashion retail store for affordable workwear","Surat, India","physical",false,true,false,"D2C","buyers already shopping this category","Direct sales"],
+ ["education","Tutor service for a specific entrance examination","Kota, India","hybrid",true,false,false,"B2C","learners preparing for a specific assessment","Subscription"],
+ ["clinic","Clinic appointment software reducing intake delay","Nairobi, Kenya","digital",true,false,true,"B2B","teams doing the task manually","Subscription"],
+ ["consulting","Consulting agency for payroll process audits","Toronto, Canada","digital",false,false,true,"B2B","buyers outsourcing a recurring task","Service fee"],
+ ["marketplace","Marketplace matching independent home cleaners with residents","London, UK","digital",true,false,false,"B2C","buyers with unfilled requests and available providers","Marketplace commission"],
+ ["wholesale","Wholesale distributor of restaurant kitchen supplies","Mumbai, India","physical",true,true,true,"B2B","purchasing managers placing repeat orders","Wholesale"],
+ ["repair","Repair workshop for household appliances","Pune, India","physical",false,false,false,"B2C","owners with unplanned downtime","Service fee"],
+ ["farm","Farm equipment service for seasonal growers","Nashik, India","physical",false,false,true,"B2B","growers buying seasonal inputs","Service fee"],
+ ["courier","Courier logistics for small regional merchants","Singapore","physical",true,false,true,"B2B","dispatchers with recurring routes","Service fee"],
+ ["hotel","Travel operator offering refundable weekend bookings","Lisbon, Portugal","hybrid",false,false,false,"B2C","travellers comparing refundable bookings","Service fee"],
+ ["energy","Solar energy facility audits for commercial buildings","Berlin, Germany","hybrid",false,false,true,"B2B","facility operators budgeting utility costs","Service fee"],
+ ["media","Newsletter sponsored by specialist equipment brands","Boston, USA","digital",true,false,true,"B2B2C","readers returning for a narrow topic","Advertising"],
+ ["kirana","Kirana dukaan prepaid grocery basket","Jaipur, India","physical",true,true,false,"D2C","neighbourhood shoppers","Direct sales"],
+ ["licence","Licensing digital training modules to employers","Sydney, Australia","digital",true,false,true,"B2B","people paying for a workaround","Licensing"],
+ ["usage","Usage-based software for automated invoice export","Austin, USA","digital",true,false,true,"B2B","teams doing the task manually","Usage-based"],
+ ["freemium","Freemium app for independent designers","Amsterdam, Netherlands","digital",true,false,false,"B2C","teams doing the task manually","Freemium"],
+ ["bundle","Hybrid monetization bundle of maintenance and parts repair","Dubai, UAE","hybrid",false,true,true,"B2B","owners with unplanned downtime","Hybrid"],
+ ["khana","Khana dabba delivery subscription for students","Bhopal, India","physical",true,true,false,"B2C","regular lunch buyers","Subscription"]
+]

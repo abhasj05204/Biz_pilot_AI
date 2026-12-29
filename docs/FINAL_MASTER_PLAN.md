@@ -9,7 +9,7 @@ The three-day target is a tested, demo-ready MVP. Public deployment depends on F
 | [F03](F03.md) | Separate prompts by task, compare model answers with fresh cases, and verify fallback behavior. |
 | [F04](F04.md) | Inventory approved sources, integrate selected evidence and validate citations, geography and period. |
 | [F05](F05.md) | Connect deterministic finance, scenarios and market sizing. Verify formulas and assumptions against reference cases. |
-| F06 | Deliver business models, buyer profiles, competitor evidence, pricing, GTM, SWOT, risks and execution milestones. |
+| [F06](F06.md) | Deliver business models, buyer profiles, competitor evidence, pricing, GTM, SWOT, risks and execution milestones. |
 | F07 | Connect tools, evidence, strategy, saved plans and follow-ups. Verify context and changed assumptions. |
 | F08 | Build the complete premium BizPilot website and workspace. Verify public pages, auth, onboarding, assistant, research, finance, strategy, saved projects, report preview and settings. Review desktop and mobile layouts, real interactions and all loading, empty and error states. |
 | F09 | Verify PDF export, layout and parity with dashboard figures, assumptions and sources. |

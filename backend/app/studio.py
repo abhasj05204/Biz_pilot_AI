@@ -30,29 +30,12 @@ class Brief(Options):
     use_ai: bool = False
 
 
-# These are proposed experiments. The founder can correct the segment in the brief.
-PLAYBOOKS = [
-    ('meal|tiffin|lunch|food|bakery|cafe', 'regular lunch buyers', 'predictable pickup and fresh portions',
-     'office and campus groups', 'Run a preorder window on a single route and weigh unsold portions'),
-    ('saas|software|app|platform|automation|dashboard', 'teams doing the task manually',
-     'less repetitive work', 'workflow demos', 'Replace one spreadsheet task and observe unaided repeat use'),
-    ('fashion|clothing|store|shop|retail|commerce', 'buyers already shopping this category',
-     'clear fit and reliable delivery', 'local pop-ups', 'Offer a small preorder batch and log returns by reason'),
-    ('tutor|learning|education|course|students', 'learners preparing for a specific assessment',
-     'feedback on weak topics', 'study groups', 'Run a sample lesson and compare independent work before and after'),
-    ('clinic|hospital|health', 'clinic administrators', 'shorter intake queues', 'clinic manager interviews',
-     'Simulate an appointment using fictional records and observe handoff delays'),
-    ('freelance|agency|consulting|service', 'buyers outsourcing a recurring task',
-     'predictable scope and deadlines', 'professional referrals', 'Deliver a fixed-scope paid trial and log revisions'),
-]
+from .strategy_playbooks import playbook
 
 
 def local(b, selected, case):
     geo, f, flags = b.request.geography, b.financials, b.strategy
-    segment, need, channel, pilot = next((row[1:] for row in PLAYBOOKS
-        if re.search(r'\b('+row[0]+r')s?\b', b.request.idea, re.I)),
-        ('people paying for a workaround', 'lower effort or cost', 'customer referrals',
-         'Deliver the core outcome manually before buying equipment or building automation'))
+    segment, need, channel, pilot = playbook(b.request.idea)
     margin = f.unit_price - f.unit_cost
     warning = ('Each sale fails to cover variable costs.' if margin <= 0 else
                f'Cash turns negative in month {case.first_negative_cash_month}.' if case.first_negative_cash_month is not None
@@ -99,7 +82,7 @@ def studio(b: Brief, request: Request):
     selected = b.selected_model or ranked[0].model
     if selected not in {item.model for item in ranked}:
         raise HTTPException(422, 'Choose one of the ranked models')
-    cases = compare_scenarios(ScenarioInput(base=b.financials, downside_sales_factor=b.downside_sales_factor,
+    cases = compare_scenarios(ScenarioInput(base=b.financials, horizon=b.horizon, downside_sales_factor=b.downside_sales_factor,
                                             upside_sales_factor=b.upside_sales_factor))
     evidence, citations, mode = [], [], 'Local rules'
     try:
@@ -130,4 +113,8 @@ def studio(b: Brief, request: Request):
     analysis.assumptions = [mode] + analysis.assumptions[:14]
     grounded = GroundedResponse(analysis=analysis, citations=citations, evidence=evidence)
     payload = PlanInput(**b.model_dump(exclude={'use_ai'}), grounded=grounded)
-    return {'mode':mode, 'plan':compose_plan(payload)}
+    try:
+        plan = compose_plan(payload)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    return {'mode':mode, 'plan':plan}
