@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import {mkdirSync} from 'node:fs';
 test.skip(process.env.BIZPILOT_BROWSER_AUTH!=='1','Run against the authentication-required API instance.');
 const credentials=()=>({email:'f08-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'@example.test',password:'Test-Only-Password-2026!'});
 async function register(page:Page,user:ReturnType<typeof credentials>){
@@ -9,7 +10,10 @@ async function register(page:Page,user:ReturnType<typeof credentials>){
  await expect(page.getByText('Signed in as '+user.email)).toBeVisible();
 }
 test('real authenticated owner workflow: onboarding, assumptions, strategy, scenarios, snapshot PDF and isolation',async({page,browser,request})=>{
- const user=credentials();await register(page,user);
+ test.setTimeout(180000);
+ const evidence='test-results-auth/f08-visual';mkdirSync(evidence,{recursive:true});
+ await page.setViewportSize({width:1440,height:900});
+ const user=credentials();await page.goto('/workspace?register=1');await expect(page.getByRole('heading',{name:'Create account'})).toBeVisible();await page.screenshot({path:evidence+'/register-dark.png'});await register(page,user);
  await page.locator('.sidenav').getByRole('button',{name:'Project advisor',exact:true}).click();
  const title='F08 private business '+Date.now();
  await page.getByRole('button',{name:'New project',exact:true}).click();
@@ -24,14 +28,23 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  await page.getByRole('button',{name:'Send project message'}).click();
  await page.getByRole('button',{name:'Confirm project assumptions'}).click();
  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('30000.00');
+ await page.getByLabel('Project question').fill('What is the exact current percentage of local customers buying this product?');
+ const market=page.waitForResponse(r=>r.url().endsWith('/turns')&&r.status()===200);
+ await page.getByRole('button',{name:'Send project message'}).click();
+ const marketResult=await (await market).json();expect(marketResult.state.turns.at(-1).answer.tasks.some((t:{status:string})=>['needs_verified_evidence','no_evidence','clarify'].includes(t.status))).toBeTruthy();
  await page.getByLabel('Project question').fill('How do I plan a go-to-market strategy?');
  await page.getByRole('button',{name:'Send project message'}).click();
  await expect(page.locator('.advisor-answer').last()).toBeVisible();
  await page.getByRole('button',{name:'Open advanced project inputs'}).click();
  for(const [label,value] of [['Starting monthly units / active subscribers','100'],['Price per sale / monthly subscriber / transaction value','100'],['All variable costs per unit','40'],['Monthly fixed expenses','1000'],['Initial available cash','10000'],['Upfront startup cost','0'],['Net monthly unit growth (%)','0']])await page.locator('.advisor-main').getByLabel(label,{exact:true}).fill(value);
+ await page.getByRole('button',{name:'Add scenario'}).click();
+ const alternative=page.getByRole('group',{name:'Variation 1'});
+ await alternative.getByLabel('Name',{exact:true}).fill('Lower demand');
+ await alternative.getByLabel('Starting monthly units / active subscribers',{exact:true}).fill('80');
  await page.locator('.advisor-main').getByLabel('I confirm these assumptions and periods are correct.').check();
  await page.getByRole('button',{name:'Calculate advanced finance'}).click();
  await expect(page.getByRole('heading',{name:'Base results (INR)'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Scenario comparison',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Attach confirmed finance'}).click();
  await expect(page.getByRole('table',{name:'Current operating metrics'})).toContainText('5000.00');
  await page.getByRole('button',{name:'Save current project plan'}).click();
@@ -41,6 +54,7 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  await page.locator('.sidenav').getByRole('button',{name:'Overview',exact:true}).click();
  await expect(page.getByLabel('Overview project')).toBeVisible();
  await expect(page.getByText('Calculated from confirmed inputs in '+title+'.',{exact:false})).toBeVisible();
+ await page.screenshot({path:evidence+'/confirmed-overview-dark.png'});
  const other=await browser.newPage();
  try{
   await register(other,credentials());
