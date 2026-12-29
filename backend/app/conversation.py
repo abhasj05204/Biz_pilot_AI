@@ -379,8 +379,15 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
                 task = quick_task(intent,a,p.currency,confirm=True)
                 answer.tasks.append(task)
                 if task.status=="calculated" and was_pending:
-                    if intent=="financial": rebase_finance(state)
-                    else: state.advanced_market=None
+                    if intent=="financial":
+                        had_advanced=state.advanced_finance is not None
+                        rebase_finance(state)
+                        if had_advanced and state.advanced_finance is None:
+                            answer.note += " Advanced assumptions are incompatible with this revision; reconfirm them before saving or projecting."
+                    else:
+                        if state.advanced_market is not None:
+                            answer.note += " Earlier advanced market estimates are historical; the latest quick buyer estimate replaces them."
+                        state.advanced_market=None
         if not answer.tasks:
             raise HTTPException(409,"No assumptions await confirmation or rejection.")
     elif payload.action=="finance":

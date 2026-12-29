@@ -59,7 +59,7 @@ export default function ProjectAdvisor(){
  });}
  async function send(action:string,extra:Record<string,unknown>={}){if(!project)return;await run(async()=>{
   const p=await post<Project>('conversations/'+project.id+'/turns',{version:project.version,action,...extra});
-  accept(p);if(action==='ask')setQuery('');if(action==='finance')setFinance(null);if(action==='market')setMarket(null);setOpened(null);
+  accept(p);if(action==='ask')setQuery('');setAdvanced(false);setFinance(null);setMarket(null);setOpened(null);
  });}
  const update=(key:keyof Setup['request'],value:string)=>setDraft(d=>({...d,request:{...d.request,[key]:value}}));
  const flags=draft.strategy;
@@ -96,7 +96,7 @@ export default function ProjectAdvisor(){
  <div aria-live="polite">{project.state.turns.map((t,i)=><details key={i} open={i===project.state.turns.length-1}><summary>{t.query||label(t.action)} {i!==project.state.turns.length-1?' · historical':''}</summary><ResponseCard answer={t.answer}/></details>)}</div>
  <form onSubmit={e=>{e.preventDefault();void send('ask',{query,use_ai:useAI});}}><label>Project question<textarea required maxLength={2000} rows={3} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Calculate monthly profit, or ask for a go-to-market strategy."/></label>
  <label><input type="checkbox" checked={useAI} onChange={e=>setUseAI(e.target.checked)}/>Allow configured optional AI to choose guarded advice</label><button type="submit" className="primary" disabled={busy||!query.trim()}>Send project message</button></form></section>
- <section className="report"><h3>Advanced calculation inputs</h3><p>Use confirmed structured inputs for projections, CAC/LTV, scenarios, ROI and sizing. Attach the result to this project using its currency.</p><button type="button" onClick={()=>setAdvanced(!advanced)}>{advanced?'Hide':'Open'} advanced project inputs</button>
+ <section className="report"><h3>Advanced calculation inputs</h3><p>Use confirmed structured inputs for projections, CAC/LTV, scenarios, ROI and sizing. The form is a preview until you attach its confirmed result to the project using its currency.</p><button type="button" onClick={()=>setAdvanced(!advanced)}>{advanced?'Hide':'Open'} advanced project inputs</button>
  {advanced&&<><AdvancedFinance key={project.id} onFinance={setFinance} onMarket={setMarket}/><button type="button" disabled={busy||!finance} onClick={()=>void send('finance',{finance:finance?.request})}>Attach confirmed finance</button><button type="button" disabled={busy||!market} onClick={()=>void send('market',{market})}>Attach confirmed market sizing</button></>}</section>
  <section className="report"><h3>Saved project plans</h3><p>Save a complete confirmed advanced-finance plan and strategy profile. Revisions create new immutable snapshots.</p><button type="button" disabled={busy||!!pending||!project.state.project.strategy||!project.state.advanced_finance} onClick={()=>void run(async()=>{accept(await post<Project>('conversations/'+project.id+'/plans',{version:project.version}));setOpened(null);})}>Save current project plan</button>
  {project.state.saved_plan_ids.map((id,i)=><div key={id}><button type="button" disabled={busy} onClick={()=>void run(async()=>setOpened(await request<{id:string;plan:Plan}>('/'+project.id+'/plans/'+id)))}>Open snapshot {i+1}</button> <button type="button" disabled={busy} onClick={()=>void run(()=>downloadSaved(id))}>Download PDF {i+1}</button></div>)}
