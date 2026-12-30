@@ -18,7 +18,7 @@ docker compose up --build -d
 docker compose logs -f api
 ```
 
-Open [the public site](http://127.0.0.1:5173) and choose Get started, or [open the workspace directly](http://127.0.0.1:5173/workspace) after [readiness](http://127.0.0.1:8000/ready) returns ok. Compose enables accounts. Register with a password of at least 12 characters. Sessions stay in memory, so sign in again after refreshing. Stop with `docker compose down` to retain the database volume. Keep ports bound to loopback.
+Open [the public site](http://127.0.0.1:5173) and choose Get started, or [open the workspace directly](http://127.0.0.1:5173/workspace) after [readiness](http://127.0.0.1:8000/ready) returns ok. Compose enables accounts. Register with a password of at least 12 characters. Registration returns you to sign-in without creating a session; enter your password and explicitly sign in to open the workspace. Sessions stay in memory, so sign in again after refreshing. Stop with `docker compose down` to retain the database volume. Keep ports bound to loopback.
 
 ## First walkthrough
 
