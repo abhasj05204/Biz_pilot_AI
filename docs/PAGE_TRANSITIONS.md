@@ -15,7 +15,7 @@ the overlay. Genuine pending/error states still use their existing UI.
 
 All 14 URL-backed workspace routes and the generated strategy report use the
 central navigation function. Back/forward navigation also triggers the matching
-animation. Same-page clicks, internal form edits, small actions and errors do
+animation. Manual toolkit section navigation uses the same provider without replaying when the active section is selected. Same-page clicks, internal form edits, small actions and errors do
 not impose artificial minimum waits. Existing pending request indicators retain
 their real lifetime. The overlay is decorative, while request indicators retain
 their existing accessible status roles. Reduced-motion preferences skip

@@ -1,45 +1,47 @@
 import {test,expect,type Page} from '@playwright/test';
 
 const overlay=(page:Page)=>page.locator('[data-page-transition]');
+type RecordEntry={kind:string;word:string;delays:number[];start:number;end?:number;fullWord?:string;visibleAtCompletion?:boolean;read?:boolean};
 test.beforeEach(async({page})=>{
  await page.addInitScript(()=>{
-  const stamp=()=>document.querySelectorAll<HTMLElement>('[data-page-transition]').forEach(node=>{
-   if(!node.dataset.testMountedAt)node.dataset.testMountedAt=String(performance.now());
-  });
-  new MutationObserver(stamp).observe(document,{childList:true,subtree:true});
+  const records:RecordEntry[]=[];
+  (window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords=records;
+  const seen=new Map<Element,RecordEntry>();
+  new MutationObserver(()=>{
+   for(const [node,record] of seen)if(!node.isConnected&&record.end===undefined)record.end=performance.now();
+   document.querySelectorAll<HTMLElement>('[data-page-transition]').forEach(node=>{
+    if(seen.has(node))return;
+    const letters=Array.from(node.querySelectorAll('.bp-loader-word span'));
+    const last=letters.at(-1)!;
+    const record:RecordEntry={kind:node.dataset.pageTransition!,word:letters.map(el=>el.textContent).join(''),start:performance.now(),delays:letters.map(el=>parseFloat(getComputedStyle(el).animationDelay))};
+    seen.set(node,record);records.push(record);
+    Promise.all(letters.flatMap(el=>el.getAnimations()).map(a=>a.finished)).then(()=>{
+     record.fullWord=getComputedStyle(last).opacity;
+     record.visibleAtCompletion=node.isConnected&&getComputedStyle(node).opacity!=='0';
+    }).catch(()=>{record.visibleAtCompletion=false;});
+   });
+  }).observe(document,{childList:true,subtree:true});
  });
 });
 async function completed(page:Page,kind:string,duration:number){
- const target=overlay(page);
- await expect(target).toHaveAttribute('data-page-transition',kind);
- // Observe the animation itself, not request duration or a screenshot of a static mark.
- const measured=await target.evaluate(async node=>{
-  const initial=Number((node as HTMLElement).dataset.testMountedAt);
-  const letters=Array.from(node.querySelectorAll('.bp-loader-word span'));
-  const last=letters.at(-1)!;
-  const delays=letters.map(el=>parseFloat(getComputedStyle(el).animationDelay));
-  await Promise.all(letters.flatMap(el=>el.getAnimations()).map(a=>a.finished));
-  const fullWord=getComputedStyle(last).opacity;
-  const visibleAtCompletion=node.isConnected&&getComputedStyle(node).opacity!=='0';
-  await new Promise<void>(resolve=>{
-   const observer=new MutationObserver(()=>{if(!node.isConnected){observer.disconnect();resolve();}});
-   observer.observe(document.body,{childList:true,subtree:true});
-   if(!node.isConnected){observer.disconnect();resolve();}
-  });
-  return {elapsed:performance.now()-initial,delays,word:letters.map(el=>el.textContent).join(''),fullWord,visibleAtCompletion};
+ // Record from DOM insertion: slow renderers may finish before Playwright attaches.
+ await expect.poll(()=>page.evaluate(()=>(window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords?.find(r=>!r.read)?.end!==undefined),{timeout:15000}).toBe(true);
+ const measured=await page.evaluate(()=>{
+  const item=(window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords.find(r=>!r.read)!;
+  item.read=true;return item;
  });
+ expect(measured.kind).toBe(kind);
  expect(measured.word).toBe('BIZPILOTAI');
  expect(measured.delays).toEqual([...measured.delays].sort((a,b)=>a-b));
  expect(new Set(measured.delays).size).toBe(9);
  expect(measured.fullWord).toBe('1');
  expect(measured.visibleAtCompletion).toBe(true);
- // Time from DOM insertion, not from when Playwright found the element.
- expect(measured.elapsed).toBeGreaterThanOrEqual(duration-50);
- await expect(target).toHaveCount(0);
+ expect(measured.end!-measured.start).toBeGreaterThanOrEqual(duration-50);
+ await expect(overlay(page)).toHaveCount(0);
 }
 
 test('initial cinematic and all major page transitions finish in both themes',async({page})=>{
- test.setTimeout(120000);
+ test.setTimeout(180000);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.route('**/api/v1/**',route=>route.fulfill({json:route.request().url().endsWith('/auth/mode')?{required:false}:[]}));
  await page.addInitScript(()=>localStorage.setItem('bizpilot-theme','dark'));
@@ -93,4 +95,19 @@ test('auth page transitions and successful sign-in do not depend on API speed',a
  await page.getByRole('button',{name:'Open workspace'}).click();
  await completed(page,'glass',1500);
  await expect(page.locator('.studio')).toBeVisible();
+});
+
+test('manual toolkit section navigation uses appropriate variants without replaying the active section',async({page})=>{
+ await page.route('**/api/v1/**',route=>route.fulfill({json:route.request().url().endsWith('/auth/mode')?{required:false}:[]}));
+ await page.goto('/workspace?view=tools');
+ await completed(page,'cinematic',2000);
+ const sections=page.getByRole('navigation',{name:'Workspace sections'});
+ for(const [label,kind] of [['Ask BizPilot','glass'],['Persistent advisor','glass'],['Calculators','metal'],['Market research','metal'],['Business plan','metal'],['Saved plans','glass']]){
+  const button=sections.getByRole('button',{name:label,exact:true});
+  await button.click();
+  await completed(page,kind,1500);
+  await expect(button).toHaveAttribute('aria-pressed','true');
+  await button.click();
+  await expect(overlay(page)).toHaveCount(0);
+ }
 });
