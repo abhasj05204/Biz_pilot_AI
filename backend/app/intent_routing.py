@@ -7,11 +7,11 @@ PATTERNS = {
     "market_size": r"tam\b|\bsam\b|\bsom\b|addressable market|market siz(?:e|ing)|bazaar ka size|market kitna bada",
     "financial": r"profit|revenue(?! model)|break[ -]?even|runway|cash burn|cash flow|financial|munafa|kamai|kitna kama|kharcha",
     "competitors": r"competit(?:ors?|ion|ive landscape)|competes with|substitutes?|rivals?|pratidvandvi",
-    "market_research": r"market research|market (?:data|trends?|demand|statistics|share)|industry (?:data|trends?|statistics)|demand for|\bgdp\b|inflation|population|unemployment|household consumption|jansankhya|abaadi|mehangai|mahangai|berozgari|bazaar ki jankari",
-    "gtm": r"go[ -]to[ -]market|\bgtm\b|launch|customer acquisition|pehle customers|first customers|market entry|enter the .{1,40} market",
-    "growth": r"scal(?:e|ing)|expan(?:d|sion)|growth strategy|grow (?:my|our|the)|business kaise badha|grow without",
+    "market_research": r"market research|market (?:data|trends?|demand|statistics|share)|industry (?:data|trends?|statistics)|demand for|\bgdp\b|inflation|population|unemployment|household consumption|jansankhya|abaadi|mehangai|mahangai|berozgari|bazaar ki jankari|(?:sales|turnover) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover) (?:of|for|at)",
+    "gtm": r"go[ -]to[ -]market|\bgtm\b|launch|customer acquisition|(?:win|find|get|acquire|attract|reach) (?:new|more|initial|potential|first) (?:clients?|customers?|buyers?)|pehle customers|first customers|market entry|grahak kaise (?:layen|laayen|laaye|laen|laana|lauen)|enter the .{1,40} market",
+    "growth": r"scal(?:e|ing)|expan(?:d|sion)|growth strategy|grow (?:my|our|the)|(?:business|vyapar|karobar) (?:ko )?kaise (?:aage )?badha(?:na|un|oon|u|aye|yen|ayein)?|grow without",
     "risk": r"risks?|\bswot\b|exposure|mitigat(?:e|ion)|jokhim|khatre",
-    "strategy": r"pricing|business (?:plan|model|strategy)|monetiz(?:e|ation)|pricing strategy|vyapar ki yojana|business ka plan|revenue model|subscription model|commission model|earn money",
+    "strategy": r"pricing|business (?:plan|model|strategy)|monetiz(?:e|ation)|pricing strategy|vyapar ki yojana|business ka plan|revenue model|subscription model|commission model|earn money|(?:daam|kimat|keemat) (?:kaise|test|tay|kitna rakh)",
 }
 FIELDS = {
     "financial": {

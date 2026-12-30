@@ -8,7 +8,7 @@ PHRASES = {
     "grahak": "customer", "kharidaar": "buyer", "munafa": "profit", "kharcha": "cost",
     "daam": "pricing", "kimat": "pricing", "vyapar": "business", "karobar": "business",
     "jokhim": "risk", "nuksan": "loss", "bikri": "sales", "karz": "debt",
-    "badha": "expansion", "badhana": "expansion", "paisa": "cash",
+    "badha": "expansion", "badhaun": "expansion", "badhana": "expansion", "paisa": "cash",
     "bazaar": "market", "dukaan": "retail", "dost": "referral",
     "marketing kaise": "marketing channels", "repeat grahak": "repeat customers",
     "nakad": "cash", "udhaar": "payment delay", "lagat": "cost",
@@ -24,7 +24,7 @@ def normalize_query(query):
 def factual_request(query):
     # Explicit freshness/date or a named numerical market fact is never inferred
     # from methodology passages. This is a conservative guard, not full NLP.
-    return bool(re.search(r"\b(?:latest|current (?:market|gdp|inflation|population|unemployment|statistics|figures|rates)|today|right now|real[- ]time|verified (?:rates?|data|figures?|competitors?)|actual (?:market|sales|gdp|revenue|population)|market share|publication date|(?:in|for|during|year)\s+(?:19[6-9]\d|20\d\d)|kitna percent)\b",query,re.I))
+    return bool(re.search(r"\b(?:latest|current (?:market|gdp|inflation|population|unemployment|statistics|figures|rates)|today|right now|real[- ]time|verified (?:rates?|data|figures?|competitors?)|actual (?:market|sales|gdp|revenue|population)|market share|publication date|(?:sales|turnover|revenue|market size) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover|market size) (?:of|for|at)|(?:in|for|during|year)\s+(?:19[6-9]\d|20\d\d)|kitna percent)\b",query,re.I))
 
 def search_guidance(index, query, k=3):
     normalized = normalize_query(query)
