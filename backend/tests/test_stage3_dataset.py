@@ -43,3 +43,21 @@ def test_owner_checkpoint_and_protected_path(tmp_path):
     assert a==b and p==q and inv==j
     assert len(a)==1 and len(p)==2
     assert a[0]["stats"]["within_file_duplicate_prompts"]==1 and a[0]["status"].startswith("quarantined")
+
+@pytest.mark.parametrize("mapping", [False, True])
+def test_tokenizer_counts_token_ids_not_encoding_keys(mapping):
+    from owner_audit import measure_token_lengths
+    from collections import UserDict
+    class Stub:
+        def apply_chat_template(self, messages, **kwargs):
+            ids=list(range(len(messages[0]["content"])))
+            return UserDict({"input_ids":ids,"attention_mask":[1]*len(ids)}) if mapping else ids
+    rows=[{"messages":[{"content":"x"*n}]} for n in (13,32,1025)]
+    report=measure_token_lengths(Stub(),rows)
+    assert (report["min"],report["median"],report["max"],report["over_1024"],report["rows_measured"])==(13,32,1025,1,3)
+
+def test_tokenizer_rejects_batched_or_noninteger_ids():
+    from owner_audit import measure_token_lengths
+    class Stub:
+        def apply_chat_template(self,*args,**kwargs):return {"input_ids":[[1,2,3]],"attention_mask":[[1,1,1]]}
+    with pytest.raises(ValueError):measure_token_lengths(Stub(),[{"messages":[]}])

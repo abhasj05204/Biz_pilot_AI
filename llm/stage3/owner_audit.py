@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile, ZIP_DEFLATED
 import csv, io, json, re, os, argparse
+from collections.abc import Mapping
 from quality import normalize, normalized_template, digest, dump, atomic, validate_tool, build_candidates, VERSION
 from seed import build
 MAX_BYTES=64*1024*1024
@@ -213,6 +214,19 @@ def similarity_report(prompts,public,seeds,semantic=False):
     else:report["semantic"]={"status":"not_run"}
     return report
 
+def measure_token_lengths(tokenizer, rows):
+    """Count input IDs, not BatchEncoding keys (recent Transformers returns mappings)."""
+    lengths=[]
+    for row in rows:
+        encoded=tokenizer.apply_chat_template(row["messages"],tokenize=True,add_generation_prompt=False)
+        ids=encoded["input_ids"] if isinstance(encoded,Mapping) else encoded
+        if not isinstance(ids,(list,tuple)) or not ids or any(type(x) is not int for x in ids):
+            raise ValueError("Unexpected tokenizer input_ids shape or type")
+        lengths.append(len(ids))
+    if not lengths:raise ValueError("No rows to tokenize")
+    lengths.sort()
+    return {"status":"completed","tokenizer":"Qwen/Qwen2.5-1.5B-Instruct","min":min(lengths),"median":lengths[len(lengths)//2],"max":max(lengths),"over_1024":sum(n>1024 for n in lengths),"rows_measured":len(lengths),"unit":"input_ids"}
+
 def run(root,out,public,semantic=False,tokenize=False):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     seeds=build()
@@ -235,8 +249,7 @@ def run(root,out,public,semantic=False,tokenize=False):
         try:
             from transformers import AutoTokenizer
             tok=AutoTokenizer.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct",trust_remote_code=False)
-            lengths=sorted(len(tok.apply_chat_template(r["messages"],tokenize=True,add_generation_prompt=False)) for r in seeds)
-            candidate_manifest["tokenizer_lengths"]={"status":"completed","tokenizer":"Qwen/Qwen2.5-1.5B-Instruct","min":min(lengths),"median":lengths[len(lengths)//2],"max":max(lengths),"over_1024":sum(n>1024 for n in lengths)}
+            candidate_manifest["tokenizer_lengths"]=measure_token_lengths(tok,seeds)
         except Exception as e:candidate_manifest["tokenizer_lengths"]={"status":"not_completed","error_type":type(e).__name__}
     dump(out/"candidate_splits/manifest.json",candidate_manifest)
     stats=Counter()
