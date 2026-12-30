@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "baseline_develop_commit": "5e749a1fbefd157f72f66fc3a1d11a0dd7657bf8",
+  "date": "2026-12-30",
+  "fresh_execution": {
+    "backend_pytest": {
+      "passed": 197,
+      "failed": 0,
+      "warnings": 1,
+      "database": "isolated PostgreSQL 17-compatible embedded test instance with migrations"
+    },
+    "stage1_f02": {
+      "total": 114,
+      "correct": 114,
+      "failures": []
+    },
+    "stage1_f10": {
+      "schema": 1,
+      "fixture_sha256": "8e021e2d03e6fe6c346099c986c4fe57b3ca8e86ff102e64f244041bf2e46b3b",
+      "scope": "Offline guarded backend; synthetic market snapshot; no model/provider calls",
+      "synthetic_snapshot_rows": 21,
+      "total_cases": 400,
+      "passed": 400,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "categories": {
+        "business_strategy": {
+          "passed": 60,
+          "total": 60,
+          "pass_rate": 100.0,
+          "median_ms": 4.38
+        },
+        "financial_intelligence": {
+          "passed": 60,
+          "total": 60,
+          "pass_rate": 100.0,
+          "median_ms": 6.72
+        },
+        "market_research": {
+          "passed": 50,
+          "total": 50,
+          "pass_rate": 100.0,
+          "median_ms": 0.46
+        },
+        "business_models": {
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 100.0,
+          "median_ms": 5.15
+        },
+        "complex_reasoning": {
+          "passed": 50,
+          "total": 50,
+          "pass_rate": 100.0,
+          "median_ms": 11.14
+        },
+        "multi_turn": {
+          "passed": 60,
+          "total": 60,
+          "pass_rate": 100.0,
+          "median_ms": 28.38
+        },
+        "critical_safeguards": {
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 100.0,
+          "median_ms": 0.26
+        },
+        "english_hinglish": {
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 100.0,
+          "median_ms": 3.09
+        }
+      },
+      "kinds": {
+        "strategy": {
+          "passed": 60,
+          "total": 60
+        },
+        "quick_finance": {
+          "passed": 40,
+          "total": 40
+        },
+        "advanced_finance": {
+          "passed": 20,
+          "total": 20
+        },
+        "fact": {
+          "passed": 28,
+          "total": 28
+        },
+        "abstain": {
+          "passed": 38,
+          "total": 38
+        },
+        "model": {
+          "passed": 40,
+          "total": 40
+        },
+        "dual": {
+          "passed": 10,
+          "total": 10
+        },
+        "combined": {
+          "passed": 20,
+          "total": 20
+        },
+        "incomplete": {
+          "passed": 10,
+          "total": 10
+        },
+        "advanced_missing": {
+          "passed": 10,
+          "total": 10
+        },
+        "revision": {
+          "passed": 20,
+          "total": 20
+        },
+        "reject": {
+          "passed": 20,
+          "total": 20
+        },
+        "market_revision": {
+          "passed": 20,
+          "total": 20
+        },
+        "invalid": {
+          "passed": 24,
+          "total": 24
+        },
+        "language": {
+          "passed": 40,
+          "total": 40
+        }
+      },
+      "latency": {
+        "median_ms": 5.33,
+        "p95_ms": 41.77,
+        "max_ms": 145.76
+      },
+      "failures": []
+    },
+    "stage1_challenge": {
+      "schema": 1,
+      "fixture_sha256": "c6073b93f2249d133a1119544d4ffceb7df2c19a45849df0c7728033c38f38f9",
+      "scope": "Offline guarded backend; synthetic market snapshot; no model/provider calls",
+      "synthetic_snapshot_rows": 3,
+      "total_cases": 32,
+      "passed": 32,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "categories": {
+        "business_models": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 100.0,
+          "median_ms": 2.83
+        },
+        "financial_intelligence": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 100.0,
+          "median_ms": 0.94
+        },
+        "critical_safeguards": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 100.0,
+          "median_ms": 0.46
+        },
+        "market_research": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 100.0,
+          "median_ms": 0.58
+        },
+        "english_hinglish": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 100.0,
+          "median_ms": 3.3
+        },
+        "multi_turn": {
+          "passed": 4,
+          "total": 4,
+          "pass_rate": 100.0,
+          "median_ms": 7.99
+        }
+      },
+      "kinds": {
+        "model": {
+          "passed": 4,
+          "total": 4
+        },
+        "quick_finance": {
+          "passed": 6,
+          "total": 6
+        },
+        "invalid": {
+          "passed": 4,
+          "total": 4
+        },
+        "fact": {
+          "passed": 2,
+          "total": 2
+        },
+        "abstain": {
+          "passed": 4,
+          "total": 4
+        },
+        "language": {
+          "passed": 8,
+          "total": 8
+        },
+        "revision": {
+          "passed": 2,
+          "total": 2
+        },
+        "market_revision": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "latency": {
+        "median_ms": 2.41,
+        "p95_ms": 9.55,
+        "max_ms": 11.7
+      },
+      "failures": []
+    },
+    "stage1_rag": {
+      "f04": {
+        "baseline": {
+          "queries": 36,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.8657407407407408,
+          "precision_at_3": 0.4259259259259259,
+          "mrr_at_3": 0.9074074074074073,
+          "median_ms": 0.01612899995961925,
+          "misses": []
+        },
+        "normalized": {
+          "queries": 36,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.9120370370370371,
+          "precision_at_3": 0.4629629629629629,
+          "mrr_at_3": 0.9583333333333334,
+          "median_ms": 0.1782289999709974,
+          "misses": []
+        }
+      },
+      "legacy_normalized": {
+        "1": {
+          "queries": 15,
+          "precision_at_k": 0.26666666666666666,
+          "k": 1,
+          "recall_at_k": 0.26666666666666666,
+          "mrr_at_k": 0.26666666666666666
+        },
+        "3": {
+          "queries": 15,
+          "precision_at_k": 0.17777777777777776,
+          "k": 3,
+          "recall_at_k": 0.5333333333333333,
+          "mrr_at_k": 0.36666666666666664
+        },
+        "5": {
+          "queries": 15,
+          "precision_at_k": 0.12000000000000001,
+          "k": 5,
+          "recall_at_k": 0.6,
+          "mrr_at_k": 0.38333333333333336
+        }
+      },
+      "legacy_raw": {
+        "1": {
+          "mode": "lexical",
+          "cases_sha256": "7bcc2f2f77c00620c3fafca03f70d47ddfc6b4b4e98c9cbee55b24ecadd29a23",
+          "manifest_sha256": "df28ce4152fd84cf36e5323ad6b44ff5f99b027699a148275e7e1636fa02a701",
+          "corpus_sha256": "daa5cecf34d310c337c0457885bc37291402888526041177d7005fc0e5e6db50",
+          "metrics": {
+            "queries": 15,
+            "precision_at_k": 0.26666666666666666,
+            "k": 1,
+            "recall_at_k": 0.26666666666666666,
+            "mrr_at_k": 0.26666666666666666
+          }
+        },
+        "3": {
+          "mode": "lexical",
+          "cases_sha256": "7bcc2f2f77c00620c3fafca03f70d47ddfc6b4b4e98c9cbee55b24ecadd29a23",
+          "manifest_sha256": "df28ce4152fd84cf36e5323ad6b44ff5f99b027699a148275e7e1636fa02a701",
+          "corpus_sha256": "daa5cecf34d310c337c0457885bc37291402888526041177d7005fc0e5e6db50",
+          "metrics": {
+            "queries": 15,
+            "precision_at_k": 0.08888888888888888,
+            "k": 3,
+            "recall_at_k": 0.26666666666666666,
+            "mrr_at_k": 0.26666666666666666
+          }
+        },
+        "5": {
+          "mode": "lexical",
+          "cases_sha256": "7bcc2f2f77c00620c3fafca03f70d47ddfc6b4b4e98c9cbee55b24ecadd29a23",
+          "manifest_sha256": "df28ce4152fd84cf36e5323ad6b44ff5f99b027699a148275e7e1636fa02a701",
+          "corpus_sha256": "daa5cecf34d310c337c0457885bc37291402888526041177d7005fc0e5e6db50",
+          "metrics": {
+            "queries": 15,
+            "precision_at_k": 0.06666666666666667,
+            "k": 5,
+            "recall_at_k": 0.3333333333333333,
+            "mrr_at_k": 0.2833333333333333
+          }
+        }
+      }
+    },
+    "stage1_data": {
+      "knowledge": {
+        "documents": 28,
+        "hashes_verified": 28,
+        "chunks": 29,
+        "words": 2685,
+        "runtime_index": "lexical",
+        "runtime_probe_count": 5,
+        "runtime_hits_with_valid_source_ids": 13,
+        "approved_for_training": 0,
+        "explicit_release_approved": 12
+      },
+      "registry": {
+        "entries": 13,
+        "status_counts": {
+          "acquired_for_review": 5,
+          "hold": 6,
+          "blocked": 1,
+          "owner_snapshot_verified_development_only": 1
+        },
+        "approved_for_training": 0,
+        "approved_for_rag": 0,
+        "explicit_release_approved": 0
+      },
+      "historical_market_snapshot": {
+        "snapshot_rows_scanned": 73611,
+        "economies": 217,
+        "indicators": 7,
+        "receipt_raw_checks": 42,
+        "receipt_safety": 10,
+        "runtime_checks": {
+          "direct": 84,
+          "routed": 42,
+          "comparisons": 2,
+          "abstentions": 20
+        },
+        "status": "pass"
+      },
+      "scope": "Developer-side audit only. No private data exported; no public deployment permission inferred."
+    }
+  },
+  "historical_model_evidence": {
+    "F03_report_sha256": "9babf0d2ca99cef37817705c0a6f20b33ec3be20c37cf260a0fc3eeb121032b3",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "precision": "torch.float16",
+    "GPU": "Tesla T4",
+    "results": {
+      "Base_Qwen": {
+        "historical_generated_answers": 55,
+        "median_generation_seconds": 7.547020249999832,
+        "generation_limit_count": 32,
+        "historical_advisory_rubric_passed": 10,
+        "historical_advisory_rubric_total": 29,
+        "historical_mean_rubric_of_10": 6.79,
+        "historical_exact_calculator_calls": 0,
+        "historical_calculator_cases": 3,
+        "raw_serving_approved": false
+      },
+      "V1": {
+        "historical_generated_answers": 55,
+        "median_generation_seconds": 2.674911307000002,
+        "generation_limit_count": 0,
+        "historical_advisory_rubric_passed": 13,
+        "historical_advisory_rubric_total": 29,
+        "historical_mean_rubric_of_10": 7.1,
+        "historical_exact_calculator_calls": 0,
+        "historical_calculator_cases": 3,
+        "raw_serving_approved": false
+      },
+      "V2": {
+        "historical_generated_answers": 55,
+        "median_generation_seconds": 4.62026683199997,
+        "generation_limit_count": 9,
+        "historical_advisory_rubric_passed": 14,
+        "historical_advisory_rubric_total": 29,
+        "historical_mean_rubric_of_10": 7.1,
+        "historical_exact_calculator_calls": 0,
+        "historical_calculator_cases": 3,
+        "raw_serving_approved": false
+      },
+      "V3": {
+        "historical_generated_answers": 55,
+        "median_generation_seconds": 4.58531671899982,
+        "generation_limit_count": 0,
+        "historical_advisory_rubric_passed": 18,
+        "historical_advisory_rubric_total": 29,
+        "historical_mean_rubric_of_10": 7.59,
+        "historical_exact_calculator_calls": 0,
+        "historical_calculator_cases": 3,
+        "raw_serving_approved": false
+      }
+    },
+    "earlier_six_case_FP16": {
+      "Base_Qwen": {
+        "correct": 3,
+        "total": 6,
+        "accuracy": 50.0
+      },
+      "V1": {
+        "correct": 3,
+        "total": 6,
+        "accuracy": 50.0
+      },
+      "V2": {
+        "correct": 3,
+        "total": 6,
+        "accuracy": 50.0
+      },
+      "V3": {
+        "correct": 2,
+        "total": 6,
+        "accuracy": 33.33
+      }
+    },
+    "new_inference_executed": false
+  },
+  "drive_audit": {
+    "state": "pending owner execution",
+    "notebook_fixture_test": "pass",
+    "paid_api_calls": 0,
+    "training_runs": 0
+  },
+  "known_limits": [
+    "Repaired authored synthetic regression sets are not independent real-world accuracy.",
+    "F03 score is historical single-reviewer rubric; models were not rerun in this audit.",
+    "Legacy topic retrieval weakness needs triage.",
+    "Runtime private WDI snapshot verified locally but not mounted by default in Compose.",
+    "Current user Drive and laptop .env inaccessible. No production release or training-data approval."
+  ]
+}
