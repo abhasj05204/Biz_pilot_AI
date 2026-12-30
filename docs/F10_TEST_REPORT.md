@@ -20,3 +20,11 @@ Google/Apple live sign-in, HTTPS deployment configuration, actual SMTP mailbox d
 ## Commands
 
 Run existing `python -m pytest` after migration against test PostgreSQL. Install frontend dependencies and `npm run build`, then `npm run test:e2e` against development test API; separately run the authenticated Playwright mode per browser workflow. Run Lighthouse on the production Vite preview. See authentication, data and AI audit docs for reproducible focused checks.
+
+## Post-merge verification and recovery follow-up
+
+[PR #96](https://github.com/abhasj05204/Biz_pilot_AI/pull/96) passed all four workflows and merged at a1a68880533036178b70a36b81b718b53f39c03d. [Post-merge Foundation CI](https://github.com/abhasj05204/Biz_pilot_AI/actions/runs/52711768059) passed. The local browser suite passed 17 standard tests and the separate authenticated owner workflow. A fresh mobile Lighthouse run measured 99 performance / 100 accessibility in fallback and 64 / 100 under forced SwiftShader. The latter remains below target.
+
+A separate local SMTP-over-TLS receiver accepted four messages from the real outbox across separate worker processes on disposable PostgreSQL. Welcome, two successful login alerts and a password reset reached the intended synthetic address. A repeated worker pass delivered zero duplicates. Verification and reset replays failed, and reset invalidated the old session and password. Live provider delivery, spam filtering and external OAuth credentials remain unverified.
+
+A 360px browser check exposed a missed navigation when a second account link changed only the URL fragment in an already-open sign-in tab. The account screen now handles fragment changes while idle and signed out. The new f10-recovery Playwright test uses mocked HTTP responses to isolate the form, token replacement, mismatch validation and history cleanup. Signed-in or busy users should open links in a fresh tab.
