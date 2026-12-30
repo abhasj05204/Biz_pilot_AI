@@ -1,10 +1,15 @@
+import asyncio
 import logging
+from contextlib import asynccontextmanager
+from fastapi.exceptions import RequestValidationError
 from fastapi import FastAPI, Response, status, HTTPException, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from .config import get_settings
 from .auth import router as auth_router, require_account_if_enabled
 from .security import RequestBoundary
+from .oidc import router as oauth_router
+from .email_outbox import tick
 from .scenarios import ScenarioInput, ScenarioResult, compare_scenarios
 from .intelligence import AnalysisInput, BusinessAnalysis
 from .llm import CompatibleProvider, ProviderError
@@ -26,6 +31,29 @@ from .finance import FinancialInputs, Projection, project
 from .strategy import StrategyInput, Candidate, recommend
 
 
+class AuthAccessLogFilter(logging.Filter):
+    def filter(self, record):
+        # Uvicorn's request-location argument may contain an OAuth grant code.
+        if isinstance(record.args,tuple) and len(record.args)==5:
+            client,method,path,version,status=record.args
+            if isinstance(path,str) and '/api/v1/auth/' in path:
+                record.args=(client,method,path.split('?',1)[0],version,status)
+        return True
+
+
+async def mail_loop(settings,stop):
+    while not stop.is_set():
+        try:
+            await asyncio.to_thread(tick,settings)
+        except (OSError,SQLAlchemyError,RuntimeError):
+            # Never log provider tokens, message payloads or DB DSNs.
+            logging.getLogger('bizpilot').warning('Background account maintenance failed')
+        try:
+            await asyncio.wait_for(stop.wait(),timeout=5)
+        except TimeoutError:
+            pass
+
+
 class Health(BaseModel):
     status: str
     service: str = 'bizpilot-api'
@@ -36,7 +64,34 @@ def create_app() -> FastAPI:
     if settings.environment == 'production':
         raise RuntimeError('Production release blocked until authentication and record ownership are implemented')
     logging.getLogger('bizpilot').setLevel(settings.log_level)
-    app = FastAPI(title='BizPilot AI', version='0.1.0', description='Business strategy platform foundation')
+    access_logger=logging.getLogger('uvicorn.access')
+    if not any(isinstance(f,AuthAccessLogFilter) for f in access_logger.filters):
+        access_logger.addFilter(AuthAccessLogFilter())
+
+    @asynccontextmanager
+    async def lifespan(app):
+        stop=asyncio.Event()
+        task=None
+        # Maintenance cleans expired sessions/attempts even when mail is disabled.
+        if settings.auth_required and settings.database_url and settings.email_worker_enabled:
+            task=asyncio.create_task(mail_loop(settings,stop))
+        try:
+            yield
+        finally:
+            if task:
+                stop.set()
+                await task
+
+    app = FastAPI(title='BizPilot AI', version='0.1.0', description='Business strategy platform foundation', lifespan=lifespan)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError):
+        if request.url.path.startswith('/api/v1/auth/'):
+            # Pydantic's default errors can echo passwords, tokens and provider data.
+            return JSONResponse(status_code=422,content={'detail':'Check account request fields.'})
+        from fastapi.exception_handlers import request_validation_exception_handler
+        return await request_validation_exception_handler(request,exc)
+
 
     app.add_middleware(RequestBoundary)
 
@@ -64,6 +119,9 @@ def create_app() -> FastAPI:
                 if settings.auth_required:
                     connection.execute(text('SELECT id FROM user_accounts LIMIT 1'))
                     connection.execute(text('SELECT token_hash FROM login_sessions LIMIT 1'))
+                    connection.execute(text('SELECT email_verified_at, display_name FROM user_accounts LIMIT 1'))
+                    for table in ('oauth_identities','oauth_attempts','oauth_handoffs','account_actions','email_outbox'):
+                        connection.execute(text(f'SELECT 1 FROM {table} LIMIT 1'))
                     connection.execute(text('SELECT owner_id FROM business_ideas LIMIT 1'))
                     connection.execute(text('SELECT owner_id FROM saved_plans LIMIT 1'))
         except SQLAlchemyError:
@@ -72,6 +130,7 @@ def create_app() -> FastAPI:
         return Health(status='ok')
 
     app.include_router(auth_router)
+    app.include_router(oauth_router)
     app.include_router(studio_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(calculator_router, dependencies=[Depends(require_account_if_enabled)])
     app.include_router(guarded_router, dependencies=[Depends(require_account_if_enabled)])

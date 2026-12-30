@@ -16,3 +16,20 @@ def test_valid_request():
     assert r.status_code==200
     assert len(r.json())==5
     assert r.headers['cache-control']=='no-store'
+
+def test_f10_security_header_policy_and_declared_oversize():
+    c=TestClient(create_app())
+    r=c.get('/health')
+    assert r.headers['permissions-policy']=='camera=(), microphone=(), geolocation=()'
+    assert r.headers['x-permitted-cross-domain-policies']=='none'
+    # A small request that declares an oversized body must be stopped early.
+    r=c.post('/api/v1/strategies/recommend',content=b'{}',headers={'content-length':str(2*1024*1024+1)})
+    assert r.status_code==413 and r.headers['cache-control']=='no-store'
+    r=c.post('/api/v1/strategies/recommend',content=b'{}',headers={'content-length':'-1'})
+    assert r.status_code==400 and r.headers['cache-control']=='no-store'
+
+def test_f10_chunked_body_still_bounded_without_length():
+    c=TestClient(create_app())
+    chunks=(b'x'*1024*1024 for _ in range(3))
+    r=c.post('/api/v1/strategies/recommend',content=chunks)
+    assert r.status_code==413
