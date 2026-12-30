@@ -34,7 +34,7 @@ test('desktop WebGL scene renders actual canvas; context loss uses the fallback'
 test('workspace settings persist and all primary tools are reachable',async({page})=>{
  await page.goto('/workspace');
  await expect(page.getByRole('heading',{name:'Clarity for your next move.'})).toBeVisible();
- const links=[['Financial intelligence','Advanced financial analysis'],['Market intelligence','Advanced market sizing'],['Business strategy','Strategy brief'],['Scenario analysis','Financial scenario planner'],['Reports','Report studio'],['My projects','Project advisor'],['Settings','Settings']];
+ const links=[['Financial intelligence','Advanced financial analysis'],['Market intelligence','Advanced market sizing'],['Business strategy','Strategy brief'],['Scenario analysis','Financial scenario planner'],['Reports','Report studio'],['My projects','My projects'],['Settings','Settings']];
  for(const [button,heading] of links){
   await page.locator('.sidenav').getByRole('button',{name:button,exact:true}).click();
   await expect(page.getByRole('heading',{name:heading,exact:true}).first()).toBeVisible();

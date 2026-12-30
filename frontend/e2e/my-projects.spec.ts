@@ -1,0 +1,53 @@
+import {test,expect} from '@playwright/test';
+
+test.use({viewport:{width:1280,height:720}});
+const verify=expect.configure({timeout:20000});
+
+test('My projects is a separate management workspace and resumes the same persisted advisor conversation',async({page})=>{
+ test.setTimeout(120000);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ // This suite runs against the existing real API and Postgres CI fixture.
+ const title='Project manager '+Date.now();
+ const renamed=title+' renamed';
+ await page.goto('/workspace?view=projects');
+ await verify(page.getByRole('heading',{name:'My projects',exact:true})).toBeVisible();
+ await verify(page.getByRole('heading',{name:'Project advisor',exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'New project',exact:true}).click();
+ await page.getByLabel('Project title').fill(title);
+ await page.getByLabel('Business description').fill('Local subscription food service for office workers in Indore');
+ await page.getByRole('button',{name:'Create project',exact:true}).click();
+ await verify(page.getByRole('region',{name:'Project details'}).getByRole('heading',{name:title,exact:true})).toBeVisible();
+ await verify(page.getByRole('button',{name:'Manage '+title,exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Edit context',exact:true}).click();
+ await page.getByLabel('Project title').fill(renamed);
+ await page.getByRole('button',{name:'Update project',exact:true}).click();
+ const details=page.getByRole('region',{name:'Project details'});
+ await verify(details.getByRole('heading',{name:renamed,exact:true})).toBeVisible();
+ await verify(page.getByRole('button',{name:'Manage '+renamed,exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Open advisor',exact:true}).click();
+ await verify(page).toHaveURL(/view=advisor.*project=/);
+ await verify(page.getByRole('heading',{name:'Project advisor',exact:true})).toBeVisible();
+ await verify(page.getByRole('heading',{name:renamed,exact:true})).toBeVisible();
+ await page.getByLabel('Project question').fill('Calculate profit; monthly units 1500; price ₹150; unit cost ₹90; fixed cost ₹60,000');
+ await page.getByRole('button',{name:'Send project message'}).click();
+ await verify(page.getByRole('button',{name:'Confirm project assumptions'})).toBeEnabled();
+ await page.getByRole('button',{name:'Confirm project assumptions'}).click();
+ await verify(page.getByRole('table',{name:'Current operating metrics'})).toContainText('30000.00');
+ await page.goBack();
+ await verify(page.getByRole('heading',{name:'My projects',exact:true})).toBeVisible();
+ await page.goForward();
+ await verify(page.getByRole('table',{name:'Current operating metrics'})).toContainText('30000.00');
+ await page.locator('.sidenav').getByRole('button',{name:'My projects',exact:true}).click();
+ await page.getByRole('textbox',{name:'Filter projects on this page'}).fill(renamed);
+ await page.getByRole('button',{name:'Manage '+renamed,exact:true}).click();
+ await verify(details).toContainText('Conversation turns');
+ await page.setViewportSize({width:390,height:844});
+ await verify.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await page.getByRole('button',{name:'Toggle theme'}).click();
+ await verify.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await details.getByText('Delete project',{exact:true}).click();
+ await verify(details.getByRole('button',{name:'Delete project permanently'})).toBeDisabled();
+ await details.getByLabel('Confirm project deletion').check();
+ await details.getByRole('button',{name:'Delete project permanently'}).click();
+ await verify(page.getByRole('button',{name:'Manage '+renamed,exact:true})).toHaveCount(0);
+});

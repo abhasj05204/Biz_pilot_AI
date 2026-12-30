@@ -118,6 +118,9 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  const other=await browser.newPage();
  try{
   await register(other,credentials());
+  await other.locator('.sidenav').getByRole('button',{name:'My projects',exact:true}).click();
+  await expect(other.getByRole('heading',{name:'No projects yet'})).toBeVisible();
+  await expect(other.getByRole('button',{name:'Manage '+title,exact:true})).toHaveCount(0);
   await other.locator('.sidenav').getByRole('button',{name:'Project advisor',exact:true}).click();
   await expect(other.getByRole('button',{name:title,exact:true})).toHaveCount(0);
   const unauth=await request.get('/api/v1/conversations/'+id);expect(unauth.status()).toBe(401);

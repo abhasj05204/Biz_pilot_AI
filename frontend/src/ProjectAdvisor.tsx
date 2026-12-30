@@ -1,24 +1,23 @@
 import { useEffect, useState, useRef, type FormEvent } from 'react';
 import {Sparkles,FolderOpen,Plus,Copy,Check,Send,MessageCircle} from 'lucide-react';
 import GlassIcon from './GlassIcon';
-import { apiFetch, post, downloadSaved, type Grounded, type StrategyRequest, type Plan } from './api';
+import { post, downloadSaved, type Grounded, type Plan } from './api';
 import MarketFacts, { type HistoricalFact } from './MarketFacts';
-import StrategyDecisions, { emptyProfile, ProfileFields, type Profile, type Decisions } from './StrategyDecisions';
+import StrategyDecisions, { type Decisions } from './StrategyDecisions';
 import BrandedLoader from './BrandedLoader';
+import ProjectSetupForm from './ProjectSetupForm';
+import {type ProjectSetup as Setup,type ProjectRow as Row,newProjectSetup as setup,projectRequest as request,listProjects,getProject,saveProject,deleteProject} from './projectApi';
 import ReportStudio from './ReportStudio';
 import AdvancedFinance, { type AdvancedSelection } from './AdvancedFinance';
 
 type Metrics = Record<string,string|number|null>;
 type Assumptions = {confirmed:Record<string,string>;pending:Record<string,string>;issues:Record<string,string>};
-type Setup = {title:string;request:{idea:string;geography:string;constraints:string};currency:string;profile:Profile;strategy:StrategyRequest|null};
 type Task={intent:string;status:string;message:string;inputs:Record<string,string>;missing:string[];issues:Record<string,string>;result:Metrics|null;recommendation?:string;origin?:string;evidence?:{evidence:Grounded['evidence'];facts:HistoricalFact[]}};
 type AdvancedResult={currency:string;base:{metrics:Metrics;break_even_units:number|null;risks:{code:string;message:string;mitigation:string}[];projection:{months:{month:number;revenue:string;operating_cash_flow:string;closing_cash:string}[]}};scenarios:{name:string;metrics:Metrics;break_even_units:number|null}[];sensitivity:{name:string;field:string;closing_cash_delta:string;operating_profit_delta:string}[];limitations:string[]};
 type MarketResult={currency:string;results:{name:string;geography:string;estimates:Metrics;evidence:HistoricalFact|null}[];limitations:string[]};
 type Answer={tasks:Task[];finance:AdvancedResult|null;market:MarketResult|null;decision:Decisions|null;note:string;current_finance:Metrics|null;current_market:Metrics|null};
 type Turn={action:string;query:string;answer:Answer;changes:Record<string,Record<string,string>>};
-type Row={id:string;title:string;version:number};
 type Project=Row&{state:{project:Setup;financial:Assumptions;market_size:Assumptions;advanced_finance:unknown;turns:Turn[];saved_plan_ids:string[]}};
-const setup=():Setup=>({title:'',request:{idea:'',geography:'India',constraints:''},currency:'INR',profile:{...emptyProfile},strategy:null});
 const names:Record<string,string>={revenue:'Monthly revenue',profit:'Monthly operating profit',break_even_units:'Break-even units',operating_margin_pct:'Operating margin (%)',runway_months:'Runway (months)',price:'Price per unit',units:'Monthly paid units',variable_cost:'Variable cost per unit',fixed_cost:'Monthly fixed expenses',cash:'Available cash'};
 const label=(k:string)=>names[k]??k.replaceAll('_',' ');
 function Table({values,title}:{values:Metrics;title:string}){return <div className="guard-table"><table aria-label={title}><caption>{title}</caption><tbody>{Object.entries(values).map(([k,v])=><tr key={k}><th scope="row">{label(k)}</th><td>{v===null?'Unknown / not applicable':v}</td></tr>)}</tbody></table></div>;}
@@ -46,29 +45,22 @@ function ResponseCard({answer}:{answer:Answer}){
  {answer.note&&<p>{answer.note}</p>}
  </div></>;
 }
-async function request<T>(path:string,init:RequestInit={}):Promise<T>{
- const r=await apiFetch('/api/v1/conversations'+path,init);
- if(!r.ok){const b=await r.json().catch(()=>null);throw Error(typeof b?.detail==='string'?b.detail:'Project request failed (HTTP '+r.status+').');}
- return r.status===204?undefined as T:await r.json() as T;
-}
 export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:string}={}){
  const [rows,setRows]=useState<Row[]>([]),[project,setProject]=useState<Project|null>(null),[draft,setDraft]=useState<Setup>(setup),[editor,setEditor]=useState(false),[query,setQuery]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[useAI,setUseAI]=useState(false),[advanced,setAdvanced]=useState(false),[finance,setFinance]=useState<AdvancedSelection|null>(null),[market,setMarket]=useState<Record<string,unknown>|null>(null),[opened,setOpened]=useState<{id:string;plan:Plan}|null>(null),[deleteCheck,setDeleteCheck]=useState(false),[offset,setOffset]=useState(0);
  const run=async(fn:()=>Promise<void>)=>{setBusy(true);setError('');try{await fn();}catch(e){setError(e instanceof Error?e.message:'Request failed.');}finally{setBusy(false);}};
- async function refresh(skip=0){setRows(await request<Row[]>('?limit=50&offset='+skip));setOffset(skip);}
+ async function refresh(skip=0){setRows(await listProjects(skip));setOffset(skip);}
  function accept(p:Project){setProject(p);setDraft(p.state.project);}
  function choose(p:Project){accept(p);setEditor(false);setQuery('');setAdvanced(false);setFinance(null);setMarket(null);setOpened(null);setDeleteCheck(false);}
- useEffect(()=>{void run(async()=>{await refresh();if(initialProjectId)choose(await request<Project>('/'+encodeURIComponent(initialProjectId)));});},[initialProjectId]);
- async function open(id:string){await run(async()=>choose(await request<Project>('/'+id)));}
+ useEffect(()=>{void run(async()=>{await refresh();if(initialProjectId)choose(await getProject<Project>(initialProjectId));});},[initialProjectId]);
+ async function open(id:string){await run(async()=>choose(await getProject<Project>(id)));}
  async function saveSetup(e:FormEvent){e.preventDefault();await run(async()=>{
-  const p=project?await request<Project>('/'+project.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:project.version,project:draft})}):await post<Project>('conversations',draft);
+  const p=await saveProject<Project>(draft,project);
   choose(p);await refresh();
  });}
  async function send(action:string,extra:Record<string,unknown>={}){if(!project)return;await run(async()=>{
   const p=await post<Project>('conversations/'+project.id+'/turns',{version:project.version,action,...extra});
   accept(p);if(action==='ask')setQuery('');setAdvanced(false);setFinance(null);setMarket(null);setOpened(null);
  });}
- const update=(key:keyof Setup['request'],value:string)=>setDraft(d=>({...d,request:{...d.request,[key]:value}}));
- const flags=draft.strategy;
  const pending=project&&[project.state.financial,project.state.market_size].some(a=>Object.keys(a.pending).length||Object.keys(a.issues).length);
  const last=project?.state.turns.at(-1);
  return <div className="project-advisor"><header><h1>Project advisor</h1><p>Ask business questions, retain confirmed assumptions and resume a project. Your previous answers are snapshots, not current forecasts.</p></header>
@@ -76,22 +68,13 @@ export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:str
  <div className="advisor-project-list report"><h2>Business projects</h2><button type="button" className="project-new" disabled={busy} onClick={()=>{setProject(null);setDraft(setup());setEditor(true);setQuery('');setOpened(null);setAdvanced(false);}}><Plus/>New project</button>
  {rows.length===0&&<p>No projects yet.</p>}{rows.map(r=><button type="button" key={r.id} aria-pressed={r.id===project?.id} disabled={busy} onClick={()=>void open(r.id)}>{r.title}</button>)}
  <div><button type="button" disabled={busy||offset===0} onClick={()=>void run(()=>refresh(Math.max(0,offset-50)))}>Previous</button> <button type="button" disabled={busy||rows.length<50} onClick={()=>void run(()=>refresh(offset+50))}>Next</button></div>
- <button type="button" disabled={busy} onClick={()=>void run(async()=>{await refresh(offset);if(project)choose(await request<Project>('/'+project.id));})}>Reload projects</button></div>
+ <button type="button" disabled={busy} onClick={()=>void run(async()=>{await refresh(offset);if(project)choose(await getProject<Project>(project.id));})}>Reload projects</button></div>
  <div className="advisor-main">{error&&<p role="alert" className="error">{error}</p>}{busy&&<BrandedLoader kind="glass" label="Updating your project" compact/>}
- {editor&&<section className="report"><h2>{project?'Edit business context':'Create business project'}</h2><form onSubmit={saveSetup}><fieldset disabled={busy}>
- <label>Project title<input required maxLength={200} value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>
- <label>Business description<textarea required minLength={10} maxLength={10000} value={draft.request.idea} onChange={e=>update('idea',e.target.value)}/></label>
- <label>Geography<input required maxLength={200} value={draft.request.geography} onChange={e=>update('geography',e.target.value)}/></label>
- <label>Objectives, resources and constraints<textarea maxLength={3000} value={draft.request.constraints} onChange={e=>update('constraints',e.target.value)}/></label>
- <label>Project currency<select disabled={!!project} value={draft.currency} onChange={e=>setDraft({...draft,currency:e.target.value,profile:{...draft.profile,budget_currency:draft.profile.pilot_budget?e.target.value:null}})}>{['INR','USD','EUR','GBP'].map(c=><option key={c}>{c}</option>)}</select></label>
- <ProfileFields profile={draft.profile} change={profile=>setDraft({...draft,profile})} currency={draft.currency}/>
- <label><input type="checkbox" checked={!!flags} onChange={e=>setDraft({...draft,strategy:e.target.checked?{delivery:'physical',recurring_need:false,has_inventory:false,serves_businesses:false,low_capital:false}:null})}/>Provide business model assumptions (review each field)</label>
- {flags&&<><label>Delivery<select value={flags.delivery} onChange={e=>setDraft({...draft,strategy:{...flags,delivery:e.target.value}})}>{['physical','digital','hybrid'].map(d=><option key={d}>{d}</option>)}</select></label>{(['recurring_need','has_inventory','serves_businesses','low_capital'] as const).map(k=><label key={k}><input type="checkbox" checked={flags[k]} onChange={e=>setDraft({...draft,strategy:{...flags,[k]:e.target.checked}})}/>{label(k)}</label>)}</>}
- <button type="submit" className="primary">{project?'Update project':'Create project'}</button><button type="button" onClick={()=>setEditor(false)}>Cancel</button></fieldset></form></section>}
+ {editor&&<ProjectSetupForm draft={draft} editing={!!project} busy={busy} change={setDraft} onSubmit={saveSetup} onCancel={()=>setEditor(false)}/>}
  {!editor&&!project&&<section className="report advisor-empty"><GlassIcon icon={MessageCircle} tone="glacier"/><div><h2>Start with your business</h2><p>Create a project or reopen an existing conversation.</p></div></section>}
  {!editor&&project&&<>
  <section className="report"><div className="advisor-context"><GlassIcon icon={FolderOpen}/><div><h2>{project.title}</h2><p>{project.state.project.request.idea} · {project.state.project.request.geography} · {project.state.project.currency}</p></div></div><button type="button" disabled={busy} onClick={()=>setEditor(true)}>Edit context</button>
- <label><input type="checkbox" checked={deleteCheck} onChange={e=>setDeleteCheck(e.target.checked)}/>Confirm project deletion (saved plan snapshots remain in Saved plans)</label><button type="button" disabled={busy||!deleteCheck} onClick={()=>void run(async()=>{await request('/'+project.id+'?version='+project.version,{method:'DELETE'});setProject(null);setOpened(null);setDeleteCheck(false);await refresh();})}>Delete project</button></section>
+ <label><input type="checkbox" checked={deleteCheck} onChange={e=>setDeleteCheck(e.target.checked)}/>Confirm project deletion (saved plan snapshots remain in Saved plans)</label><button type="button" disabled={busy||!deleteCheck} onClick={()=>void run(async()=>{await deleteProject(project);setProject(null);setOpened(null);setDeleteCheck(false);await refresh();})}>Delete project</button></section>
  <section className="report"><h3>Project memory</h3>{(['financial','market_size'] as const).map(key=>{const a=project.state[key];return <details key={key} open={!!Object.keys(a.pending).length}><summary>{label(key)} assumptions</summary>{Object.keys(a.confirmed).length>0&&<Table title="Confirmed (previous values if revision pending)" values={a.confirmed}/>}
  {Object.keys(a.pending).length>0&&<Table title="Pending changes" values={a.pending}/>}
  {Object.entries(a.issues).map(([k,v])=><p key={k}>{label(k)}: {v}</p>)}{!Object.keys(a.confirmed).length&&!Object.keys(a.pending).length&&<p>No inputs confirmed.</p>}</details>})}

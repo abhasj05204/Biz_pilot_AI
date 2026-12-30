@@ -40,6 +40,7 @@ import { CashChart, StrategyChart } from "./ComparisonCharts";
 import "./studio.css";
 import GuardedTools from "./GuardedTools";
 const ProjectAdvisor = lazy(()=>import("./ProjectAdvisor"));
+const MyProjects = lazy(()=>import("./MyProjects"));
 
 const initial = {
   profile: emptyProfile,
@@ -183,7 +184,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
   const [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [notice, say] = useState(""),
-    [collapsed, collapse] = useState(false), [mobileNav,setMobileNav]=useState(false), [projectStart,setProjectStart]=useState<string|undefined>(), [manualEntry,setManualEntry]=useState(toolEntries[fromLocation()]||"analysis"),
+    [collapsed, collapse] = useState(false), [mobileNav,setMobileNav]=useState(false), [projectStart,setProjectStart]=useState<string|undefined>(()=>fromLocation()==="Project advisor"?new URLSearchParams(location.search).get("project")||undefined:undefined), [manualEntry,setManualEntry]=useState(toolEntries[fromLocation()]||"analysis"),
     [advanced, expand] = useState(false);
   const [entryRevision, setEntryRevision] = useState(0);
   const [tab, select] = useState("Overview"),
@@ -192,12 +193,12 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
     [offset, move] = useState(0);
   const {dark,preference,setPreference}=useTheme();
   const transition=usePageTransition();
-  useEffect(()=>{const listener=()=>{if(!location.pathname.startsWith("/workspace"))return;const next=fromLocation();if(next!==page)transition(workspaceLoader(next),"Opening "+next.toLowerCase());setPage(next);if(toolEntries[next]){setManualEntry(toolEntries[next]);setEntryRevision(v=>v+1);}setMobileNav(false);};addEventListener("popstate",listener);return()=>removeEventListener("popstate",listener);},[page,transition]);
-  function go(name: string) {
+  useEffect(()=>{const listener=()=>{if(!location.pathname.startsWith("/workspace"))return;const next=fromLocation();if(next!==page)transition(workspaceLoader(next),"Opening "+next.toLowerCase());setPage(next);setProjectStart(next==="Project advisor"?new URLSearchParams(location.search).get("project")||undefined:undefined);if(toolEntries[next]){setManualEntry(toolEntries[next]);setEntryRevision(v=>v+1);}setMobileNav(false);};addEventListener("popstate",listener);return()=>removeEventListener("popstate",listener);},[page,transition]);
+  function go(name: string, projectId?:string) {
     if(toolEntries[name]){setManualEntry(toolEntries[name]);setEntryRevision(v=>v+1);}
-    if(name!=="Project advisor"&&name!=="My projects")setProjectStart(undefined);
+    if(name!=="Project advisor")setProjectStart(undefined);else if(projectId||name!==page)setProjectStart(projectId);
     if(name!==page)transition(workspaceLoader(name),"Opening "+name.toLowerCase());
-    if(routes[name]&&name!==page){const url=new URL(location.href);url.searchParams.set("view",routes[name]);url.searchParams.delete("register");history.pushState(null,"",url);}
+    if(routes[name]&&(name!==page||projectId)){const url=new URL(location.href);url.searchParams.set("view",routes[name]);url.searchParams.delete("register");if(name==="Project advisor"&&projectId)url.searchParams.set("project",projectId);else url.searchParams.delete("project");if(url.href!==location.href)history.pushState(null,"",url);}
     setMobileNav(false);setPage(name);
     fail("");
     say("");
@@ -317,7 +318,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
         </div>
         <div className="canvas">
           {busy && <BrandedLoader kind={page==="Project advisor"?"glass":"metal"} label="Preparing your results" compact/>}
-          {page==="Overview" && <Suspense fallback={<BrandedLoader kind="glass" label="Opening overview"/>}><Overview navigate={go} openProject={id=>{setProjectStart(id);go("Project advisor");}}/></Suspense>}
+          {page==="Overview" && <Suspense fallback={<BrandedLoader kind="glass" label="Opening overview"/>}><Overview navigate={go} openProject={id=>go("Project advisor",id)}/></Suspense>}
           {page==="Settings" && <section className="glass-panel settings-panel"><h1>Settings</h1><h2>Appearance</h2><label>Theme preference<select value={preference} onChange={e=>setPreference(e.target.value as "dark"|"light"|"system")}><option value="dark">Glacier dark</option><option value="light">Glacier light</option><option value="system">System preference</option></select></label><p>Theme preferences are saved on this device. Account sessions remain in memory; use the account bar to sign out.</p><h2>Privacy and evidence</h2><p>Local guarded planning is the default. Optional AI provider use requires the relevant explicit opt-in. Historical evidence and confirmed assumptions are labelled in results.</p><a href="/">Return to public website</a></section>}
           {error && (
             <p role="alert" className="error">
@@ -628,7 +629,8 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
           )}
           <div hidden={!toolEntries[page]}>{manual(manualEntry,entryRevision)}</div>
           {page === "Guarded tools" && <GuardedTools />}
-          {(page === "Project advisor"||page==="My projects") && <Suspense fallback={<BrandedLoader kind="glass" label="Opening projects"/>}><ProjectAdvisor initialProjectId={projectStart}/></Suspense>}
+          {page === "Project advisor" && <Suspense fallback={<BrandedLoader kind="glass" label="Opening advisor"/>}><ProjectAdvisor initialProjectId={projectStart}/></Suspense>}
+          {page === "My projects" && <Suspense fallback={<BrandedLoader kind="glass" label="Opening projects"/>}><MyProjects openAdvisor={id=>go("Project advisor",id)}/></Suspense>}
           {page === "Guide" && (
             <section>
               <h1>From idea to first test</h1>
