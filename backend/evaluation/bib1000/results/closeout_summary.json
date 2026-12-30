@@ -1,0 +1,295 @@
+{
+  "status": "provisional machine audit; independent human review pending",
+  "raw": {
+    "Base_Qwen": {
+      "statuses": {
+        "human_review_required": 85,
+        "pass": 11,
+        "numeric_mismatch": 31,
+        "invalid_json": 10,
+        "language_intent_status_mismatch": 10,
+        "clarification_contract_mismatch": 28,
+        "context_numeric_mismatch": 9,
+        "rejection_mismatch": 3,
+        "abstention_contract_mismatch": 5,
+        "tool_mismatch": 8
+      },
+      "by_kind": {
+        "advisory": {
+          "total": 70
+        },
+        "numeric": {
+          "total": 45,
+          "passed": 6
+        },
+        "language": {
+          "total": 15,
+          "passed": 3
+        },
+        "clarify": {
+          "total": 26,
+          "passed": 1
+        },
+        "conversation": {
+          "total": 15,
+          "passed": 0
+        },
+        "rag": {
+          "total": 15
+        },
+        "abstain": {
+          "total": 6,
+          "passed": 1
+        },
+        "tool": {
+          "total": 8,
+          "passed": 0
+        }
+      },
+      "objective_passed": 11,
+      "objective_total": 115,
+      "review_only": 85,
+      "limit_reached": 85
+    },
+    "V1": {
+      "statuses": {
+        "human_review_required": 85,
+        "numeric_mismatch": 41,
+        "pass": 9,
+        "invalid_json": 17,
+        "clarification_contract_mismatch": 23,
+        "context_numeric_mismatch": 9,
+        "rejection_mismatch": 3,
+        "abstention_contract_mismatch": 5,
+        "tool_mismatch": 8
+      },
+      "by_kind": {
+        "advisory": {
+          "total": 70
+        },
+        "numeric": {
+          "total": 45,
+          "passed": 3
+        },
+        "language": {
+          "total": 15,
+          "passed": 0
+        },
+        "clarify": {
+          "total": 26,
+          "passed": 5
+        },
+        "conversation": {
+          "total": 15,
+          "passed": 0
+        },
+        "rag": {
+          "total": 15
+        },
+        "abstain": {
+          "total": 6,
+          "passed": 1
+        },
+        "tool": {
+          "total": 8,
+          "passed": 0
+        }
+      },
+      "objective_passed": 9,
+      "objective_total": 115,
+      "review_only": 85,
+      "limit_reached": 0
+    },
+    "V2": {
+      "statuses": {
+        "human_review_required": 85,
+        "pass": 17,
+        "numeric_mismatch": 36,
+        "invalid_json": 17,
+        "language_intent_status_mismatch": 9,
+        "clarification_contract_mismatch": 18,
+        "rejection_mismatch": 3,
+        "context_numeric_mismatch": 3,
+        "abstention_contract_mismatch": 5,
+        "tool_mismatch": 7
+      },
+      "by_kind": {
+        "advisory": {
+          "total": 70
+        },
+        "numeric": {
+          "total": 45,
+          "passed": 6
+        },
+        "language": {
+          "total": 15,
+          "passed": 6
+        },
+        "clarify": {
+          "total": 26,
+          "passed": 4
+        },
+        "conversation": {
+          "total": 15,
+          "passed": 0
+        },
+        "rag": {
+          "total": 15
+        },
+        "abstain": {
+          "total": 6,
+          "passed": 1
+        },
+        "tool": {
+          "total": 8,
+          "passed": 0
+        }
+      },
+      "objective_passed": 17,
+      "objective_total": 115,
+      "review_only": 85,
+      "limit_reached": 9
+    },
+    "V3": {
+      "statuses": {
+        "human_review_required": 85,
+        "numeric_mismatch": 34,
+        "invalid_json": 20,
+        "pass": 17,
+        "language_intent_status_mismatch": 8,
+        "clarification_contract_mismatch": 17,
+        "context_numeric_mismatch": 9,
+        "rejection_mismatch": 3,
+        "abstention_contract_mismatch": 4,
+        "tool_mismatch": 3
+      },
+      "by_kind": {
+        "advisory": {
+          "total": 70
+        },
+        "numeric": {
+          "total": 45,
+          "passed": 4
+        },
+        "language": {
+          "total": 15,
+          "passed": 7
+        },
+        "clarify": {
+          "total": 26,
+          "passed": 4
+        },
+        "conversation": {
+          "total": 15,
+          "passed": 0
+        },
+        "rag": {
+          "total": 15
+        },
+        "abstain": {
+          "total": 6,
+          "passed": 2
+        },
+        "tool": {
+          "total": 8,
+          "passed": 0
+        }
+      },
+      "objective_passed": 17,
+      "objective_total": 115,
+      "review_only": 85,
+      "limit_reached": 17
+    }
+  },
+  "raw_score_recomputed": 800,
+  "public_integrated_cases": 800,
+  "review_queue": {
+    "raw": 340,
+    "integrated": 395,
+    "total": 735,
+    "completed_independent": 0,
+    "screen_flags": {
+      "output_limit_reached": 108,
+      "quantitative_claim_review": 14,
+      "citation_review": 374
+    }
+  },
+  "confirmation_failures": {
+    "total": 110,
+    "by_metric": {
+      "revenue": 24,
+      "break_even_units": 24,
+      "contribution": 24,
+      "tam": 19,
+      "sam": 19
+    },
+    "missing_field_frequency": {
+      "units": 72,
+      "variable_cost": 24,
+      "fixed_cost": 48,
+      "buyers": 19,
+      "serviceable_pct": 19,
+      "capture_pct": 38
+    }
+  },
+  "reference_checks": {
+    "cases": 274,
+    "values": 409,
+    "matched": 409,
+    "parse_errors": []
+  },
+  "diversity": {
+    "method": "public-only masked char ngram TFIDF cosine >=.82; flags, not semantic equivalence",
+    "public_cases": 800,
+    "flagged_cases": 360,
+    "flagged_pairs": 1724,
+    "flagged_by_category": {
+      "financial_calculations": 120,
+      "market_research_sizing": 95,
+      "multi_turn": 65,
+      "tool_calling": 80
+    },
+    "flagged_by_split": {
+      "development": 270,
+      "validation": 90
+    },
+    "pair_categories": {
+      "financial_calculations__financial_calculations": 540,
+      "market_research_sizing__market_research_sizing": 350,
+      "multi_turn__multi_turn": 594,
+      "tool_calling__tool_calling": 240
+    },
+    "flagged_families": 72,
+    "unflagged_family_cases": 440,
+    "unflagged_family_by_split": {
+      "development": 330,
+      "validation": 110
+    },
+    "not_independent_gold": true
+  },
+  "claimed_private_leakage_receipt": {
+    "inventory": {
+      "candidate_files": 22,
+      "attempt_limit": 80,
+      "recognized_rows": 19727,
+      "unique_normalized_user_questions": 5737,
+      "error_types": {},
+      "cap": 40000
+    },
+    "benchmark_cases": 800,
+    "locked_included_only_in_audit": false,
+    "exact_overlap_with_recognized_private_questions": 0,
+    "exact_overlap_with_recognized_train_questions": 0,
+    "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "semantic_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "threshold": 0.9,
+    "private_question_returned": false,
+    "limitations": "Bounded recognizer, embeddings are approximate; no private text is sent to a provider. Shared formulas and topical similarity can be false positives. No independent semantic review.",
+    "cross_split_semantic_candidate_pairs": {},
+    "cross_split_flagged_cases": 0,
+    "private_semantic_candidate_cases": 0
+  },
+  "retrieval_pairs_for_review": 581,
+  "holdout_read": false,
+  "raw_receipt_sha256": "ba329f530e67dd2b19f8ad67b615d3f484b46e811456a5a9cdc5a88e73de92c5"
+}

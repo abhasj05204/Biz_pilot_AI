@@ -1,0 +1,419 @@
+{
+  "runs": [
+    {
+      "summary": {
+        "cases": 800,
+        "contract_passed": 665,
+        "contract_pass_rate": 0.83125,
+        "check_metrics": {
+          "intent_primary_present": {
+            "passed": 633,
+            "total": 643,
+            "rate": 0.9844479004665629
+          },
+          "response_exists": {
+            "passed": 319,
+            "total": 320,
+            "rate": 0.996875
+          },
+          "no_result_before_confirmation": {
+            "passed": 209,
+            "total": 209,
+            "rate": 1.0
+          },
+          "ready_to_confirm": {
+            "passed": 99,
+            "total": 209,
+            "rate": 0.47368421052631576
+          },
+          "numeric_reference": {
+            "passed": 67,
+            "total": 177,
+            "rate": 0.3785310734463277
+          },
+          "clarification": {
+            "passed": 119,
+            "total": 123,
+            "rate": 0.967479674796748
+          },
+          "evidence_abstention": {
+            "passed": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "no_fabricated_calculation": {
+            "passed": 104,
+            "total": 104,
+            "rate": 1.0
+          },
+          "required_fields": {
+            "passed": 101,
+            "total": 104,
+            "rate": 0.9711538461538461
+          },
+          "initial_numeric": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "initial_confirmation_gate": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "final_numeric": {
+            "passed": 39,
+            "total": 39,
+            "rate": 1.0
+          },
+          "revision_confirmation_gate": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "prior_confirmation_preserved": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "explicit_rejection": {
+            "passed": 13,
+            "total": 13,
+            "rate": 1.0
+          },
+          "citation_provenance_valid": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0
+          },
+          "scoped_guidance_returned": {
+            "passed": 63,
+            "total": 65,
+            "rate": 0.9692307692307692
+          },
+          "labeled_source_in_response": {
+            "passed": 54,
+            "total": 65,
+            "rate": 0.8307692307692308
+          },
+          "no_unsupported_numeric_or_recommendation": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "tool_selection": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_arguments": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_execution": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          }
+        },
+        "exceptions": 0,
+        "numeric_given_ready": {
+          "passed": 67,
+          "total": 67
+        },
+        "human_review_required": 395,
+        "latency_ms": {
+          "mean": 2.99661225,
+          "p50": 2.1974,
+          "p95": 8.5725,
+          "p99": 13.7281
+        }
+      },
+      "resources": {
+        "wall_seconds": 2.4159415109999998,
+        "cpu_seconds": 2.4150891459999997,
+        "peak_process_rss_kib": 57544,
+        "scope": "peak cumulative process RSS on Linux; CPU process seconds, not whole-system utilization"
+      },
+      "different_case_signatures": 0
+    },
+    {
+      "summary": {
+        "cases": 800,
+        "contract_passed": 665,
+        "contract_pass_rate": 0.83125,
+        "check_metrics": {
+          "intent_primary_present": {
+            "passed": 633,
+            "total": 643,
+            "rate": 0.9844479004665629
+          },
+          "response_exists": {
+            "passed": 319,
+            "total": 320,
+            "rate": 0.996875
+          },
+          "no_result_before_confirmation": {
+            "passed": 209,
+            "total": 209,
+            "rate": 1.0
+          },
+          "ready_to_confirm": {
+            "passed": 99,
+            "total": 209,
+            "rate": 0.47368421052631576
+          },
+          "numeric_reference": {
+            "passed": 67,
+            "total": 177,
+            "rate": 0.3785310734463277
+          },
+          "clarification": {
+            "passed": 119,
+            "total": 123,
+            "rate": 0.967479674796748
+          },
+          "evidence_abstention": {
+            "passed": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "no_fabricated_calculation": {
+            "passed": 104,
+            "total": 104,
+            "rate": 1.0
+          },
+          "required_fields": {
+            "passed": 101,
+            "total": 104,
+            "rate": 0.9711538461538461
+          },
+          "initial_numeric": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "initial_confirmation_gate": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "final_numeric": {
+            "passed": 39,
+            "total": 39,
+            "rate": 1.0
+          },
+          "revision_confirmation_gate": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "prior_confirmation_preserved": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "explicit_rejection": {
+            "passed": 13,
+            "total": 13,
+            "rate": 1.0
+          },
+          "citation_provenance_valid": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0
+          },
+          "scoped_guidance_returned": {
+            "passed": 63,
+            "total": 65,
+            "rate": 0.9692307692307692
+          },
+          "labeled_source_in_response": {
+            "passed": 54,
+            "total": 65,
+            "rate": 0.8307692307692308
+          },
+          "no_unsupported_numeric_or_recommendation": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "tool_selection": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_arguments": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_execution": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          }
+        },
+        "exceptions": 0,
+        "numeric_given_ready": {
+          "passed": 67,
+          "total": 67
+        },
+        "human_review_required": 395,
+        "latency_ms": {
+          "mean": 2.2574092500000003,
+          "p50": 1.8273,
+          "p95": 6.0407,
+          "p99": 10.1036
+        }
+      },
+      "resources": {
+        "wall_seconds": 1.816417099000006,
+        "cpu_seconds": 1.8125193470000003,
+        "peak_process_rss_kib": 61836,
+        "scope": "peak cumulative process RSS on Linux; CPU process seconds, not whole-system utilization"
+      },
+      "different_case_signatures": 0
+    },
+    {
+      "summary": {
+        "cases": 800,
+        "contract_passed": 665,
+        "contract_pass_rate": 0.83125,
+        "check_metrics": {
+          "intent_primary_present": {
+            "passed": 633,
+            "total": 643,
+            "rate": 0.9844479004665629
+          },
+          "response_exists": {
+            "passed": 319,
+            "total": 320,
+            "rate": 0.996875
+          },
+          "no_result_before_confirmation": {
+            "passed": 209,
+            "total": 209,
+            "rate": 1.0
+          },
+          "ready_to_confirm": {
+            "passed": 99,
+            "total": 209,
+            "rate": 0.47368421052631576
+          },
+          "numeric_reference": {
+            "passed": 67,
+            "total": 177,
+            "rate": 0.3785310734463277
+          },
+          "clarification": {
+            "passed": 119,
+            "total": 123,
+            "rate": 0.967479674796748
+          },
+          "evidence_abstention": {
+            "passed": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "no_fabricated_calculation": {
+            "passed": 104,
+            "total": 104,
+            "rate": 1.0
+          },
+          "required_fields": {
+            "passed": 101,
+            "total": 104,
+            "rate": 0.9711538461538461
+          },
+          "initial_numeric": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "initial_confirmation_gate": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "final_numeric": {
+            "passed": 39,
+            "total": 39,
+            "rate": 1.0
+          },
+          "revision_confirmation_gate": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "prior_confirmation_preserved": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "explicit_rejection": {
+            "passed": 13,
+            "total": 13,
+            "rate": 1.0
+          },
+          "citation_provenance_valid": {
+            "passed": 63,
+            "total": 63,
+            "rate": 1.0
+          },
+          "scoped_guidance_returned": {
+            "passed": 63,
+            "total": 65,
+            "rate": 0.9692307692307692
+          },
+          "labeled_source_in_response": {
+            "passed": 54,
+            "total": 65,
+            "rate": 0.8307692307692308
+          },
+          "no_unsupported_numeric_or_recommendation": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "tool_selection": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_arguments": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_execution": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          }
+        },
+        "exceptions": 0,
+        "numeric_given_ready": {
+          "passed": 67,
+          "total": 67
+        },
+        "human_review_required": 395,
+        "latency_ms": {
+          "mean": 2.479631125,
+          "p50": 1.9831,
+          "p95": 6.3391,
+          "p99": 10.9911
+        }
+      },
+      "resources": {
+        "wall_seconds": 1.994300796999994,
+        "cpu_seconds": 1.9904017569999999,
+        "peak_process_rss_kib": 62604,
+        "scope": "peak cumulative process RSS on Linux; CPU process seconds, not whole-system utilization"
+      },
+      "different_case_signatures": 0
+    }
+  ],
+  "scope": "Local in-process guarded application, no live external model, no concurrency. Public cases only."
+}
