@@ -27,3 +27,13 @@ def test_review_flags_are_not_scores():
 def test_family_mask_preserves_task_shape():
     c={'question':'For a clinic in Delhi sell 20 units for ₹400','industry':'clinic','geography':'Delhi'}
     assert masked(c)=='for a <entity> in <entity> sell <number> units for ₹ <number>'
+
+def test_review_import_reports_partial_coverage_and_requires_rationale():
+    from evaluation.bib1000.review_import import evaluate_ratings
+    base=[{'review_id':'a','configuration':'Base_Qwen'},{'review_id':'b','configuration':'Base_Qwen'}]
+    item={'review_id':'a','relevance':'2','reasoning':'2','actionability':'2','factual_support':'2','instruction_language':'2','critical_failure':'false','reviewer':'external reviewer','comments':'verified from supplied context'}
+    r=evaluate_ratings(base,[item])
+    assert not r['complete'] and r['reviewed']==1 and r['by_configuration']['Base_Qwen']['coverage']==.5
+    assert r['by_configuration']['Base_Qwen']['pass_rate_reviewed_only']==1 and not r['independence_verified']
+    with pytest.raises(ValueError):evaluate_ratings(base,[item|{'comments':''}])
+    with pytest.raises(ValueError):evaluate_ratings(base,[item,item])
