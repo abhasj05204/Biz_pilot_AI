@@ -29,6 +29,7 @@ import {
   post,
   apiFetch,
   downloadPlan,
+  downloadSaved,
   type PlanRequest,
   type Plan,
   type Scenario,
@@ -176,6 +177,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
   const [page, setPage] = useState(fromLocation),
     [brief, set] = useState(initial),
     [plan, show] = useState<Report | null>(null);
+  const [savedSnapshotId, setSavedSnapshotId] = useState<string|null>(null);
   const [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [notice, say] = useState(""),
@@ -233,6 +235,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
         title: b.title.trim() || b.request.idea.trim().slice(0, 70),
       });
       set({ ...b, title: data.plan.title });
+      setSavedSnapshotId(null);
       show(data.plan);
       select("Overview");
       go("Strategy report");
@@ -256,6 +259,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
         use_ai: false,
         selected_model: p.selected_model ?? null,
       } as Brief);
+      setSavedSnapshotId(id);
       show(p);
       select("Overview");
       go("Strategy report");
@@ -748,20 +752,22 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
                   Edit assumptions
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || !!savedSnapshotId}
                   onClick={() =>
                     run(async () => {
-                      await post("saved-plans", payload(plan));
+                      const saved = await post<{id:string;plan:Report}>("saved-plans", payload(plan));
+                      setSavedSnapshotId(saved.id);
+                      show(saved.plan);
                       say("Snapshot saved. Find it in Saved plans.");
                     })
                   }
                 >
                   <Check />
-                  Save plan
+                  {savedSnapshotId ? "Snapshot saved" : "Save plan"}
                 </button>
                 <button
                   disabled={busy}
-                  onClick={() => run(() => downloadPlan(payload(plan)))}
+                  onClick={() => run(() => savedSnapshotId ? downloadSaved(savedSnapshotId) : downloadPlan(payload(plan)))}
                 >
                   <FileText />
                   Export PDF

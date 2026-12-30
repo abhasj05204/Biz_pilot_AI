@@ -27,7 +27,9 @@ test('local founder report fits mobile, recalculates and saves without a provide
     await expect(page.getByRole('table',{name:'Monthly financial projection'})).toContainText('30,000');
     expect(await page.evaluate(()=>document.body.scrollWidth)).toBe(360);
     const pdf=page.waitForEvent('download');
+    const exportRequest=page.waitForRequest(r=>r.url().endsWith('/saved-plans/'+id+'/pdf')&&r.method()==='GET');
     await click('Export PDF');
+    await exportRequest;
     expect((await pdf).suggestedFilename()).toBe('bizpilot-plan.pdf');
   }finally{await request.delete('/api/v1/saved-plans/'+id)}
 });

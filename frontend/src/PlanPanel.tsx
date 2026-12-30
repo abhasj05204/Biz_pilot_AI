@@ -1,7 +1,7 @@
 import BrandedLoader from './BrandedLoader';
 import StrategyDecisions, {type Profile} from './StrategyDecisions';
 import { useState } from 'react';
-import { post, downloadPlan, type PlanRequest, type Plan, type AnalysisRequest, type Grounded, type StrategyRequest, type FinanceRequest } from './api';
+import { post, downloadPlan, downloadSaved, type PlanRequest, type Plan, type AnalysisRequest, type Grounded, type StrategyRequest, type FinanceRequest } from './api';
 type Props={profile:Profile;analysis:{request:AnalysisRequest;grounded:Grounded}|null;strategy:StrategyRequest|null;finance:FinanceRequest|null;advanced:Record<string,unknown>|null;market:Record<string,unknown>|null};
 export default function PlanPanel({profile,analysis,strategy,finance,advanced,market}:Props){
  const [title,setTitle]=useState(''),[currency,setCurrency]=useState('INR'),[busy,setBusy]=useState(false),[error,setError]=useState(''),[preview,setPreview]=useState<{key:string;plan:Plan}|null>(null),[saved,setSaved]=useState<{key:string;id:string}|null>(null);
@@ -15,6 +15,7 @@ export default function PlanPanel({profile,analysis,strategy,finance,advanced,ma
   try{
    if(action==='preview')setPreview({key,plan:await post<Plan>('plans',payload)});
    else if(action==='save'){const result=await post<{id:string;plan:Plan}>('saved-plans',payload);setSaved({key,id:result.id});setPreview({key,plan:result.plan});}
+   else if(savedId)await downloadSaved(savedId);
    else await downloadPlan(payload);
   }catch(e){setError(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}
  }

@@ -73,6 +73,26 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  await page.getByRole('button',{name:'Open snapshot 1',exact:true}).click();
  await expect(page.getByText('Closing cash: 70000.00',{exact:true})).toBeVisible();
  const pdf=page.waitForEvent('download');await page.getByRole('button',{name:'Download PDF 1',exact:true}).click();expect((await pdf).suggestedFilename()).toBe('bizpilot-plan.pdf');
+ await page.getByLabel('Report type').selectOption('financial');
+ await page.getByRole('button',{name:'Preview report',exact:true}).click();
+ const preview=page.getByRole('article',{name:'Canonical report preview'});
+ await expect(preview).toBeVisible();
+ await expect(preview.getByRole('heading',{name:'Financial feasibility report',exact:true})).toBeVisible();
+ await expect(preview.getByRole('table',{name:'12-month operating projection (INR)'})).toContainText('70000.00');
+ const customPdf=page.waitForEvent('download');await page.getByRole('button',{name:'Download report PDF',exact:true}).click();
+ expect((await customPdf).suggestedFilename()).toBe('bizpilot-plan.pdf');
+ await page.getByLabel('Include charts').uncheck();
+ await expect(preview).toHaveCount(0);
+
+ // The global Reports workspace must expose the same immutable snapshot.
+ await page.locator('.sidenav').getByRole('button',{name:'Reports',exact:true}).click();
+ const selector=page.getByLabel('Saved report snapshot');
+ await expect(selector.locator('option').filter({hasText:title})).toHaveCount(1);
+ await selector.selectOption(await selector.locator('option').filter({hasText:title}).getAttribute('value')||'');
+ await page.getByLabel('Report type').selectOption('financial');
+ await page.getByRole('button',{name:'Preview report',exact:true}).click();
+ await expect(preview.getByRole('table',{name:'12-month operating projection (INR)'})).toContainText('70000.00');
+ await page.screenshot({path:evidence+'/f09-report-preview.png'});
  await page.locator('.sidenav').getByRole('button',{name:'Overview',exact:true}).click();
  await expect(page.getByLabel('Overview project')).toBeVisible();
  await expect(page.getByText('Calculated from confirmed inputs in '+title+'.',{exact:false})).toBeVisible();
