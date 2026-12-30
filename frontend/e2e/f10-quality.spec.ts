@@ -44,16 +44,16 @@ test('F10 every workspace destination mounts and fits desktop/mobile in both the
      await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
      await page.setViewportSize({width:1440,height:900});
      await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(1440);
-     if(['advisor','finance','market','reports'].includes(route)){
+     if(['advisor','projects','finance','market','reports'].includes(route)){
        await page.screenshot({path:`${evidence}/${route}-${theme}-1440.png`});
-       if(['advisor','reports'].includes(route)){
+       if(['advisor','projects','reports'].includes(route)){
          const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
          scans.push({route,theme,violations:result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
        }
      }
      await page.setViewportSize({width:390,height:844});
      await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
-     if(['advisor','reports'].includes(route))await page.screenshot({path:`${evidence}/${route}-${theme}-390.png`});
+     if(['advisor','projects','reports'].includes(route))await page.screenshot({path:`${evidence}/${route}-${theme}-390.png`});
    }
  }
  await info.attach('f10-axe',{body:JSON.stringify(scans,null,2),contentType:'application/json'});
