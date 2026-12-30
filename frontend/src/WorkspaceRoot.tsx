@@ -9,6 +9,8 @@ import { lazy,Suspense,useEffect,useState } from 'react';
 import {EvidenceTool} from './GuardedTools';
 import MarketExplorer from './MarketExplorer';
 import BrandedLoader from './BrandedLoader';
+import GlassIcon, {type GlassTone} from './GlassIcon';
+import {Sparkles,MessageCircle,ChartNoAxesCombined,Globe2,Target,BriefcaseBusiness,Calculator,FileText,BookOpen,Compass,SlidersHorizontal,type LucideIcon} from 'lucide-react';
 const ProjectAdvisor=lazy(()=>import('./ProjectAdvisor'));
 import AccountGate from './AccountGate';
 import AnalysisPanel from './AnalysisPanel';
@@ -19,13 +21,15 @@ import PlanPanel from './PlanPanel';
 import ReportStudio from './ReportStudio';
 import type { AnalysisRequest, Grounded, StrategyRequest, FinanceRequest } from './api';
 export default function WorkspaceRoot(){return <AccountGate><Studio manual={(entry,revision)=><Workspace entry={entry} revision={revision}/>}/></AccountGate>;}
+const pageIcons:Record<string,[LucideIcon,GlassTone]>={questions:[Sparkles,'glacier'],project:[MessageCircle,'glacier'],analysis:[Compass,'cobalt'],strategy:[BriefcaseBusiness,'violet'],decisions:[Target,'violet'],quick:[Calculator,'mint'],finance:[SlidersHorizontal,'amber'],advanced:[ChartNoAxesCombined,'mint'],market:[Globe2,'cobalt'],plan:[FileText,'violet'],history:[BookOpen,'glacier']};
 function Workspace({entry,revision}:{entry:string;revision:number}){
  const [profile,setProfile]=useState(emptyProfile),[context,setContext]=useState({idea:'',geography:'',constraints:''});
  const [tab,setTab]=useState(entry);
  useEffect(()=>setTab(entry),[entry,revision]);
  const [analysis,setAnalysis]=useState<{request:AnalysisRequest;grounded:Grounded}|null>(null),[strategy,setStrategy]=useState<StrategyRequest|null>(null),[finance,setFinance]=useState<FinanceRequest|null>(null);
  const [advanced,setAdvanced]=useState<AdvancedSelection|null>(null),[markets,setMarkets]=useState<Record<string,unknown>|null>(null);
- return <main><header><p className="eyebrow">BIZPILOT AI · V1</p><h1>{({questions:'Ask BizPilot',quick:'Financial calculators',finance:'Scenario analysis',advanced:'Financial intelligence',market:'Market intelligence',decisions:'Business strategy',strategy:'Business models',plan:'Report studio',history:'Saved plans',analysis:'Manual analysis'} as Record<string,string>)[tab]||'Business strategy workspace'}</h1><p>Explore your idea, compare business models and test financial assumptions.</p></header>
+ const [PageIcon,tone]=pageIcons[tab]??[Compass,"cobalt"];
+ return <main><header className="workspace-page-heading"><GlassIcon icon={PageIcon} tone={tone}/><div><p className="eyebrow">BIZPILOT AI · V1</p><h1>{({questions:'Ask BizPilot',quick:'Financial calculators',finance:'Scenario analysis',advanced:'Financial intelligence',market:'Market intelligence',decisions:'Business strategy',strategy:'Business models',plan:'Report studio',history:'Saved plans',analysis:'Manual analysis'} as Record<string,string>)[tab]||'Business strategy workspace'}</h1><p>Explore your idea, compare business models and test financial assumptions.</p></div></header>
  <nav aria-label="Workspace sections">{[['questions','Ask BizPilot'],['project','Persistent advisor'],['analysis','AI analysis'],['strategy','Business models'],['decisions','Strategy brief'],['quick','Calculators'],['finance','Financial planner'],['advanced','Advanced finance'],['market','Market research'],['plan','Business plan'],['history','Saved plans']].map(([k,label])=><button type="button" key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{label}</button>)}</nav>
  <div hidden={tab!=='questions'}><QuestionRouter onStrategy={question=>{setProfile({...profile,question});setTab('decisions');}} onAdvanced={()=>setTab('advanced')}/></div>
  {tab==='project'&&<Suspense fallback={<BrandedLoader label="Opening projects"/>}><ProjectAdvisor/></Suspense>}

@@ -4,7 +4,7 @@ import re
 # These are proposed experiments. The founder can correct the segment in the brief.
 PLAYBOOKS = [
     ('meal|tiffin|lunch|food|bakery|cafe', 'regular lunch buyers', 'predictable pickup and fresh portions',
-     'office and campus groups', 'Run a preorder window on a single route and weigh unsold portions'),
+     'office and campus groups', 'Run a preorder window on a single route, weigh unsold portions and track paid repeat orders'),
     ('saas|software|app|platform|automation|dashboard', 'teams doing the task manually',
      'less repetitive work', 'workflow demos', 'Replace one spreadsheet task and observe unaided repeat use'),
     ('fashion|clothing|store|shop|retail|commerce', 'buyers already shopping this category',

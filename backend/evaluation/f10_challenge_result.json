@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "fixture_sha256": "c6073b93f2249d133a1119544d4ffceb7df2c19a45849df0c7728033c38f38f9",
+  "scope": "Offline guarded backend; synthetic market snapshot; no model/provider calls",
+  "synthetic_snapshot_rows": 3,
+  "total_cases": 32,
+  "passed": 29,
+  "failed": 3,
+  "pass_rate": 90.62,
+  "categories": {
+    "business_models": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 3.47
+    },
+    "financial_intelligence": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 100.0,
+      "median_ms": 0.58
+    },
+    "critical_safeguards": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 0.45
+    },
+    "market_research": {
+      "passed": 5,
+      "total": 6,
+      "pass_rate": 83.33,
+      "median_ms": 0.47
+    },
+    "english_hinglish": {
+      "passed": 6,
+      "total": 8,
+      "pass_rate": 75.0,
+      "median_ms": 2.86
+    },
+    "multi_turn": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 5.27
+    }
+  },
+  "kinds": {
+    "model": {
+      "passed": 4,
+      "total": 4
+    },
+    "quick_finance": {
+      "passed": 6,
+      "total": 6
+    },
+    "invalid": {
+      "passed": 4,
+      "total": 4
+    },
+    "fact": {
+      "passed": 2,
+      "total": 2
+    },
+    "abstain": {
+      "passed": 3,
+      "total": 4
+    },
+    "language": {
+      "passed": 6,
+      "total": 8
+    },
+    "revision": {
+      "passed": 2,
+      "total": 2
+    },
+    "market_revision": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "latency": {
+    "median_ms": 2.86,
+    "p95_ms": 10.86,
+    "max_ms": 14.96
+  },
+  "failures": [
+    {
+      "id": "CH-20",
+      "category": "market_research",
+      "kind": "abstain",
+      "question": "Show last quarter's sales of music shops in Jaipur",
+      "error": "AssertionError: Unsupported fact did not abstain"
+    },
+    {
+      "id": "CH-21",
+      "category": "english_hinglish",
+      "kind": "language",
+      "question": "How should an independent design firm win new customers?",
+      "error": "AssertionError: Expected single intent: expected ['gtm'], got ['general']"
+    },
+    {
+      "id": "CH-23",
+      "category": "english_hinglish",
+      "kind": "language",
+      "question": "Business ko kaise aage badhaun?",
+      "error": "AssertionError: Expected single intent: expected ['growth'], got ['general']"
+    }
+  ]
+}

@@ -123,6 +123,7 @@ def model_options(flags, idea):
         (r"licen[sc]", "Licensing"), (r"usage.based|metered|per.api", "Usage-based"),
         (r"sponsor|advertis|publisher|newsletter", "Advertising"), (r"freemium", "Freemium"),
         (r"bundle|hybrid monetization", "Hybrid"), (r"wholesale", "Wholesale"),
+        (r"\b(?:agenc(?:y|ies)|consulting|freelanc(?:e|er)|services?|audits?|maintenance|repair|courier|logistics)\b", "Service fee"),
     ]
     matches = [name for pattern,name in explicit if re.search(pattern, idea, re.I)]
     if flags.delivery == "physical":

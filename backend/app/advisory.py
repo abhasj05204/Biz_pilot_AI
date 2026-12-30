@@ -59,7 +59,7 @@ class Choice(BaseModel):
 
 
 def topic_for(intent, query):
-    if intent == "strategy" and re.search(r"pric(?:e|ing)|monetiz|daam", query, re.I):
+    if intent == "strategy" and re.search(r"pric(?:e|ing)|monetiz|daam|kimat|keemat", query, re.I):
         return "pricing"
     return intent
 

@@ -71,6 +71,16 @@ def test_readiness_waits_for_account_schema(monkeypatch):
             assert client.get('/ready').status_code == 503
             with engine.begin() as connection:
                 connection.execute(text('ALTER TABLE conversation_projects ADD COLUMN state TEXT'))
+            # F10 introduces additional account-security tables and email verification.
+            assert client.get('/ready').status_code == 503
+            with engine.begin() as connection:
+                connection.execute(text('ALTER TABLE user_accounts ADD COLUMN email_verified_at TEXT'))
+                connection.execute(text('ALTER TABLE user_accounts ADD COLUMN display_name TEXT'))
+                for table in ('oauth_identities','oauth_attempts','oauth_handoffs','account_actions'):
+                    connection.execute(text(f'CREATE TABLE {table} (id INTEGER PRIMARY KEY)'))
+            assert client.get('/ready').status_code == 503
+            with engine.begin() as connection:
+                connection.execute(text('CREATE TABLE email_outbox (id INTEGER PRIMARY KEY)'))
             assert client.get('/ready').status_code == 200
     finally:
         engine.dispose()
