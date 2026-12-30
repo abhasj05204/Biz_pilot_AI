@@ -2,6 +2,7 @@ import StrategyDecisions, { ProfileFields, emptyProfile } from "./StrategyDecisi
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle, useTheme } from "./Theme";
 import BrandedLoader from "./BrandedLoader";
+import GlassIcon, {type GlassTone} from "./GlassIcon";
 import { ChartNoAxesCombined, Target, Settings2, PanelLeftClose, PanelLeftOpen, Menu } from "lucide-react";
 const Overview = lazy(()=>import("./Overview"));
 import {
@@ -266,10 +267,10 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
     });
   }
   const nav = [
-    ["Overview",LayoutGrid],["Project advisor",Sparkles],["My projects",FolderOpen],
-    ["Financial intelligence",ChartNoAxesCombined],["Market intelligence",Globe2],["Business strategy",Target],
-    ["Scenario analysis",SlidersHorizontal],["New analysis",Plus],["Saved plans",BookOpen],["Reports",FileText],
-    ["Manual tools",Workflow],["Guarded tools",Compass],["Settings",Settings2],["Guide",BookOpen],
+    ["Overview",LayoutGrid,"cobalt"],["Project advisor",Sparkles,"glacier"],["My projects",FolderOpen,"violet"],
+    ["Financial intelligence",ChartNoAxesCombined,"mint"],["Market intelligence",Globe2,"cobalt"],["Business strategy",Target,"violet"],
+    ["Scenario analysis",SlidersHorizontal,"amber"],["New analysis",Plus,"glacier"],["Saved plans",BookOpen,"cobalt"],["Reports",FileText,"violet"],
+    ["Manual tools",Workflow,"mint"],["Guarded tools",Compass,"glacier"],["Settings",Settings2,"cobalt"],["Guide",BookOpen,"glacier"],
   ] as const;
   return (
     <div className={"studio" + (dark ? " night" : "")+(collapsed?" collapsed":"")}>
@@ -278,7 +279,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
         <a className="bp-wordmark studio-brand" href="/">BizPilot<span> AI</span></a>
         <button type="button" className="collapse-sidebar" aria-label={collapsed?"Expand sidebar":"Collapse sidebar"} onClick={()=>collapse(!collapsed)}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}</button>
         <div className="sidenav" role="group" aria-label="Workspace navigation">
-          {nav.map(([label, Icon]) => (
+          {nav.map(([label, Icon, tone]) => (
             <button
               key={label}
               disabled={busy}
@@ -287,7 +288,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
               aria-current={page === label ? "page" : undefined}
               onClick={() => go(label)}
             >
-              <Icon />
+              <GlassIcon icon={Icon} tone={tone as GlassTone} small/>
               <span>{label}</span>
             </button>
           ))}
@@ -297,7 +298,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
               aria-current={page === "Strategy report" ? "page" : undefined}
               onClick={() => go("Strategy report")}
             >
-              <FileText />
+              <GlassIcon icon={FileText} tone="violet" small/>
               <span>Strategy report</span>
             </button>
           )}
@@ -589,6 +590,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
                   ) => (
                     <button
                       key={title}
+                      data-glass-pop
                       disabled={busy}
                       onClick={() => {
                         edit({
@@ -606,9 +608,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
                         document.querySelector("textarea")?.focus();
                       }}
                     >
-                      <span className={"tile t" + i}>
-                        <Icon />
-                      </span>
+                      <GlassIcon icon={Icon} tone={(["amber","violet","mint"] as const)[i]??"cobalt"}/>
                       <ArrowUpRight />
                       <strong>{title}</strong>
                       <small>{tag}</small>

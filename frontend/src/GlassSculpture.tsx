@@ -22,7 +22,7 @@ function ribbonGeometry(){
  for(let j=1;j<sides-1;j++){indices.push(0,j,j+1);const end=segments*sides;indices.push(end,end+j+1,end+j);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
-export default function GlassSculpture(){
+export default function GlassSculpture({variant="hero"}:{variant?:"hero"|"workspace"}){
  const mount=useRef<HTMLDivElement>(null);const [status,setStatus]=useState<'loading'|'live'|'fallback'>('loading');const {dark}=useTheme();
  useEffect(()=>{
   const element=mount.current;if(!element)return;const host:HTMLDivElement=element;
@@ -41,7 +41,7 @@ export default function GlassSculpture(){
    cleanup=stop;
    try{
     renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.transmissionResolutionScale=.5;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=dark?1.05:1.0;renderer.setClearColor(0x000000,0);const gl=renderer.getContext(),info=gl.getExtension("WEBGL_debug_renderer_info");software=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)).toLowerCase().includes("swiftshader"):false;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.transmissionResolutionScale=variant==="workspace"?.35:.5;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=dark?1.05:1.0;renderer.setClearColor(0x000000,0);const gl=renderer.getContext(),info=gl.getExtension("WEBGL_debug_renderer_info");software=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)).toLowerCase().includes("swiftshader"):false;
     renderer.domElement.setAttribute('aria-hidden','true');host.append(renderer.domElement);renderer.domElement.addEventListener('webglcontextlost',lost);
     room=new RoomEnvironment();pmrem=new THREE.PMREMGenerator(renderer);environment=pmrem.fromScene(room,.03);scene.environment=environment.texture;scene.environmentIntensity=1.0;
     const camera=new THREE.PerspectiveCamera(35,1,.1,50);camera.position.set(0,0,8.9);
@@ -49,21 +49,29 @@ export default function GlassSculpture(){
     const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(22,15),new THREE.ShaderMaterial({uniforms:{deep:{value:new THREE.Color(dark?0x091a3b:0xd3e6f9)},cobalt:{value:new THREE.Color(dark?0x245cd0:0xa6c9ff)}},vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 deep;uniform vec3 cobalt;varying vec2 vUv;void main(){float glow=exp(-7.*length((vUv-vec2(.42,.56))*vec2(1.,1.4)));gl_FragColor=vec4(mix(deep,cobalt,glow*.85),1.); #include <colorspace_fragment>
 }`.replace(' #include','\n#include')}));backdrop.position.z=-3.5;scene.add(backdrop);
     const group=new THREE.Group();scene.add(group);group.rotation.set(-.17,-.38,-.23);
-    const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.12,72,48),new THREE.MeshPhysicalMaterial({color:dark?0x0a31e9:0x245eff,metalness:.82,roughness:.075,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.82}));sphere.position.y=.08;group.add(sphere);
-    const ribbon=new THREE.Mesh(ribbonGeometry(),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.035,transmission:1,thickness:.22,ior:1.46,dispersion:.18,clearcoat:1,clearcoatRoughness:.04,attenuationColor:new THREE.Color(0xb2dfff),attenuationDistance:2,side:THREE.FrontSide,envMapIntensity:.95}));group.add(ribbon);
+    const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.12,72,48),new THREE.MeshPhysicalMaterial({color:dark?0x123cfa:0x246bff,metalness:.82,roughness:.075,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.82}));sphere.position.y=.08;group.add(sphere);
+    const ribbon=new THREE.Mesh(ribbonGeometry(),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.035,transmission:1,thickness:.32,ior:1.46,dispersion:.20,clearcoat:1,clearcoatRoughness:.04,attenuationColor:new THREE.Color(0xb2dfff),attenuationDistance:2,side:THREE.FrontSide,envMapIntensity:.95}));group.add(ribbon);
+    // Floating crystal fragments are fully shaded transmissive meshes, not CSS sprites.
+    const orbit=new THREE.Group();group.add(orbit);
+    const crystalMaterial=new THREE.MeshPhysicalMaterial({color:dark?0xc6ebff:0xf3fbff,roughness:.075,transmission:.96,thickness:.4,ior:1.47,metalness:0,clearcoat:1,dispersion:.16,attenuationColor:new THREE.Color(0x98ceff),attenuationDistance:1.5});
+    [[-2.25,1.4,-.35,.34],[2.08,1.3,.45,.24],[2.35,-1.22,-.2,.33],[-1.9,-1.6,.32,.17]].forEach(([x,y,z,scale],i)=>{
+     const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(scale,0),crystalMaterial);crystal.position.set(x,y,z);crystal.rotation.set(.35+i,.5+i*.8,.17+i*.2);crystal.scale.y=1.65;orbit.add(crystal);
+    });
+    if(variant==='workspace'){group.scale.setScalar(.83);group.rotation.z=-.45;}
+
     const key=new THREE.DirectionalLight(0xc8f0ff,2.2);key.position.set(-4,6,5);scene.add(key);
     const blue=new THREE.PointLight(0x4a6cff,14,20,2);blue.position.set(4,-2,2);scene.add(blue);
     const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(3,4,-6);scene.add(rim);
-    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h||!renderer)return;renderer.setPixelRatio(Math.min(devicePixelRatio,1.25,Math.sqrt(520000/(w*h))));renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1?11:8.9;camera.updateProjectionMatrix();dirty=true;};
+    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h||!renderer)return;renderer.setPixelRatio(Math.min(devicePixelRatio,1.25,Math.sqrt(520000/(w*h))));renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1?11:variant==="workspace"?8.6:8.9;camera.updateProjectionMatrix();dirty=true;};
     observer=new ResizeObserver(resize);observer.observe(host);resize();
     visibleObserver=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;});visibleObserver.observe(host);
     host.addEventListener('pointermove',pointer);host.addEventListener('pointerleave',reset);document.addEventListener('visibilitychange',visibility);
     renderer.render(scene,camera);dirty=false;setStatus('live');
-    const tick=(now:number)=>{if(disposed||!renderer)return;frame=requestAnimationFrame(tick);if(!visible||document.hidden||now-last<(software?180:40)||(software&&!dirty))return;last=now;if(software){group.rotation.y=-.38+pointerX*.6;group.rotation.x=-.17+pointerY*.35;dirty=false;renderer.render(scene,camera);return;}group.rotation.y+=((-.38+pointerX*.6+Math.sin(now*.0005)*.13)-group.rotation.y)*.045;group.rotation.x+=((-.17+pointerY*.35)-group.rotation.x)*.05;group.position.y=Math.sin(now*.001)*.08;renderer.render(scene,camera);};frame=requestAnimationFrame(tick);
+    const tick=(now:number)=>{if(disposed||!renderer)return;frame=requestAnimationFrame(tick);if(!visible||document.hidden||now-last<(software?180:40)||(software&&!dirty))return;last=now;if(software){group.rotation.y=-.38+pointerX*.6;group.rotation.x=-.17+pointerY*.35;dirty=false;renderer.render(scene,camera);return;}group.rotation.y+=((-.38+pointerX*.6+Math.sin(now*.0005)*.13)-group.rotation.y)*.045;group.rotation.x+=((-.17+pointerY*.35)-group.rotation.x)*.05;group.position.y=Math.sin(now*.001)*.08;orbit.rotation.y=Math.sin(now*.00045)*.14;renderer.render(scene,camera);};frame=requestAnimationFrame(tick);
    }catch{stop();setStatus('fallback');}
   }
   init();reduced.addEventListener('change',init);mobile.addEventListener('change',init);
   return()=>{disposed=true;cleanup();reduced.removeEventListener('change',init);mobile.removeEventListener('change',init);};
- },[dark]);
+ },[dark,variant]);
  return <div className="sculpture" data-renderer={status} aria-hidden="true"><div className="sculpture-fallback" hidden={status==='live'}><div className="fallback-orb"/><div className="fallback-ribbon r-one"/><div className="fallback-ribbon r-two"/><div className="fallback-ribbon r-three"/></div><div className="sculpture-canvas" ref={mount}/></div>;
 }

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { post, type FinanceRequest } from './api';
 import BrandedLoader from './BrandedLoader';
 import MarketFacts, {type HistoricalFact} from './MarketFacts';
+import ProjectionChart from './ProjectionChart';
 
 type Values = Record<string,string>;
 type Variant = {name:string; changes:Values; sensitivity:boolean};
@@ -24,7 +25,7 @@ function numeric(values:Values) {
 
 function Metrics({result,currency}:{result:Evaluation;currency:string}){
  const nonmoney=new Set(['contribution_margin_pct','gross_margin_pct','operating_margin_pct','net_margin_pct','margin_of_safety_pct','operating_roi_pct','constant_loss_runway_months','ltv_cac','acquisition_payback_months','monthly_churn_pct']);
- const max=Math.max(1,...result.projection.months.map(m=>Math.abs(Number(m.closing_cash))));
+ const months=result.projection.months,axis=months.map(m=>String(m.month));
  return <>
    <dl>{Object.entries(result.metrics).map(([k,v])=><div key={k}><dt>{title(k)}</dt><dd>{v===null?'Not applicable / insufficient inputs':nonmoney.has(k)?v:currency+' '+v}</dd></div>)}
    <div><dt>Break-even units</dt><dd>{result.break_even_units??'Unreachable'}</dd></div>
@@ -32,8 +33,8 @@ function Metrics({result,currency}:{result:Evaluation;currency:string}){
    <div><dt>First cash shortfall</dt><dd>{result.first_negative_cash_month===0?'At startup':result.first_negative_cash_month??'None'}</dd></div>
    <div><dt>Startup cost payback month</dt><dd>{result.startup_payback_month??'Not reached / not applicable'}</dd></div></dl>
    <h4>Financial risks</h4>{result.risks.length?<ul>{result.risks.map(r=><li key={r.code}>{r.message} {r.mitigation}</li>)}</ul>:<p>No configured risk flags triggered; this is not a guarantee.</p>}
-   <h4>Closing cash by month ({currency})</h4>
-   <div role="img" aria-label="Closing cash chart; numerical values are provided in the table below" style={{display:'flex',gap:3,height:120}}>{result.projection.months.map(m=><div key={m.month} title={m.month+': '+m.closing_cash} style={{flex:1,position:'relative'}}><div style={{position:'absolute',top:'50%',width:'100%',borderTop:'1px solid currentColor'}}/><div style={{position:'absolute',width:'100%',height:Math.abs(Number(m.closing_cash))/max*48+'%',background:Number(m.closing_cash)<0?'#dc2626':'#168067',...(Number(m.closing_cash)<0?{top:'50%'}:{bottom:'50%'})}}/></div>)}</div>
+   <ProjectionChart title="Closing cash by month" unit={currency} labels={axis} series={[{name:'Closing cash',values:months.map(m=>m.closing_cash)}]}/>
+   <ProjectionChart title="Revenue and operating cash flow" unit={currency} labels={axis} series={[{name:'Revenue',values:months.map(m=>m.revenue)},{name:'Operating cash flow',values:months.map(m=>m.operating_cash_flow)}]}/>
    <h4>Annual projection totals</h4><table><thead><tr><th>Year</th><th>Revenue</th><th>Operating cash flow</th><th>Closing cash</th></tr></thead><tbody>{result.annual.map(y=><tr key={y.year}><td>{y.year}</td><td>{y.revenue}</td><td>{y.operating_cash_flow}</td><td>{y.closing_cash}</td></tr>)}</tbody></table>
    <details><summary>Monthly projection table ({currency})</summary><div className="table-wrap"><table><thead><tr><th>Month</th><th>Units</th><th>Revenue</th><th>Operating cash flow</th><th>Closing cash</th></tr></thead><tbody>{result.projection.months.map(m=><tr key={m.month}><td>{m.month}</td><td>{m.units}</td><td>{m.revenue}</td><td>{m.operating_cash_flow}</td><td>{m.closing_cash}</td></tr>)}</tbody></table></div></details>
  </>;
@@ -99,7 +100,7 @@ function Market({onComplete}:{onComplete:(v:Record<string,unknown>|null)=>void})
  {items.length>1&&<button type="button" onClick={()=>{changed();setItems(old=>old.filter((_,j)=>j!==i))}}>Remove estimate</button>}</fieldset>)}
  <button type="button" disabled={items.length>=4} onClick={()=>{changed();setItems([...items,{method:'top_down',values:{}}])}}>Add comparison estimate</button>
  <label><input type="checkbox" checked={confirmed} onChange={e=>{setConfirmed(e.target.checked);if(!e.target.checked){setResult(undefined);onComplete(null);}}}/>I confirm all sizing assumptions.</label><button disabled={!confirmed||busy}>{busy?'Calculating…':'Calculate market estimates'}</button></fieldset></form>
- {busy&&<BrandedLoader kind="metal" label="Calculating confirmed inputs" compact/>}{error&&<p role="alert">{error}</p>}{result&&<div aria-live="polite">{result.results.map((r,i)=><article key={i}><h3>{r.name} · {r.geography}</h3>{Object.entries(r.estimates).map(([k,v])=><div key={k}><strong>{k.toUpperCase()}: {result.currency} {v}</strong><div style={{height:8,background:'#168067',width:Number(r.estimates.tam)>0?Number(v)/Number(r.estimates.tam)*100+'%':'0%'}}/></div>)}{r.evidence&&<MarketFacts facts={[r.evidence]}/>}</article>)}<ul>{result.limitations.map(x=><li key={x}>{x}</li>)}</ul></div>}
+ {busy&&<BrandedLoader kind="metal" label="Calculating confirmed inputs" compact/>}{error&&<p role="alert">{error}</p>}{result&&<div aria-live="polite">{result.results.map((r,i)=><article key={i} className="market-size-result glass-panel"><h3>{r.name} · {r.geography}</h3>{Object.entries(r.estimates).map(([k,v])=><div key={k} className="market-size-row"><strong>{k.toUpperCase()}: {result.currency} {v}</strong><div className="market-size-track" aria-hidden="true"><div style={{width:Number(r.estimates.tam)>0?Math.min(100,Math.max(0,Number(v)/Number(r.estimates.tam)*100))+'%':'0%'}}/></div></div>)}{r.evidence&&<MarketFacts facts={[r.evidence]}/>}</article>)}<ul>{result.limitations.map(x=><li key={x}>{x}</li>)}</ul></div>}
  </section>;
 }
 export default function AdvancedFinance({onFinance,onMarket,initialTab='finance'}:{onFinance:(v:AdvancedSelection|null)=>void;onMarket:(v:Record<string,unknown>|null)=>void;initialTab?:'finance'|'market'}){const [tab,setTab]=useState(initialTab);useEffect(()=>setTab(initialTab),[initialTab]);return <section><nav><button aria-pressed={tab==='finance'} onClick={()=>setTab('finance')}>Financial projections</button><button aria-pressed={tab==='market'} onClick={()=>setTab('market')}>Market sizing methods</button></nav><div hidden={tab!=='finance'}><Finance onComplete={onFinance}/></div><div hidden={tab!=='market'}><Market onComplete={onMarket}/></div></section>}
