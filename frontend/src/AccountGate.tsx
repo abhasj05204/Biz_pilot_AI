@@ -31,6 +31,25 @@ export default function AccountGate({children}:{children:ReactNode}){
  const [account,setAccount]=useState<string|null>(null),[accountInfo,setAccountInfo]=useState<AccountInfo|null>(null),[showSecurity,setShowSecurity]=useState(false),[linkPassword,setLinkPassword]=useState('');
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[retry,setRetry]=useState(0),[onboard,setOnboard]=useState(false),[registeredEmail,setRegisteredEmail]=useState<string|null>(null),[success,setSuccess]=useState('');
  const oauthStarted=useRef(false);
+ // A second email link in the same tab changes only the fragment. The
+ // router does not remount this component, so consume the new link here.
+ useEffect(()=>{
+  function handleAccountLink(){
+   const params=new URLSearchParams(location.hash.slice(1));
+   const kind=params.has('reset')?'reset':params.has('verify')?'verify':null;
+   if(!kind)return;
+   const token=params.get(kind);
+   const url=new URL(location.href);
+   url.hash='';
+   history.replaceState(history.state,'',url);
+   if(account||busy||!token)return;
+   actionToken.current=token;
+   setFormMode(kind);
+   setPassword('');setConfirmation('');setError('');setSuccess('');
+  }
+  window.addEventListener('hashchange',handleAccountLink);
+  return ()=>window.removeEventListener('hashchange',handleAccountLink);
+ },[account,busy]);
  const register=formMode==='register';
  useEffect(()=>{
   // Recovery credentials stay in memory; remove their fragment and OAuth status
