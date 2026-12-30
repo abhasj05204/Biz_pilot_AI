@@ -1,0 +1,20 @@
+{
+  "train": {
+    "break_even": 661,
+    "nonpositive_margin": 87,
+    "cash_flow": 700,
+    "unit_economics": 639
+  },
+  "validation": {
+    "unit_economics": 86,
+    "break_even": 83,
+    "nonpositive_margin": 8,
+    "cash_flow": 81
+  },
+  "test": {
+    "unit_economics": 103,
+    "cash_flow": 80,
+    "break_even": 67,
+    "nonpositive_margin": 12
+  }
+}

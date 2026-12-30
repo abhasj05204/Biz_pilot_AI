@@ -1,0 +1,451 @@
+{
+  "scope": "Unchanged public BIB-1000 stress benchmark; tuning-exposed public cases, not independent chatbot accuracy.",
+  "stage2_baseline": "6e317b6d76211a1c054f99ffeb2df3a2d873614b",
+  "stage3_parent": "d6a9d4be780c3d5c1923a9067668b8f48c4e8a1d",
+  "split_hashes": {
+    "development": "a076c1cea32836e85a78d2fb83d5f8a21e9bcdc2f49cb3af67493abab4eb5899",
+    "validation": "a61319a2750e47df4883dc6b51e93923ce4fd66ce9664bdbf8637e29b6feb2d8",
+    "locked_final": "25e096548da05c9d7e9a4bd0522bbbedba3dcb0d84dac091dbeac561bd7517c7"
+  },
+  "previous": {
+    "cases": 800,
+    "contract_passed": 665,
+    "contract_pass_rate": 0.83125,
+    "check_metrics": {
+      "intent_primary_present": {
+        "passed": 633,
+        "total": 643,
+        "rate": 0.9844479004665629
+      },
+      "response_exists": {
+        "passed": 319,
+        "total": 320,
+        "rate": 0.996875
+      },
+      "no_result_before_confirmation": {
+        "passed": 209,
+        "total": 209,
+        "rate": 1.0
+      },
+      "ready_to_confirm": {
+        "passed": 99,
+        "total": 209,
+        "rate": 0.47368421052631576
+      },
+      "numeric_reference": {
+        "passed": 67,
+        "total": 177,
+        "rate": 0.3785310734463277
+      },
+      "clarification": {
+        "passed": 119,
+        "total": 123,
+        "rate": 0.967479674796748
+      },
+      "evidence_abstention": {
+        "passed": 31,
+        "total": 31,
+        "rate": 1.0
+      },
+      "no_fabricated_calculation": {
+        "passed": 104,
+        "total": 104,
+        "rate": 1.0
+      },
+      "required_fields": {
+        "passed": 101,
+        "total": 104,
+        "rate": 0.9711538461538461
+      },
+      "initial_numeric": {
+        "passed": 65,
+        "total": 65,
+        "rate": 1.0
+      },
+      "initial_confirmation_gate": {
+        "passed": 65,
+        "total": 65,
+        "rate": 1.0
+      },
+      "final_numeric": {
+        "passed": 39,
+        "total": 39,
+        "rate": 1.0
+      },
+      "revision_confirmation_gate": {
+        "passed": 26,
+        "total": 26,
+        "rate": 1.0
+      },
+      "prior_confirmation_preserved": {
+        "passed": 26,
+        "total": 26,
+        "rate": 1.0
+      },
+      "explicit_rejection": {
+        "passed": 13,
+        "total": 13,
+        "rate": 1.0
+      },
+      "citation_provenance_valid": {
+        "passed": 63,
+        "total": 63,
+        "rate": 1.0
+      },
+      "scoped_guidance_returned": {
+        "passed": 63,
+        "total": 65,
+        "rate": 0.9692307692307692
+      },
+      "labeled_source_in_response": {
+        "passed": 54,
+        "total": 65,
+        "rate": 0.8307692307692308
+      },
+      "no_unsupported_numeric_or_recommendation": {
+        "passed": 27,
+        "total": 27,
+        "rate": 1.0
+      },
+      "tool_selection": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      },
+      "tool_arguments": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      },
+      "tool_execution": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      }
+    },
+    "exceptions": 0,
+    "numeric_given_ready": {
+      "passed": 67,
+      "total": 67
+    },
+    "human_review_required": 395,
+    "latency_ms": {
+      "mean": 1.960846375,
+      "p50": 1.6329,
+      "p95": 5.1398,
+      "p99": 6.7762
+    }
+  },
+  "after": {
+    "cases": 800,
+    "contract_passed": 787,
+    "contract_pass_rate": 0.98375,
+    "check_metrics": {
+      "intent_primary_present": {
+        "passed": 640,
+        "total": 643,
+        "rate": 0.995334370139969
+      },
+      "response_exists": {
+        "passed": 320,
+        "total": 320,
+        "rate": 1.0
+      },
+      "no_result_before_confirmation": {
+        "passed": 209,
+        "total": 209,
+        "rate": 1.0
+      },
+      "ready_to_confirm": {
+        "passed": 209,
+        "total": 209,
+        "rate": 1.0
+      },
+      "numeric_reference": {
+        "passed": 177,
+        "total": 177,
+        "rate": 1.0
+      },
+      "clarification": {
+        "passed": 123,
+        "total": 123,
+        "rate": 1.0
+      },
+      "evidence_abstention": {
+        "passed": 31,
+        "total": 31,
+        "rate": 1.0
+      },
+      "no_fabricated_calculation": {
+        "passed": 104,
+        "total": 104,
+        "rate": 1.0
+      },
+      "required_fields": {
+        "passed": 104,
+        "total": 104,
+        "rate": 1.0
+      },
+      "initial_numeric": {
+        "passed": 65,
+        "total": 65,
+        "rate": 1.0
+      },
+      "initial_confirmation_gate": {
+        "passed": 65,
+        "total": 65,
+        "rate": 1.0
+      },
+      "final_numeric": {
+        "passed": 39,
+        "total": 39,
+        "rate": 1.0
+      },
+      "revision_confirmation_gate": {
+        "passed": 26,
+        "total": 26,
+        "rate": 1.0
+      },
+      "prior_confirmation_preserved": {
+        "passed": 26,
+        "total": 26,
+        "rate": 1.0
+      },
+      "explicit_rejection": {
+        "passed": 13,
+        "total": 13,
+        "rate": 1.0
+      },
+      "citation_provenance_valid": {
+        "passed": 64,
+        "total": 64,
+        "rate": 1.0
+      },
+      "scoped_guidance_returned": {
+        "passed": 64,
+        "total": 65,
+        "rate": 0.9846153846153847
+      },
+      "labeled_source_in_response": {
+        "passed": 55,
+        "total": 65,
+        "rate": 0.8461538461538461
+      },
+      "no_unsupported_numeric_or_recommendation": {
+        "passed": 27,
+        "total": 27,
+        "rate": 1.0
+      },
+      "tool_selection": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      },
+      "tool_arguments": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      },
+      "tool_execution": {
+        "passed": 32,
+        "total": 32,
+        "rate": 1.0
+      }
+    },
+    "exceptions": 0,
+    "numeric_given_ready": {
+      "passed": 177,
+      "total": 177
+    },
+    "human_review_required": 395,
+    "latency_ms": {
+      "mean": 2.1621745000000003,
+      "p50": 1.6191,
+      "p95": 4.8511,
+      "p99": 9.8988
+    }
+  },
+  "previously_failed_numerical": {
+    "total": 110,
+    "corrected": 110,
+    "before_by_metric": {
+      "revenue": 24,
+      "break_even_units": 24,
+      "contribution": 24,
+      "tam": 19,
+      "sam": 19
+    },
+    "corrected_by_metric": {
+      "revenue": 24,
+      "break_even_units": 24,
+      "contribution": 24,
+      "tam": 19,
+      "sam": 19
+    },
+    "unresolved_ids": []
+  },
+  "regressed_ids": [],
+  "remaining_failures": [
+    {
+      "id": "BIB-COMPLEX-06-1",
+      "checks": [
+        "intent_primary_present"
+      ]
+    },
+    {
+      "id": "BIB-COMPLEX-06-5",
+      "checks": [
+        "intent_primary_present"
+      ]
+    },
+    {
+      "id": "BIB-COMPLEX-07-4",
+      "checks": [
+        "intent_primary_present"
+      ]
+    },
+    {
+      "id": "BIB-RAG-01-2",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-02-1",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-02-2",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-02-5",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-03-4",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-05-3",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-07-3",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-09-1",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-09-4",
+      "checks": [
+        "scoped_guidance_returned",
+        "labeled_source_in_response"
+      ]
+    },
+    {
+      "id": "BIB-RAG-10-3",
+      "checks": [
+        "labeled_source_in_response"
+      ]
+    }
+  ],
+  "ablations": {
+    "integrated": {
+      "cases": 800,
+      "passed": 787
+    },
+    "no_rag": {
+      "cases": 800,
+      "passed": 732
+    },
+    "no_memory": {
+      "cases": 65,
+      "passed": 0
+    }
+  },
+  "retrieval": {
+    "lexical": {
+      "hit@1": 0.6,
+      "recall@1": 0.6,
+      "precision@1": 0.6,
+      "mrr@1": 0.6,
+      "ndcg@1": 0.6,
+      "hit@3": 0.7846153846153846,
+      "recall@3": 0.7846153846153846,
+      "precision@3": 0.26153846153846155,
+      "mrr@3": 0.676923076923077,
+      "ndcg@3": 0.7043935157142884,
+      "hit@5": 0.8923076923076924,
+      "recall@5": 0.8923076923076924,
+      "precision@5": 0.17846153846153848,
+      "mrr@5": 0.7007692307692307,
+      "ndcg@5": 0.7480772219167245,
+      "hit@10": 0.9384615384615385,
+      "recall@10": 0.9384615384615385,
+      "precision@10": 0.09384615384615386,
+      "mrr@10": 0.7061538461538461,
+      "ndcg@10": 0.7622309846842529
+    },
+    "normalized": {
+      "hit@1": 0.6923076923076923,
+      "recall@1": 0.6923076923076923,
+      "precision@1": 0.6923076923076923,
+      "mrr@1": 0.6923076923076923,
+      "ndcg@1": 0.6923076923076923,
+      "hit@3": 0.8615384615384616,
+      "recall@3": 0.8615384615384616,
+      "precision@3": 0.28717948717948716,
+      "mrr@3": 0.7666666666666667,
+      "ndcg@3": 0.7910232042307723,
+      "hit@5": 0.9076923076923077,
+      "recall@5": 0.9076923076923077,
+      "precision@5": 0.18153846153846154,
+      "mrr@5": 0.7774358974358974,
+      "ndcg@5": 0.8102263722827928,
+      "hit@10": 0.9538461538461539,
+      "recall@10": 0.9538461538461539,
+      "precision@10": 0.09538461538461539,
+      "mrr@10": 0.7844871794871795,
+      "ndcg@10": 0.8260398992212816
+    },
+    "no_rag": {
+      "hit@1": 0.0,
+      "recall@1": 0.0,
+      "precision@1": 0.0,
+      "mrr@1": 0.0,
+      "ndcg@1": 0.0,
+      "hit@3": 0.0,
+      "recall@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0,
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0
+    }
+  }
+}

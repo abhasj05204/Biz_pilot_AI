@@ -1,7 +1,7 @@
 name: LLM scoring tests
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, "intelligence/stage2-bib1000"]
     paths:
       - 'llm/**'
       - '.github/workflows/llm-scoring.yml'

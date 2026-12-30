@@ -1,0 +1,121 @@
+{
+  "approval": "NO TRAINING; technical candidates, review and protected holdout acceptance pending",
+  "categories": {
+    "adversarial": 6,
+    "business_models": 4,
+    "conversation": 5,
+    "financial": 20,
+    "gtm": 4,
+    "language": 6,
+    "market_sizing": 6,
+    "rag": 5,
+    "reasoning": 7,
+    "strategy": 5,
+    "tool_calling": 7
+  },
+  "created_candidates": 75,
+  "difficulty": {
+    "intermediate": 75
+  },
+  "exact_cross_split_overlap": 0,
+  "files": {
+    "test_candidates.jsonl": {
+      "rows": 8,
+      "sha256": "36fe130266a7dd0efea419146f6ceb3dcd20ab0a32d161af4f7e0c91ea5c8e45"
+    },
+    "train_candidates.jsonl": {
+      "rows": 57,
+      "sha256": "f4b38bc5438689bd16155a60a9aea1dca017e4e9578a12a841963a0dad026ba9"
+    },
+    "validation_candidates.jsonl": {
+      "rows": 10,
+      "sha256": "52bb43477efc038b465cd266b82a07bb3b258e5ea0b1c719a05c551aec13b790"
+    }
+  },
+  "independent_review": "pending",
+  "industries": {
+    "agriculture": 5,
+    "education": 7,
+    "fintech": 3,
+    "food": 7,
+    "healthcare": 3,
+    "hospitality": 2,
+    "logistics": 7,
+    "manufacturing": 8,
+    "marketplace": 2,
+    "professional_services": 2,
+    "retail": 10,
+    "saas": 6,
+    "service": 5,
+    "software": 6,
+    "wholesale": 2
+  },
+  "kinds": {
+    "abstention": 8,
+    "advisory": 30,
+    "clarification": 1,
+    "conversation": 5,
+    "numeric": 27,
+    "tool": 4
+  },
+  "languages": {
+    "en": 66,
+    "hinglish": 9
+  },
+  "lexical_thresholds": {
+    "candidate_trigram_jaccard": 0.72,
+    "public_trigram_jaccard": 0.65
+  },
+  "machine_validated": 75,
+  "public_questions_screened": 1326,
+  "quarantined": 0,
+  "regions": {
+    "Australia": 2,
+    "Brazil": 1,
+    "Canada": 2,
+    "France": 2,
+    "Germany": 3,
+    "India": 38,
+    "Indonesia": 1,
+    "Ireland": 1,
+    "Italy": 1,
+    "Japan": 1,
+    "Kenya": 2,
+    "Mexico": 1,
+    "Philippines": 1,
+    "Poland": 1,
+    "Singapore": 2,
+    "South Africa": 1,
+    "Spain": 1,
+    "United Kingdom": 5,
+    "United States": 9
+  },
+  "seed": "bizpilot-stage3-20261231",
+  "semantic_screen": "not run by offline lexical gate; owner notebook optional embeddings",
+  "split_counts": {
+    "test": 8,
+    "train": 57,
+    "validation": 10
+  },
+  "target": {
+    "adversarial": 1000,
+    "business_models": 1500,
+    "conversation": 1500,
+    "financial": 3000,
+    "gtm": 1500,
+    "language": 1000,
+    "market_sizing": 2000,
+    "rag": 1500,
+    "reasoning": 2000,
+    "strategy": 3000,
+    "tool_calling": 2000
+  },
+  "target_total": 20000,
+  "training_approved": 0,
+  "version": "stage3-candidates-v1",
+  "word_count_proxy": {
+    "max": 104,
+    "median": 85,
+    "min": 65
+  }
+}

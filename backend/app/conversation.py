@@ -8,6 +8,7 @@ from .calculators import OperatingInputs, FinancialCall, MarketCall, calculate, 
 from .financial_analysis import AnalysisRequest, Assumptions as AdvancedAssumptions, MarketRequest, financial_analysis, market_analysis
 from .intent_routes import RoutedTask, RouteRequest, group, guidance_task
 from .intent_routing import clean, extract, FIELDS, COUNT, FOLLOW
+from .metric_calculations import requested_metrics, required_fields, validate_inputs, results, FINANCE, MARKET, REQUIRED
 from .market_data import parse_question
 from .intelligence import AnalysisInput
 from .strategy import StrategyInput
@@ -48,6 +49,7 @@ class Assumptions(Contract):
     pending: dict[str, str] = Field(default_factory=dict)
     issues: dict[str, str] = Field(default_factory=dict)
     require_cash: bool = False
+    metrics: list[Literal["revenue", "profit", "contribution", "break_even_units", "runway_months", "annual_revenue", "annual_profit", "contribution_margin_pct", "tam", "sam", "som"]] = Field(default_factory=list)
 
 
 class Answer(Contract):
@@ -91,49 +93,29 @@ def normalized(query):
 
 def quick_task(intent, a, currency, *, confirm=False):
     values = {**a.confirmed, **a.pending}
-    required = list(FIELDS[intent])
-    if intent == "financial" and not a.require_cash:
-        required.remove("cash")
-    issues = dict(a.issues)
+    required = required_fields(intent, a.metrics, a.require_cash)
+    parsed, invalid = validate_inputs(values)
+    issues = {**invalid, **a.issues}
     missing = [f for f in required if f not in values and f not in issues]
-    args = {k: int(Decimal(v)) if k in COUNT else v for k, v in values.items()}
-    parsed = None
-    try:
-        if intent == "financial":
-            # Reuse the existing core schema; cash is required only for runway.
-            if "cash" in args:
-                parsed = FinancialCall(tool="financial_metrics", arguments=args).arguments
-            else:
-                parsed = OperatingInputs(**args)
-        else:
-            parsed = MarketCall(tool="market_size", arguments=args)
-    except (ValidationError, ValueError) as exc:
-        if isinstance(exc, ValidationError):
-            for err in exc.errors(include_input=False):
-                if err["type"] != "missing":
-                    issues[str(err["loc"][-1])] = err["msg"]
-        else:
-            issues["inputs"] = "Check numerical values."
     details = dict(inputs=values, missing=missing, issues=issues, currency=currency)
-    if missing or issues or parsed is None:
+    if missing or issues:
         return RoutedTask(intent=intent, status="clarify", message="Provide or correct the listed inputs.", **details)
     if a.pending and not confirm:
         return RoutedTask(intent=intent, status="confirm", message="Review and confirm these assumptions before calculating.", **details)
     if confirm:
         a.confirmed = values
         a.pending = {}
-    if intent == "financial":
-        result = operating_values(parsed, getattr(parsed, "cash", None))
-    else:
-        result = calculate(parsed)
+    result = results(intent, a.metrics, parsed)
     return RoutedTask(intent=intent, status="calculated", message=(
-        "Hypothetical constant-demand calculation from confirmed inputs; not a demand forecast."
+        "Hypothetical operating calculation from confirmed inputs. Standard amounts are monthly; annual-prefixed metrics are yearly. Not a demand forecast."
         if intent == "financial" else "Annual market estimates from confirmed assumptions; not observed market statistics."),
         result=result, **details)
 
 
 def stage_values(a, source, intent, currency):
     values, currencies, issues = extract(source, intent)
+    if re.search(r"\b(?:add|include|assume|guess|invent|treat)\b.{0,80}\b(?:unknown|unconfirmed|unspecified|missing|unverified)\b", source):
+        issues["assumptions"] = "Supply explicit values for additional assumptions or reject the pending revision; unknown values cannot be confirmed."
     if intent == "financial" and re.search(r"\b(?:runway|cash burn|cash flow)\b", source):
         a.require_cash = True
     for k, v in values.items():
@@ -200,7 +182,7 @@ def confirmed_market_request(state):
     if state.advanced_market:
         return state.advanced_market
     a=state.market_size
-    if not a.confirmed or quick_task("market_size",a,state.project.currency).status!="calculated":
+    if not set(MARKET) <= a.confirmed.keys() or quick_task("market_size",a,state.project.currency).status!="calculated":
         return None
     if len(state.project.request.geography)>100:
         return None
@@ -235,7 +217,7 @@ def decisions(state, question, finance, market, quick):
     if p.strategy is None:
         return None
     legacy = None
-    if quick and finance is None:
+    if quick and finance is None and {"contribution","runway_months","revenue","profit","break_even_units","operating_margin_pct"} <= quick.keys():
         warnings = []
         if Decimal(quick["contribution"]) <= 0:
             warnings.append(dict(code="nonpositive_contribution",message="Nonpositive contribution from confirmed inputs.",mitigation="Repair price or variable costs before scaling."))
@@ -245,7 +227,7 @@ def decisions(state, question, finance, market, quick):
                    "contribution_per_unit":quick["contribution"], "break_even_units":quick["break_even_units"],
                    "operating_margin_pct":quick["operating_margin_pct"]}, warnings)
     profile = p.profile.model_copy(update={"question":question[:1500]})
-    return build_decisions(p.request, profile, p.strategy, finance, p.currency if (finance or quick) else None,
+    return build_decisions(p.request, profile, p.strategy, finance, p.currency if (finance or legacy) else None,
                            legacy=legacy, markets=market)
 
 
@@ -343,7 +325,12 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
                 answer.tasks.append(earlier_result(state,intent))
                 continue
             a = getattr(state, intent)
-            changes[intent] = stage_values(a, tasks[intent], intent, p.currency)
+            source = tasks[intent]
+            metrics = requested_metrics(intent, source)
+            # Field-only corrections preserve the active metric contract.
+            if intent in group(source):
+                a.metrics = metrics
+            changes[intent] = stage_values(a, source, intent, p.currency)
             answer.tasks.append(quick_task(intent, a, p.currency))
         if "financial_analysis" in tasks:
             answer.finance = advanced_result(state)
@@ -373,6 +360,8 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
             if payload.action == "reject":
                 a.pending.clear()
                 a.issues.clear()
+                # Retain only calculable metrics after rejecting pending values.
+                a.metrics = [m for m in a.metrics if set(REQUIRED[m]) <= a.confirmed.keys()]
                 answer.tasks.append(RoutedTask(intent=intent,status="clarify",message="Pending revisions rejected; previously confirmed inputs retained.",inputs=a.confirmed.copy()))
             else:
                 was_pending = bool(a.pending)

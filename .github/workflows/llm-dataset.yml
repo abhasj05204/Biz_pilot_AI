@@ -1,7 +1,7 @@
 name: LLM dataset validation
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, "intelligence/stage2-bib1000"]
     paths:
       - 'llm/**'
       - '.github/workflows/llm-dataset.yml'
@@ -18,6 +18,13 @@ jobs:
           python-version: '3.13'
       - run: python -m unittest discover -s llm -p test_finance_dataset.py
       - run: python llm/generate_finance_dataset.py finance-dataset
+      - run: python llm/stage3/quality.py --public backend/evaluation/bib1000/data --out stage3-candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-candidate-quality-manifest
+          path: |
+            stage3-candidates/manifest.json
+            stage3-candidates/quarantine.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-finance-instructions

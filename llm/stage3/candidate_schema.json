@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BizPilot Stage 3 candidate (not training-approved)",
+  "type": "object",
+  "required": ["id","family","source_group","category","industry","region","language","difficulty","kind","provenance","messages"],
+  "properties": {
+    "id": {"type":"string","minLength":1},
+    "family": {"type":"string","minLength":1},
+    "source_group":{"type":"string","minLength":1},
+    "category":{"enum":["strategy","financial","market_sizing","business_models","gtm","reasoning","tool_calling","conversation","rag","language","adversarial"]},
+    "industry":{"type":"string","minLength":1},
+    "region":{"type":"string","minLength":1},
+    "language":{"enum":["en","hinglish"]},
+    "difficulty":{"enum":["beginner","intermediate","advanced","expert"]},
+    "kind":{"enum":["numeric","tool","advisory","conversation","abstention","clarification"]},
+    "provenance":{"type":"object","required":["origin","license","evidence","review"],"properties":{
+      "origin":{"const":"original_synthetic"},
+      "license":{"const":"project_owned_original_candidate"},
+      "evidence":{"const":"user_supplied_hypothetical_only"},
+      "review":{"const":"independent_pending"}
+    },"additionalProperties":false},
+    "messages":{"type":"array","minItems":3,"maxItems":21,"items":{"type":"object","required":["role","content"],"properties":{"role":{"enum":["system","user","assistant"]},"content":{"type":"string","minLength":1}},"additionalProperties":false}},
+    "spec":{"type":"object"},
+    "split":{"enum":["train","validation","test"]},
+    "prompt_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "quality_status":{"const":"machine_validated_candidate_independent_review_pending"}
+  },
+  "additionalProperties":false,
+  "allOf":[{"if":{"properties":{"kind":{"enum":["numeric","tool"]}}},"then":{"required":["spec"]}}]
+}

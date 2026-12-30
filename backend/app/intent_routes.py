@@ -13,6 +13,7 @@ from .guidance_search import factual_request
 from .calculators import FinancialCall, MarketCall, calculate
 from .guarded_routes import EvidenceRequest, ScopedEvidenceResponse, evidence
 from .intent_routing import COUNT, FIELDS, FOLLOW, classify, clean, extract, sections
+from .metric_calculations import requested_metrics, required_fields, validate_inputs, results
 from .strategy import StrategyInput, recommend, Candidate
 
 router = APIRouter(prefix="/api/v1/guarded", tags=["guarded tools"])
@@ -91,19 +92,21 @@ def checked_inputs(intent, source, history):
         bare_money = set(values) - set(currencies) - COUNT - {"serviceable_pct", "capture_pct"}
         if bare_money:
             issues["currency"] = "specify the same currency for each monetary input"
-    schema = FinancialCall if intent == "financial" else MarketCall
-    args = {field: int(value) if field in COUNT else value for field, value in values.items()}
-    missing = [field for field in FIELDS[intent] if field not in values and field not in issues]
-    tool = "financial_metrics" if intent == "financial" else "market_size"
-    try:
-        call = schema(tool=tool, arguments=args)
-    except ValidationError as exc:
-        call = None
-        for error in exc.errors(include_input=False):
-            if error["type"] != "missing":
-                field = str(error["loc"][-1])
-                issues.setdefault(field, error["msg"])
-    return call, dict(
+    # Keep the historic stateless full-financial/profit contract (including
+    # cash). Explicit other metric requests need only their own inputs.
+    metrics = []
+    for turn in [*applicable_history(history, intent), source]:
+        if intent in group(turn):
+            metrics = requested_metrics(intent, turn)
+    if metrics == ["profit"]:
+        metrics = []
+    parsed, invalid = validate_inputs(values)
+    issues.update(invalid)
+    if re.search(r"\b(?:add|include|assume|guess|invent|treat)\b.{0,80}\b(?:unknown|unconfirmed|unspecified|missing|unverified)\b", source):
+        issues["assumptions"] = "Specify the additional assumptions; no unknown values are inferred."
+    missing = [field for field in required_fields(intent, metrics, legacy_cash=True)
+               if field not in values and field not in issues]
+    return (metrics, parsed), dict(
         inputs={field: format(value, "f") for field, value in values.items()},
         missing=missing,
         issues=issues,
@@ -112,15 +115,17 @@ def checked_inputs(intent, source, history):
 
 
 def calculator_task(intent, source, payload):
-    call, details = checked_inputs(intent, source, payload.history)
-    if call is None or details["issues"]:
+    (metrics, parsed), details = checked_inputs(intent, source, payload.history)
+    if details["missing"] or details["issues"]:
         return RoutedTask(intent=intent, status="clarify",
                           message="Provide or correct the listed inputs.", **details)
     if not payload.confirmed:
         return RoutedTask(intent=intent, status="confirm",
                           message="Confirm these inputs before calculating.", **details)
-    return RoutedTask(intent=intent, status="calculated", message="Calculated from confirmed inputs.",
-                      result=calculate(call), **details)
+    return RoutedTask(intent=intent, status="calculated", message=(
+        "Operating metrics from confirmed inputs; standard amounts monthly, annual-prefixed metrics yearly." if intent == "financial" else
+        "Annual market estimates from confirmed assumptions, not observed statistics."),
+        result=results(intent, metrics, parsed, include_margin=False), **details)
 
 
 def guidance_task(intent, source, payload, request):

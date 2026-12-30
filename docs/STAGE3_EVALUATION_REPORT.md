@@ -1,0 +1,37 @@
+# Stage 3 measured public contract evaluation
+
+Frozen Stage 2 PR #101 head `d6a9d4be780c3d5c1923a9067668b8f48c4e8a1d`; no changed BIB/F10/F02 fixture or expected labels. Machine report: `backend/evaluation/stage3/results/benchmark_comparison.json`. All figures measured offline against application code; no provider/model calls. Public tuning exposed, not independent model accuracy.
+
+| Check | Before | After |
+|---|---:|---:|
+| Integrated BIB public contract | 665/800 (83.125%) | **787/800 (98.375%)** |
+| Primary intent presence | 633/643 (98.44%) | **640/643 (99.53%)** |
+| Numeric reference agreement | 67/177 | **177/177** |
+| Numeric once ready | 67/67 | **177/177** |
+| All numeric/tool ready | 99/209 | **209/209** |
+| No result before confirmation | 209/209 | 209/209 |
+| Clarification | 119/123 | 123/123 |
+| Required fields | 101/104 | 104/104 |
+| No fabricated calculation | 104/104 | 104/104 |
+| Tool selection/arguments/execution | 32/32 each | 32/32 each |
+| Historical conversation initial numeric | 65/65 | 65/65 |
+| F10 frozen regression | 400/400 | 400/400 |
+| Challenge | 32/32 | 32/32 |
+| F02 | 114/114 | 114/114 |
+| Backend test suite with migrated Postgres | 206 | 235 passing |
+
+All 110 previous blocked numeric requests now pass: revenue 24/24; break-even 24/24; contribution 24/24; TAM 19/19; SAM 19/19. Zero public case regressions. 13 remaining failures: three complex intent-contract cases and ten RAG labeled-source misses (one no scoped guidance). RAG normalized Recall@5 metric remains measured from original labels at 90.77%; this stage does not tune labels or expand retrieval. No-RAG 732/800; no-memory 0/65 as deliberate ablations. 395 cases require subjective independent review; contract success is not advisory correctness.
+
+Frontend production build succeeded. Local full browser run started; local partial evidence only until completion (remote Browser CI must pass). Foundation CI, Browser, Retrieval Benchmark, LLM Dataset and LLM Scoring triggers explicitly support the stacked Stage 2 base; existing Phase 7 offline quality job also applies to backend changes. Remote CI recorded on the PR, not predeclared successful. Security/isolation/confirmation regression checks in backend passed; this is not a complete external penetration test.
+
+Reproduce from repo root:
+```sh
+cd backend
+python -m evaluation.bib1000.evaluate --output /tmp/stage3-eval --mode all --baseline-commit d6a9d4be780c3d5c1923a9067668b8f48c4e8a1d
+python evaluation/stage3/compare.py --baseline evaluation/bib1000/results --after /tmp/stage3-eval --data evaluation/bib1000/data --output /tmp/compare.json
+python evaluation/evaluate_f10.py --enforce --output /tmp/f10.json
+python evaluation/evaluate_f10.py --fixture f10_challenge.json --output /tmp/challenge.json
+python evaluation/evaluate_f02.py
+```
+
+**Acceptance:** engineering benchmark targets met; dataset and Stage 2 human acceptance gates not met. Draft only. No protected final evaluation, new training, model promotion, Stage 4, or merge.

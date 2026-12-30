@@ -11,5 +11,8 @@
 - F09 professional reporting: [architecture and verification ledger](F09.md). Seven report types, canonical preview and PDF, immutable snapshots, reviewed synthetic PDFs and authenticated workflow. Merged in PR #95; post-merge Foundation CI passed.
 - F10 product refinement, auth, intelligence and data review: see [F10 workstreams and acceptance gate](F10.md). Implementation validation and GitHub delivery are tracked on the PR. Live third-party account/email services are not verified without operator configuration; the production gate remains closed. F11 and F12 remain pending. Nine of twelve phases (75% by equal phase count, not code effort or chatbot accuracy) are verified as of F09. Do not count F10 as unconditionally complete until remaining acceptance gates are resolved.
 
-- Intelligence Stage 1: [audit and owner receipt](STAGE1_INTELLIGENCE_AUDIT.md), PR #100 merged, post-merge Foundation CI passed; inventory scope closed, semantic overlap not yet established.
-- Intelligence Stage 2: [BIB-1000 candidate baseline](STAGE2_BIB1000.md) implemented; 665/800 guarded contract passes, candidate holdout separated, raw GPU model comparison, human review and semantic/diversity validation pending. No training or promotion yet. This is independent of F11/F12 product-release gates.
+## Intelligence improvement stages (separate from the F-series)
+
+- Stage 1 audit verified in PR #100 (develop `6e317b6d76211a1c054f99ffeb2df3a2d873614b`).
+- Stage 2 PR #101 remains open; frozen public benchmark and machine closeout complete, independent acceptance pending. See [closeout](STAGE2_CLOSEOUT.md).
+- Stage 3 separate stacked draft: [engineering](STAGE3_DATASET_ENGINEERING.md), [audit](STAGE3_DATASET_AUDIT.md), [evaluation](STAGE3_EVALUATION_REPORT.md). Public contract 787/800, numerical reference 177/177, all 110 previously blocked numeric cases corrected; old 400/32/114 unchanged regressions pass. 75 original machine-validated candidate examples, zero training-approved; actual private Drive audit and independent acceptance remain open. No merge, no V4 training, no Stage 4.
