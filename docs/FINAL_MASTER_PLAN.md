@@ -13,7 +13,7 @@ The three-day target is a tested, demo-ready MVP. Public deployment depends on F
 | [F07](F07.md) | Connect tools, evidence, strategy, saved plans and follow-ups. Verify context and changed assumptions. |
 | F08 | Build the complete premium BizPilot website and workspace. Verify public pages, auth, onboarding, assistant, research, finance, strategy, saved projects, report preview and settings. Review desktop and mobile layouts, real interactions and all loading, empty and error states. |
 | [F09](F09.md) | Professional canonical reporting, seven report types, PDF/preview parity, snapshot security, visual and regression verification. |
-| F10 | Run automated and browser tests, review real business scenarios and fix release-blocking regressions. |
+| [F10](F10.md) | Product-wide premium 3D/glass polish, account security/OAuth/mail, frozen AI benchmark, data audit, browser/regression/security/performance verification. External live account providers require configuration and verification. |
 | F11 | Verify deployment, isolation, backups and rollback. Deliver the local Docker demo if a public release is blocked. |
 | F12 | Finish setup, architecture, API, evaluation and demo handover. |
 

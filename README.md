@@ -80,3 +80,7 @@ The public homepage and workspace use Glacier & Cobalt liquid-glass styling, a r
 ## Professional business reports (F09)
 
 Save a confirmed plan in **Project advisor** or the existing plan tool. Open **Reports**, select a saved snapshot, choose one of seven report types, configure sections/charts/monthly tables, and preview before downloading. Reports use the original saved calculation results, currency, assumptions and evidence, with no extra AI calls. Existing snapshots and the legacy PDF export remain supported. The report ID lets the UI verify that the export corresponds to the preview. See [F09 report architecture, API options, sample generation and limitations](docs/F09.md).
+
+## F10 product refinement and account security
+
+The Glacier/Cobalt design now extends liquid-glass depth, dimensional icons and consistent controls across the workspace. See [F10](docs/F10.md) for the acceptance ledger and actual synthetic benchmark results. Registration still requires explicit sign-in. Password visibility, optional verification/recovery email and Google/Apple sign-in are implemented; third-party controls are disabled unless configured. Apply migration 0005 automatically using `docker compose up --build -d`; retain your existing PostgreSQL volume and credentials. Follow [account setup](docs/F10_AUTHENTICATION.md) to configure OAuth origin, provider secrets and encrypted SMTP outbox privately. No live third-party service is claimed verified without credentials. Production deployment remains blocked; do not start public service in development mode.
