@@ -197,6 +197,10 @@ def compose_report(plan: BusinessPlan, options: ReportOptions | None = None, *, 
     if brief:
         for e in brief.guidance: sources.append(block('Methodology: '+e.title,e.source_id,e.excerpt,url=e.url))
     if not plan.grounded.evidence: sources.append(block('Evidence unavailable','No source excerpts were attached to this plan.'))
+    # Preserve the basis of the mandatory numerical summary even if users hide finance.
+    if 'finance' not in selected:
+        sources.append(pairs(f'Projection inputs ({c}; monthly growth is a fraction)',plan.financial_inputs.model_dump()))
+        if ab: sources.append(pairs(f'Advanced base assumptions ({c})',ab['base']['assumptions']))
     if ab: sources.append(block('Financial methodology',*ab.get('limitations',[])))
     if plan.market_estimates_result: sources.append(block('Market methodology',*plan.market_estimates_result.get('limitations',[])))
     add('sources','Sources, assumptions and methodology',sources,mandatory=True)

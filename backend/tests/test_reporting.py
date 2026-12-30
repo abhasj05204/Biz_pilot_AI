@@ -83,6 +83,8 @@ def test_report_type_and_options(kind):
     doc=compose_report(p,ReportOptions(report_type=kind,charts=False,detailed_tables=False))
     assert doc.title==TITLES[kind]
     assert doc.sections[-1].key=='sources'
+    if 'finance' not in [s.key for s in doc.sections]:
+        assert any(b.title.startswith('Projection inputs') for b in doc.sections[-1].blocks)
     assert not any(b.chart for s in doc.sections for b in s.blocks)
     assert not any(b.headers and b.headers[0]=='Month' for s in doc.sections for b in s.blocks)
     _,text=read_pdf(render_report(doc))
