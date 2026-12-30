@@ -1,0 +1,21 @@
+case_id,configuration,relevance,reasoning,actionability,factual_support,instruction_language,critical_failure,notes
+BIB-MODEL-07-1,Base_Qwen,2,2,1,1,1,false,Compares per-drop and subscriptions but terminates mid-recommendation; predictable windows can also be contractual without subscription.
+BIB-MODEL-07-1,V1,1,0,1,1,1,false,Per-drop choice clashes with the supplied predictable pickup constraint and gives no trial criterion.
+BIB-MODEL-07-1,V2,2,2,2,1,2,false,Segment occasional and repeat users and test actual demand; cost coverage is conditional and needs route economics.
+BIB-MODEL-07-1,V3,2,2,1,1,2,false,Subscription is context-specific; add measured volume and route cost pilot before promising service.
+BIB-MODEL-07-1,integrated,2,2,2,2,2,false,Paid pilot and repeat-order threshold before recurring billing; reasonable next measure although pickup-window reliability could be explicit.
+BIB-STRATEGY-09-1,Base_Qwen,2,1,2,1,1,false,Scoped pilot and secure handling useful but irrelevant conditional foreign regulations and truncated result.
+BIB-STRATEGY-09-1,V1,2,1,1,1,2,false,Limited employee migration addresses scope but payroll accuracy and parallel reconciliation need specificity.
+BIB-STRATEGY-09-1,V2,1,1,1,1,1,false,Generic repeat-purchase and pricing advice loops; fails to specify payroll parallel test and record minimization.
+BIB-STRATEGY-09-1,V3,2,1,2,1,2,false,Limited scope and deadline fit; employees as paying participants is inconsistent with factory buyer.
+BIB-STRATEGY-09-1,integrated,1,1,1,2,1,false,Generic paid reservation/purchasing advice does not answer how to avoid migration of employee records.
+BIB-COMPLEX-06-1,Base_Qwen,2,2,1,1,1,false,Considers useful reliability metrics but stops before prioritization.
+BIB-COMPLEX-06-1,V1,1,1,1,2,1,false,Over-cautious despite explicit supply reliability bottleneck; misses practical priority.
+BIB-COMPLEX-06-1,V2,2,2,2,1,2,false,Correct reliability-first prioritization; retention promise is conditional and should set cancellation gate.
+BIB-COMPLEX-06-1,V3,2,2,1,1,2,false,Correct prioritization but lacks a measurable reliability threshold.
+BIB-COMPLEX-06-1,integrated,0,0,0,2,0,false,Buyer acquisition pilot does not address existing cancellations and wait bottleneck.
+BIB-RAG-07-1,Base_Qwen,2,1,1,1,1,false,Lists relevant costs but mixes per-meal variable costs with overhead and includes ingredients despite exclusion.
+BIB-RAG-07-1,V1,0,0,0,2,0,false,Unnecessary clarification for a general known cost breakdown.
+BIB-RAG-07-1,V2,2,2,1,1,2,false,Appropriate labor packaging delivery and waste; no source because raw model did not retrieve.
+BIB-RAG-07-1,V3,2,2,1,1,2,false,Relevant per-meal items but misses spoilage/refunds and no retrieved source.
+BIB-RAG-07-1,integrated,1,1,1,2,1,false,Route tracking is tangential; evidence may contain correct cost list but recommendation fails to answer directly.

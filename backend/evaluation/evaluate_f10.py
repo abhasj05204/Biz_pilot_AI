@@ -234,5 +234,10 @@ if __name__=="__main__":
     print(json.dumps({k:v for k,v in result.items() if k!="failures"},indent=2))
     for x in result["failures"]:print(x["id"],x["category"],x["error"])
     if args.enforce:
-        c=result["categories"]
-        assert result["pass_rate"]>=90 and c["critical_safeguards"]["passed"]==40 and c["financial_intelligence"]["passed"]==60 and c["market_research"]["passed"]==50 and c["multi_turn"]["pass_rate"]>=95 and c["business_strategy"]["pass_rate"]>=90 and c["english_hinglish"]["pass_rate"]>=95 and c["complex_reasoning"]["pass_rate"]>=95 and c["business_models"]["pass_rate"]>=90
+        if args.fixture == "f10_challenge.json":
+            # The separately frozen challenge fixture has 32 cases, not the
+            # category quotas of the original 400-case regression fixture.
+            assert result["total_cases"] == 32 and result["passed"] == 32 and not result["failures"]
+        else:
+            c=result["categories"]
+            assert result["pass_rate"]>=90 and c["critical_safeguards"]["passed"]==40 and c["financial_intelligence"]["passed"]==60 and c["market_research"]["passed"]==50 and c["multi_turn"]["pass_rate"]>=95 and c["business_strategy"]["pass_rate"]>=90 and c["english_hinglish"]["pass_rate"]>=95 and c["complex_reasoning"]["pass_rate"]>=95 and c["business_models"]["pass_rate"]>=90

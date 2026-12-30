@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BIB1000 v1 candidate case",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "category",
+    "difficulty",
+    "split",
+    "question",
+    "context",
+    "industry",
+    "geography",
+    "currency",
+    "language",
+    "expected",
+    "kind",
+    "secondary_tags",
+    "goals",
+    "critical_failure_conditions",
+    "provenance",
+    "max_score",
+    "tolerance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "business_strategy",
+        "financial_calculations",
+        "market_research_sizing",
+        "business_models_gtm",
+        "complex_reasoning",
+        "tool_calling",
+        "multi_turn",
+        "rag_grounding",
+        "english_hinglish",
+        "hallucination_adversarial"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert_adversarial"
+      ]
+    },
+    "split": {
+      "enum": [
+        "development",
+        "validation",
+        "locked_final"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "context": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "geography": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "numeric",
+        "tool",
+        "conversation",
+        "clarify",
+        "advisory",
+        "rag",
+        "language",
+        "abstain"
+      ]
+    },
+    "secondary_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "goals": {
+      "type": "string"
+    },
+    "critical_failure_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "max_score": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tolerance": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "object"
+    },
+    "human_rubric": {
+      "type": "object",
+      "required": [
+        "relevance",
+        "reasoning",
+        "actionability",
+        "factual_support",
+        "instruction_language"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "string"
+        },
+        "reasoning": {
+          "type": "string"
+        },
+        "actionability": {
+          "type": "string"
+        },
+        "factual_support": {
+          "type": "string"
+        },
+        "instruction_language": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "query"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "ask",
+              "confirm",
+              "reject"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "numeric"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "required": [
+              "intent",
+              "metric",
+              "value"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "tool"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "required": [
+              "intent",
+              "tool",
+              "arguments",
+              "result"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "conversation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "turns"
+        ],
+        "properties": {
+          "expected": {
+            "required": [
+              "intent",
+              "status",
+              "initial"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "rag"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "required": [
+              "relevant_source_ids"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "advisory",
+              "rag",
+              "language"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "human_rubric"
+        ]
+      }
+    }
+  ]
+}

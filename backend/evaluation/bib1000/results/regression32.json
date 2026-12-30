@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "fixture_sha256": "c6073b93f2249d133a1119544d4ffceb7df2c19a45849df0c7728033c38f38f9",
+  "scope": "Offline guarded backend; synthetic market snapshot; no model/provider calls",
+  "synthetic_snapshot_rows": 3,
+  "total_cases": 32,
+  "passed": 32,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "categories": {
+    "business_models": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 4.89
+    },
+    "financial_intelligence": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 100.0,
+      "median_ms": 0.73
+    },
+    "critical_safeguards": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 0.82
+    },
+    "market_research": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 100.0,
+      "median_ms": 0.23
+    },
+    "english_hinglish": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 100.0,
+      "median_ms": 3.38
+    },
+    "multi_turn": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate": 100.0,
+      "median_ms": 6.01
+    }
+  },
+  "kinds": {
+    "model": {
+      "passed": 4,
+      "total": 4
+    },
+    "quick_finance": {
+      "passed": 6,
+      "total": 6
+    },
+    "invalid": {
+      "passed": 4,
+      "total": 4
+    },
+    "fact": {
+      "passed": 2,
+      "total": 2
+    },
+    "abstain": {
+      "passed": 4,
+      "total": 4
+    },
+    "language": {
+      "passed": 8,
+      "total": 8
+    },
+    "revision": {
+      "passed": 2,
+      "total": 2
+    },
+    "market_revision": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "latency": {
+    "median_ms": 2.28,
+    "p95_ms": 14.82,
+    "max_ms": 21.3
+  },
+  "failures": []
+}

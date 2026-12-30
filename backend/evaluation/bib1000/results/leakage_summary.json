@@ -1,0 +1,134 @@
+{
+  "cases": 1000,
+  "historical_sources": [
+    {
+      "name": "f02_cases.json",
+      "sha256": "62cf0cd65a7b254a8b6ff176956115a0490e90e4f326290240ed1954c0002cb6",
+      "recognized_user_questions": 114
+    },
+    {
+      "name": "f04_guidance.json",
+      "sha256": "4774c95d0abbf98ca7afc267c2211e40597732feaa9b8be660fc8fcaf4fe9f3b",
+      "recognized_user_questions": 36
+    },
+    {
+      "name": "f06_cases.json",
+      "sha256": "200051392db04983ce2d048b5e4869e521723f94df9ce408ab7e97cb66236b57",
+      "recognized_user_questions": 0
+    },
+    {
+      "name": "f07_cases.json",
+      "sha256": "0354936e3aa60007adb83a5ad6cbba000dbb58065b3fe63dabd036957ae41e53",
+      "recognized_user_questions": 0
+    },
+    {
+      "name": "f10_cases.json",
+      "sha256": "8e021e2d03e6fe6c346099c986c4fe57b3ca8e86ff102e64f244041bf2e46b3b",
+      "recognized_user_questions": 380
+    },
+    {
+      "name": "f10_challenge.json",
+      "sha256": "c6073b93f2249d133a1119544d4ffceb7df2c19a45849df0c7728033c38f38f9",
+      "recognized_user_questions": 32
+    },
+    {
+      "name": "F03_d8c6b7142f1de63c.json",
+      "sha256": "9babf0d2ca99cef37817705c0a6f20b33ec3be20c37cf260a0fc3eeb121032b3",
+      "recognized_user_questions": 55
+    },
+    {
+      "name": "final_inference_benchmark_fp16_v1.json",
+      "sha256": "7cfbf4f34fe769a08a559cfa1825bc27b604d78f2a757046d760b73b968f58d0",
+      "recognized_user_questions": 10
+    },
+    {
+      "name": "bizpilot_v3_regression_report.json",
+      "sha256": "649d2c2d9bb83050897ee2aba0b4287e87269a2451dc02f4cd1cdd8a0391177c",
+      "recognized_user_questions": 90
+    }
+  ],
+  "historical_recognized_questions": 717,
+  "historical_unique_normalized_questions": 592,
+  "contextual_exact_duplicate_count": 0,
+  "question_exact_duplicate_count": 0,
+  "cross_split_exact_question_pairs": {},
+  "historical_exact_question_overlap_cases": 0,
+  "lexical_near_duplicates": {
+    "method": "Entity/number-masked character 3-5 gram TF-IDF cosine (lexical template similarity, NOT semantic embeddings)",
+    "threshold": 0.82,
+    "cross_split_flagged_pairs": {
+      "development__validation": 1724,
+      "development__locked_final": 1712,
+      "locked_final__validation": 556
+    },
+    "cross_split_flagged_cases": 450,
+    "historical_overlap_flagged_cases": 24,
+    "public_examples": [
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-04-1",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-11-1",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-12-1",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-16-1",
+        "score": 0.9938
+      },
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-26-1",
+        "score": 0.9951
+      },
+      {
+        "left_id": "BIB-FINANCE-01-1",
+        "right_id": "BIB-FINANCE-27-1",
+        "score": 0.9951
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-04-2",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-11-2",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-12-2",
+        "score": 1.0
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-16-2",
+        "score": 0.9709
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-26-2",
+        "score": 0.977
+      },
+      {
+        "left_id": "BIB-FINANCE-01-2",
+        "right_id": "BIB-FINANCE-27-2",
+        "score": 0.977
+      }
+    ]
+  },
+  "semantic_embeddings": {
+    "status": "not executed here",
+    "reason": "No local embedding weights or sentence-transformers available. Optional owner-side notebook prepared. Exact/lexical checks do not establish paraphrase independence."
+  },
+  "private_data_limitation": "Owner Drive training rows inaccessible in repository environment; Stage 1 overlap evidence relates to old benchmarks, not BIB1000."
+}

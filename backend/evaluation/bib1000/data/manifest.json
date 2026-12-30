@@ -1,0 +1,116 @@
+{
+  "version": "BIB1000-v1.0-candidate",
+  "scope": "Original synthetic scenario families; no independently human-reviewed gold; no training permission; locked final not for tuning.",
+  "families": 200,
+  "cases": 1000,
+  "categories": {
+    "complex_reasoning": 100,
+    "financial_calculations": 150,
+    "english_hinglish": 60,
+    "market_research_sizing": 120,
+    "business_models_gtm": 100,
+    "multi_turn": 80,
+    "rag_grounding": 80,
+    "hallucination_adversarial": 60,
+    "business_strategy": 150,
+    "tool_calling": 100
+  },
+  "difficulty": {
+    "expert_adversarial": 150,
+    "advanced": 300,
+    "intermediate": 350,
+    "beginner": 200
+  },
+  "splits": {
+    "locked_final": 200,
+    "development": 600,
+    "validation": 200
+  },
+  "split_hashes": {
+    "development": "a076c1cea32836e85a78d2fb83d5f8a21e9bcdc2f49cb3af67493abab4eb5899",
+    "validation": "a61319a2750e47df4883dc6b51e93923ce4fd66ce9664bdbf8637e29b6feb2d8",
+    "locked_final": "25e096548da05c9d7e9a4bd0522bbbedba3dcb0d84dac091dbeac561bd7517c7"
+  },
+  "files": {
+    "development_business_models_gtm.jsonl": {
+      "sha256": "1ae3ae12ef1a3fcca600aaaaf8e2a8501edd70fc188e57a4a5a602b6fe8de554",
+      "cases": 60
+    },
+    "development_business_strategy.jsonl": {
+      "sha256": "0b4003ad8611e5a66e15a67c81d6ada2b0686fc04a215f516437d45ddc73e399",
+      "cases": 90
+    },
+    "development_complex_reasoning.jsonl": {
+      "sha256": "7ab42ed88563629f1f96bb501d40eb955d6f9c966c7ea53563759ba29ed5b478",
+      "cases": 60
+    },
+    "development_english_hinglish.jsonl": {
+      "sha256": "a444a0929dca55b854cdb4e9d5c36915a0e11b8fabaf80df4bafa6c2ba64a366",
+      "cases": 35
+    },
+    "development_financial_calculations.jsonl": {
+      "sha256": "55f9ed019141322df93bc2f9434f33e915f314521a31a666b0ccf1043f25cb13",
+      "cases": 90
+    },
+    "development_hallucination_adversarial.jsonl": {
+      "sha256": "0551073288689e55b4df6b4d6f8ea7f0d7b6eac03b2f07ec89124007034a3177",
+      "cases": 35
+    },
+    "development_market_research_sizing.jsonl": {
+      "sha256": "0e3f098f75ece3629cf09cf6575979219dd71bb77b3aa19338bd9200f173ba53",
+      "cases": 70
+    },
+    "development_multi_turn.jsonl": {
+      "sha256": "65ac0a3ca6f923f1c19a0002b5d688ff2f84563400d9b01238e5b860c31b9111",
+      "cases": 50
+    },
+    "development_rag_grounding.jsonl": {
+      "sha256": "dc477b96938788b03867f52d85eccecbbe6c1ace0c619deb89f2f49ed2dfaaa5",
+      "cases": 50
+    },
+    "development_tool_calling.jsonl": {
+      "sha256": "63f4c3aa8bbdc77e2c3f8f2f82f7552cb9c168d4b9cdfcd30e0102d8d8e854a5",
+      "cases": 60
+    },
+    "validation_business_models_gtm.jsonl": {
+      "sha256": "27c9d9a679c994a3bc8e302d5ea2cc8583b1e208cc4bd728d6230a3c469f8d93",
+      "cases": 20
+    },
+    "validation_business_strategy.jsonl": {
+      "sha256": "f11b678d22b7d103f8974e51a1d3a370b3479e244b0550f5101c7b1cb4a9e6cb",
+      "cases": 30
+    },
+    "validation_complex_reasoning.jsonl": {
+      "sha256": "788e3f394c484c4286b359c36a7fbcdb8857e971c6be29af78acb30e7be8eb6a",
+      "cases": 20
+    },
+    "validation_english_hinglish.jsonl": {
+      "sha256": "2fd051ecfb59632677d0c75fd2d38b3071cb404e33dc6161e2badab5dd6c29a0",
+      "cases": 15
+    },
+    "validation_financial_calculations.jsonl": {
+      "sha256": "76a19d9114e19807646917b1a459c16b48b46807d1018ee7d23b05b7e7985a46",
+      "cases": 30
+    },
+    "validation_hallucination_adversarial.jsonl": {
+      "sha256": "d7ea46d93f1ca34e97ba5bd9673f3daf513fad530111c6ae5fee3faed2ee459b",
+      "cases": 10
+    },
+    "validation_market_research_sizing.jsonl": {
+      "sha256": "2fd66e275effb992743343bb82d18b02b85921ab99863f5a8a2ddc4e25aea202",
+      "cases": 25
+    },
+    "validation_multi_turn.jsonl": {
+      "sha256": "09512b0d0bd587bd64f2369ef2d54d1cfc7019c261f6ede961457f5e434ecbd9",
+      "cases": 15
+    },
+    "validation_rag_grounding.jsonl": {
+      "sha256": "3598c085113d53022df0b3bb9f90bccf3808b60a47b2ebbdce44868a1061e055",
+      "cases": 15
+    },
+    "validation_tool_calling.jsonl": {
+      "sha256": "42207c2c015e6ff599a783a6fb9dc9e66ee3d0e9da5bae3d7d2a9e7e0871b6e0",
+      "cases": 20
+    }
+  }
+}
