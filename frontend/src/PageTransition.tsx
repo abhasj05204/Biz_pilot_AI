@@ -17,6 +17,7 @@ function TransitionLayer({transition,finish}:{transition:Transition;finish:(id:n
   // Let the overlay paint before starting the dwell clock. Wait for the
   // actual letter animations as well, so busy rendering cannot cut them short.
   let active=true,timer=0;
+  const safety=window.setTimeout(()=>{if(active)setLeaving(true);},transition.duration+1000);
   const frame=requestAnimationFrame(()=>{
    const letters=Array.from(layer.current?.querySelectorAll('.bp-loader-word span')||[]);
    const animations=letters.flatMap(letter=>letter.getAnimations());
@@ -25,7 +26,7 @@ function TransitionLayer({transition,finish}:{transition:Transition;finish:(id:n
     if(active)setLeaving(true);
    });
   });
-  return ()=>{active=false;cancelAnimationFrame(frame);window.clearTimeout(timer);};
+  return ()=>{active=false;cancelAnimationFrame(frame);window.clearTimeout(timer);window.clearTimeout(safety);};
  },[transition]);
  useEffect(()=>{
   if(!leaving)return;

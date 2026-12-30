@@ -12,6 +12,7 @@
 }
 .bp-page-transition .bp-loader{padding:30px 16px;gap:20px}
 .bp-page-transition .bp-loader-word{font-size:clamp(29px,7vw,82px)}
+.bp-page-transition .bp-loader-glass .bp-loader-word{backdrop-filter:none;-webkit-backdrop-filter:none}
 .bp-page-transition .bp-loader-label{font-size:15px;letter-spacing:.04em}
 .bp-page-transition[data-page-transition=metal] .bp-transition-halo{background:radial-gradient(circle,#c9953930,transparent 66%);box-shadow:0 0 80px #c995391a,inset 0 0 48px #c9953920}
 .bp-page-transition-exit{animation:bp-transition-exit 180ms ease-in both;pointer-events:none}

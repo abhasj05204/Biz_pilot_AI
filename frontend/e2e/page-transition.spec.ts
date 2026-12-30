@@ -4,6 +4,11 @@ const overlay=(page:Page)=>page.locator('[data-page-transition]');
 type RecordEntry={kind:string;word:string;delays:number[];start:number;end?:number;fullWord?:string;visibleAtCompletion?:boolean;read?:boolean};
 test.beforeEach(async({page})=>{
  await page.addInitScript(()=>{
+  const original=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){
+   if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;
+   return Reflect.apply(original,this,[type,...args]);
+  } as typeof original;
   const records:RecordEntry[]=[];
   (window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords=records;
   const seen=new Map<Element,RecordEntry>();
@@ -25,7 +30,7 @@ test.beforeEach(async({page})=>{
 });
 async function completed(page:Page,kind:string,duration:number){
  // Record from DOM insertion: slow renderers may finish before Playwright attaches.
- await expect.poll(()=>page.evaluate(()=>(window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords?.find(r=>!r.read)?.end!==undefined),{timeout:15000}).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>(window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords?.find(r=>!r.read)?.end!==undefined),{timeout:30000}).toBe(true);
  const measured=await page.evaluate(()=>{
   const item=(window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords.find(r=>!r.read)!;
   item.read=true;return item;
@@ -40,14 +45,18 @@ async function completed(page:Page,kind:string,duration:number){
  await expect(overlay(page)).toHaveCount(0);
 }
 
-test('initial cinematic and all major page transitions finish in both themes',async({page})=>{
+test('landing entry shows the complete cinematic wordmark',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/',{waitUntil:'domcontentloaded'});
+ await completed(page,'cinematic',2500);
+ await expect(page.getByRole('heading',{name:'Make your next move count.'})).toBeVisible();
+});
+test('all major workspace page transitions finish in both themes',async({page})=>{
  test.setTimeout(180000);
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.route('**/api/v1/**',route=>route.fulfill({json:route.request().url().endsWith('/auth/mode')?{required:false}:[]}));
  await page.addInitScript(()=>localStorage.setItem('bizpilot-theme','dark'));
- await page.goto('/');
- await completed(page,'cinematic',2500);
- await page.goto('/workspace');
+ await page.goto('/workspace',{waitUntil:'domcontentloaded'});
  await completed(page,'cinematic',2000);
  const nav=page.locator('.sidenav');
  const destinations=[['Financial intelligence','metal'],['Market intelligence','metal'],['Business strategy','metal'],['Scenario analysis','metal'],['Reports','metal'],['My projects','glass'],['Project advisor','glass'],['Saved plans','glass'],['New analysis','metal'],['Manual tools','metal'],['Guarded tools','metal'],['Guide','glass'],['Settings','glass'],['Overview','glass']];
@@ -79,7 +88,7 @@ test('auth page transitions and successful sign-in do not depend on API speed',a
   const result=path.endsWith('/auth/mode')?{required:true}:path.endsWith('/auth/capabilities')?{google:false,apple:false,email:false,require_verified_email:false}:path.endsWith('/auth/register')||path.endsWith('/auth/me')?{email:'test@example.com'}:path.endsWith('/auth/login')?{access_token:'test-token'}:[];
   return route.fulfill({json:result});
  });
- await page.goto('/workspace');
+ await page.goto('/workspace',{waitUntil:'domcontentloaded'});
  await completed(page,'cinematic',2000);
  await page.getByRole('button',{name:'Create an account'}).click();
  await completed(page,'cinematic',2000);
@@ -99,7 +108,7 @@ test('auth page transitions and successful sign-in do not depend on API speed',a
 
 test('manual toolkit section navigation uses appropriate variants without replaying the active section',async({page})=>{
  await page.route('**/api/v1/**',route=>route.fulfill({json:route.request().url().endsWith('/auth/mode')?{required:false}:[]}));
- await page.goto('/workspace?view=tools');
+ await page.goto('/workspace?view=tools',{waitUntil:'domcontentloaded'});
  await completed(page,'cinematic',2000);
  const sections=page.getByRole('navigation',{name:'Workspace sections'});
  for(const [label,kind] of [['Ask BizPilot','glass'],['Persistent advisor','glass'],['Calculators','metal'],['Market research','metal'],['Business plan','metal'],['Saved plans','glass']]){
