@@ -3,6 +3,7 @@ import {ArrowLeft,ArrowRight,ShieldCheck,Eye,EyeOff,MailCheck,KeyRound,X} from '
 import {apiFetch,post,setSession} from './api';
 import {ThemeToggle} from './Theme';
 import BrandedLoader from './BrandedLoader';
+import {usePageTransition} from './PageTransition';
 import './accountSecurity.css';
 
 type Provider='google'|'apple';
@@ -23,6 +24,7 @@ function ProviderMark({provider}:{provider:Provider}){
 }
 
 export default function AccountGate({children}:{children:ReactNode}){
+ const transition=usePageTransition();
  const fragment=useRef(new URLSearchParams(location.hash.slice(1)));
  const actionToken=useRef(fragment.current.get('reset')||fragment.current.get('verify')||'');
  const oauthResult=useRef(new URLSearchParams(location.search).get('oauth'));
@@ -61,17 +63,18 @@ export default function AccountGate({children}:{children:ReactNode}){
  },[]);
  useEffect(()=>{let active=true;setError('');apiFetch('/api/v1/auth/mode').then(async r=>{if(!r.ok)throw Error('Cannot determine account mode');const data=await r.json();if(typeof data.required!=='boolean')throw Error('Invalid account mode');if(active)setMode(data.required);if(data.required){const c=await apiFetch('/api/v1/auth/capabilities');if(c.ok&&active)setCaps(await c.json());}}).catch(()=>{if(active&&mode===null)setError('Backend unavailable. Start the API and try again.');});return()=>{active=false;};},[retry]);
  function showAuthMode(next:FormMode){
+  if(next!==formMode&&(next==='login'||next==='register'))transition('cinematic',next==='login'?'Opening sign in':'Opening registration',2000);
   const url=new URL(location.href);
   if(next==='register')url.searchParams.set('register','1');else url.searchParams.delete('register');
   url.hash='';history.replaceState(history.state,'',url);
   setFormMode(next);
   setPassword('');setConfirmation('');setError('');setSuccess('');
  }
- function clear(){showAuthMode('login');setSession(null);setAccount(null);setAccountInfo(null);setOnboard(false);setRegisteredEmail(null);setShowSecurity(false);setLinkPassword('');actionToken.current='';}
+ function clear(){if(account)transition('cinematic','Opening sign in',2000);showAuthMode('login');setSession(null);setAccount(null);setAccountInfo(null);setOnboard(false);setRegisteredEmail(null);setShowSecurity(false);setLinkPassword('');actionToken.current='';}
  async function signIn(t:{access_token:string},newAccount=false){
   setSession(t.access_token,()=>{clear();setError('Session expired. Sign in again.');});
   const r=await apiFetch('/api/v1/auth/me');if(!r.ok)throw Error('Account verification failed');
-  const user=await r.json();setAccount(user.email);setAccountInfo(null);setOnboard(newAccount||registeredEmail===user.email);setRegisteredEmail(null);setPassword('');setSuccess('');
+  const user=await r.json();transition('cinematic','Opening your workspace',2000);setAccount(user.email);setAccountInfo(null);setOnboard(newAccount||registeredEmail===user.email);setRegisteredEmail(null);setPassword('');setSuccess('');
  }
  useEffect(()=>{
   if(mode!==true||oauthStarted.current||!oauthResult.current)return;
@@ -129,7 +132,7 @@ export default function AccountGate({children}:{children:ReactNode}){
  }
  if(mode===null)return <main className="entry-loading"><a className="bp-wordmark" href="/">BizPilot<span> AI</span></a>{error?<div className="glass-panel auth-error" role="alert"><h1>Workspace unavailable</h1><p>{error}</p><button type="button" onClick={()=>setRetry(r=>r+1)}>Retry connection</button><a href="/">Return to website</a></div>:<BrandedLoader kind="cinematic" label="Connecting to workspace"/>}</main>;
  if(!mode)return <>{children}</>;
- if(account&&onboard)return <main className="onboarding"><a className="bp-wordmark" href="/">BizPilot<span> AI</span></a><section className="glass-panel"><h1>Your co-pilot is ready.</h1><p>Start a project with your offer, customers and geography. Confirm only the assumptions you know, and save snapshots as you refine your plan.</p><button className="bp-cta" type="button" onClick={()=>setOnboard(false)}>Open workspace <ArrowRight/></button></section></main>;
+ if(account&&onboard)return <main className="onboarding"><a className="bp-wordmark" href="/">BizPilot<span> AI</span></a><section className="glass-panel"><h1>Your co-pilot is ready.</h1><p>Start a project with your offer, customers and geography. Confirm only the assumptions you know, and save snapshots as you refine your plan.</p><button className="bp-cta" type="button" onClick={()=>{transition('glass','Opening your workspace');setOnboard(false);}}>Open workspace <ArrowRight/></button></section></main>;
  if(account)return <><div className="account-bar"><span>Signed in as {account}</span><button type="button" onClick={()=>showSecurity?setShowSecurity(false):void openSecurity()} aria-expanded={showSecurity}><ShieldCheck size={15}/> Account security</button><button disabled={busy} onClick={async()=>{setBusy(true);let problem='';try{const r=await apiFetch('/api/v1/auth/logout',{method:'POST'});if(!r.ok)throw Error('Logout failed');}catch{problem='Local session cleared; server revocation could not be confirmed.';}finally{clear();setError(problem);setBusy(false);}}}>Log out</button></div>
  {showSecurity&&<section className="bp-account-security glass-panel" aria-label="Account security"><button className="bp-security-close" type="button" onClick={()=>{setShowSecurity(false);setLinkPassword('');}} aria-label="Close account security"><X size={18}/></button><h2>Account security</h2><p>{accountInfo?.email_verified?'Email verified':'Email not yet verified'}</p>
  {!accountInfo?.email_verified&&<button disabled={busy||!caps.email} onClick={async()=>{setBusy(true);try{setSuccess((await post<{message:string}>('auth/resend-verification',{email:account})).message);}catch(e){setError(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}}}>Resend verification</button>}

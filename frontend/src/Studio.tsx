@@ -2,6 +2,7 @@ import StrategyDecisions, { ProfileFields, emptyProfile } from "./StrategyDecisi
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle, useTheme } from "./Theme";
 import BrandedLoader from "./BrandedLoader";
+import {usePageTransition,workspaceLoader} from "./PageTransition";
 import GlassIcon, {type GlassTone} from "./GlassIcon";
 import { ChartNoAxesCombined, Target, Settings2, PanelLeftClose, PanelLeftOpen, Menu } from "lucide-react";
 const Overview = lazy(()=>import("./Overview"));
@@ -190,10 +191,12 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
     [query, search] = useState(""),
     [offset, move] = useState(0);
   const {dark,preference,setPreference}=useTheme();
-  useEffect(()=>{const listener=()=>{const next=fromLocation();setPage(next);if(toolEntries[next]){setManualEntry(toolEntries[next]);setEntryRevision(v=>v+1);}setMobileNav(false);};addEventListener("popstate",listener);return()=>removeEventListener("popstate",listener);},[]);
+  const transition=usePageTransition();
+  useEffect(()=>{const listener=()=>{if(!location.pathname.startsWith("/workspace"))return;const next=fromLocation();if(next!==page)transition(workspaceLoader(next),"Opening "+next.toLowerCase());setPage(next);if(toolEntries[next]){setManualEntry(toolEntries[next]);setEntryRevision(v=>v+1);}setMobileNav(false);};addEventListener("popstate",listener);return()=>removeEventListener("popstate",listener);},[page,transition]);
   function go(name: string) {
     if(toolEntries[name]){setManualEntry(toolEntries[name]);setEntryRevision(v=>v+1);}
     if(name!=="Project advisor"&&name!=="My projects")setProjectStart(undefined);
+    if(name!==page)transition(workspaceLoader(name),"Opening "+name.toLowerCase());
     if(routes[name]&&name!==page){const url=new URL(location.href);url.searchParams.set("view",routes[name]);url.searchParams.delete("register");history.pushState(null,"",url);}
     setMobileNav(false);setPage(name);
     fail("");
