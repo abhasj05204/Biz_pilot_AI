@@ -53,7 +53,7 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  test.setTimeout(180000);
  const evidence='test-results-auth/f08-visual';mkdirSync(evidence,{recursive:true});
  await page.setViewportSize({width:1440,height:900});
- const user=credentials();await page.goto('/workspace?register=1');await expect(page.getByRole('heading',{name:'Create account'})).toBeVisible();await page.screenshot({path:evidence+'/register-dark.png'});await register(page,user);
+ const user=credentials();await page.goto('/workspace?register=1');await expect(page.getByRole('heading',{name:'Create account'})).toBeVisible();await expect(page.locator('[data-page-transition]')).toHaveCount(0);await page.screenshot({path:evidence+'/register-dark.png'});await register(page,user);
  await page.locator('.sidenav').getByRole('button',{name:'Project advisor',exact:true}).click();
  const title='F08 private business '+Date.now();
  await page.getByRole('button',{name:'New project',exact:true}).click();
@@ -114,7 +114,7 @@ test('real authenticated owner workflow: onboarding, assumptions, strategy, scen
  await page.locator('.sidenav').getByRole('button',{name:'Overview',exact:true}).click();
  await expect(page.getByLabel('Overview project')).toBeVisible();
  await expect(page.getByText('Calculated from confirmed inputs in '+title+'.',{exact:false})).toBeVisible();
- await page.screenshot({path:evidence+'/confirmed-overview-dark.png'});
+ await expect(page.locator('[data-page-transition]')).toHaveCount(0);await page.screenshot({path:evidence+'/confirmed-overview-dark.png'});
  const other=await browser.newPage();
  try{
   await register(other,credentials());

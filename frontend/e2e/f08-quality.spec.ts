@@ -12,12 +12,12 @@ test('F08 visual evidence and WCAG automated scan for public and workspace theme
  }
  await page.goto('/');await expect(page.getByRole('heading',{name:'Make your next move count.'})).toBeVisible();
  await expect(page.locator('.sculpture')).toHaveAttribute('data-renderer',/live|fallback/,{timeout:30000});
- await page.screenshot({path:evidence+'/landing-dark.png'});await audit('landing dark');
+ await expect(page.locator('[data-page-transition]')).toHaveCount(0);await page.screenshot({path:evidence+'/landing-dark.png'});await audit('landing dark');
  await page.getByRole('button',{name:'Toggle theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.screenshot({path:evidence+'/landing-light.png'});await audit('landing light');
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:evidence+'/landing-mobile-light.png'});await page.getByRole('button',{name:'Toggle theme'}).click();await page.screenshot({path:evidence+'/landing-mobile-dark.png'});await page.getByRole('button',{name:'Toggle theme'}).click();
  await page.setViewportSize({width:1440,height:900});await page.goto('/workspace');await expect(page.getByRole('heading',{name:/Clarity for your next move/})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Business snapshot'})).toBeVisible();
- await page.screenshot({path:evidence+'/workspace-light.png'});await audit('workspace light');
+ await expect(page.locator('[data-page-transition]')).toHaveCount(0);await page.screenshot({path:evidence+'/workspace-light.png'});await audit('workspace light');
  await page.getByRole('button',{name:'Toggle theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.screenshot({path:evidence+'/workspace-dark.png'});await audit('workspace dark');
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:evidence+'/workspace-mobile-dark.png'});await page.getByRole('button',{name:'Toggle theme'}).click();await page.screenshot({path:evidence+'/workspace-mobile-light.png'});
  expect(await page.evaluate(()=>document.body.scrollWidth)).toBe(390);

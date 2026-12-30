@@ -1,0 +1,20 @@
+.bp-page-transition{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+ overflow:hidden;isolation:isolate;background:var(--bp-bg);
+ background:radial-gradient(ellipse at 50% 43%,var(--bp-glow),transparent 62%),var(--bp-bg);
+ animation:bp-transition-enter 120ms ease-out both;
+}
+.bp-transition-halo{
+ position:absolute;width:min(70vw,660px);aspect-ratio:1;border-radius:50%;z-index:-1;
+ background:radial-gradient(circle at 30% 25%,var(--bp-glow),transparent 65%);
+ border:1px solid var(--bp-line);box-shadow:inset 0 0 60px var(--bp-glow),0 0 70px var(--bp-glow);
+ opacity:.65;pointer-events:none;
+}
+.bp-page-transition .bp-loader{padding:30px 16px;gap:20px}
+.bp-page-transition .bp-loader-word{font-size:clamp(29px,7vw,82px)}
+.bp-page-transition .bp-loader-label{font-size:15px;letter-spacing:.04em}
+.bp-page-transition[data-page-transition=metal] .bp-transition-halo{background:radial-gradient(circle,#c9953930,transparent 66%);box-shadow:0 0 80px #c995391a,inset 0 0 48px #c9953920}
+.bp-page-transition-exit{animation:bp-transition-exit 180ms ease-in both;pointer-events:none}
+@keyframes bp-transition-enter{from{opacity:0}to{opacity:1}}
+@keyframes bp-transition-exit{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.bp-page-transition{display:none}}
