@@ -3,6 +3,7 @@ import { apiFetch, post, downloadSaved, type Grounded, type StrategyRequest, typ
 import MarketFacts, { type HistoricalFact } from './MarketFacts';
 import StrategyDecisions, { emptyProfile, ProfileFields, type Profile, type Decisions } from './StrategyDecisions';
 import BrandedLoader from './BrandedLoader';
+import ReportStudio from './ReportStudio';
 import AdvancedFinance, { type AdvancedSelection } from './AdvancedFinance';
 
 type Metrics = Record<string,string|number|null>;
@@ -101,6 +102,6 @@ export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:str
  {advanced&&<><AdvancedFinance key={project.id} onFinance={setFinance} onMarket={setMarket}/><button type="button" disabled={busy||!finance} onClick={()=>void send('finance',{finance:finance?.request})}>Attach confirmed finance</button><button type="button" disabled={busy||!market} onClick={()=>void send('market',{market})}>Attach confirmed market sizing</button></>}</section>
  <section className="report"><h3>Saved project plans</h3><p>Save a complete confirmed advanced-finance plan and strategy profile. Revisions create new immutable snapshots.</p><button type="button" disabled={busy||!!pending||!project.state.project.strategy||!project.state.advanced_finance} onClick={()=>void run(async()=>{accept(await post<Project>('conversations/'+project.id+'/plans',{version:project.version}));setOpened(null);})}>Save current project plan</button>
  {project.state.saved_plan_ids.map((id,i)=><div key={id}><button type="button" disabled={busy} onClick={()=>void run(async()=>setOpened(await request<{id:string;plan:Plan}>('/'+project.id+'/plans/'+id)))}>Open snapshot {i+1}</button> <button type="button" disabled={busy} onClick={()=>void run(()=>downloadSaved(id))}>Download PDF {i+1}</button></div>)}
- {opened&&<article className="report-document"><h4>{opened.plan.title} · saved snapshot</h4><p>{opened.plan.grounded.analysis.summary}</p><p>Closing cash: {opened.plan.projection.closing_cash}</p><StrategyDecisions data={opened.plan.decision_brief}/><button type="button" onClick={()=>setOpened(null)}>Close snapshot</button></article>}</section>
+ {opened&&<article className="report-document"><h4>{opened.plan.title} · saved snapshot</h4><p>{opened.plan.grounded.analysis.summary}</p><p>Closing cash: {opened.plan.projection.closing_cash}</p><StrategyDecisions data={opened.plan.decision_brief}/><button type="button" onClick={()=>setOpened(null)}>Close snapshot</button><ReportStudio key={opened.id} snapshotId={opened.id}/></article>}</section>
  </>}</div></div></div>;
 }

@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from app.auth import hash_password,verify_password
 from app.config import get_settings
 from app.main import create_app
+from test_plans import payload
 
 def test_password_hash():
     a=hash_password('long test password')
@@ -31,6 +32,15 @@ def test_account_isolation(monkeypatch):
             path='/api/v1/ideas/'+r.json()['id']
             assert c.get(path,headers=a).status_code==200
             assert c.get(path,headers=b).status_code==404
+            saved=c.post('/api/v1/saved-plans',headers=a,json=payload())
+            assert saved.status_code==201,saved.text
+            plan='/api/v1/saved-plans/'+saved.json()['id']
+            for endpoint in ['/report','/report/pdf']:
+                assert c.post(plan+endpoint,headers=a,json={}).status_code==200
+                assert c.post(plan+endpoint,headers=b,json={}).status_code==404
+                assert c.post(plan+endpoint,json={}).status_code==401
+            assert c.get(plan+'/pdf',headers=b).status_code==404
+            assert c.delete(plan,headers=a).status_code==204
             assert c.get('/api/v1/auth/me',headers=a).status_code==200
             assert c.post('/api/v1/auth/logout',headers=a).status_code==204
             assert c.get(path,headers=a).status_code==401

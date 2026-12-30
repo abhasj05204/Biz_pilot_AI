@@ -9,7 +9,8 @@ from .auth import owner
 from .models import SavedPlan
 from .plans import PlanInput, BusinessPlan
 from .plan_routes import validated
-from .reports import render_plan
+from .reports import render_report
+from .report_model import ReportOptions, ReportDocument, compose_report
 
 router = APIRouter(prefix='/api/v1/saved-plans',tags=['saved plans'])
 
@@ -60,10 +61,30 @@ def history(limit: int=Query(20,ge=1,le=100),offset: int=Query(0,ge=0),session: 
 def read(plan_id: UUID,session: Session=Depends(get_session),owner_id: UUID | None=Depends(owner)):
     return detail(lookup(session,plan_id,owner_id))
 
+def report_document(row, options: ReportOptions):
+    try:
+        return compose_report(decode(row), options, snapshot_id=row.id,
+                              snapshot_date=row.created_at.isoformat())
+    except ValueError as exc:
+        raise HTTPException(413, 'Report exceeds supported size or contains invalid report data') from exc
+
+def pdf_response(document):
+    return Response(render_report(document),media_type='application/pdf',
+        headers={'Content-Disposition':'attachment; filename="bizpilot-plan.pdf"','Cache-Control':'no-store',
+                 'X-BizPilot-Report-Id':document.report_id})
+
 @router.get('/{plan_id}/pdf',response_class=Response)
 def pdf(plan_id: UUID,session: Session=Depends(get_session),owner_id: UUID | None=Depends(owner)):
-    return Response(render_plan(decode(lookup(session,plan_id,owner_id))),media_type='application/pdf',
-        headers={'Content-Disposition':'attachment; filename="bizpilot-plan.pdf"','Cache-Control':'no-store'})
+    return pdf_response(report_document(lookup(session,plan_id,owner_id), ReportOptions()))
+
+@router.post('/{plan_id}/report',response_model=ReportDocument)
+def preview_report(plan_id: UUID, options: ReportOptions, response: Response, session: Session=Depends(get_session),owner_id: UUID | None=Depends(owner)):
+    response.headers['Cache-Control']='no-store'
+    return report_document(lookup(session,plan_id,owner_id), options)
+
+@router.post('/{plan_id}/report/pdf',response_class=Response)
+def custom_pdf(plan_id: UUID, options: ReportOptions, session: Session=Depends(get_session),owner_id: UUID | None=Depends(owner)):
+    return pdf_response(report_document(lookup(session,plan_id,owner_id), options))
 
 @router.delete('/{plan_id}',status_code=204,response_class=Response)
 def remove(plan_id: UUID,session: Session=Depends(get_session),owner_id: UUID | None=Depends(owner)):

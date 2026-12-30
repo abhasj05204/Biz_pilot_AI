@@ -16,6 +16,7 @@ import StrategyPanel from './StrategyPanel';
 import FinancePanel from './FinancePanel';
 import HistoryPanel from './HistoryPanel';
 import PlanPanel from './PlanPanel';
+import ReportStudio from './ReportStudio';
 import type { AnalysisRequest, Grounded, StrategyRequest, FinanceRequest } from './api';
 export default function WorkspaceRoot(){return <AccountGate><Studio manual={(entry,revision)=><Workspace entry={entry} revision={revision}/>}/></AccountGate>;}
 function Workspace({entry,revision}:{entry:string;revision:number}){
@@ -31,5 +32,5 @@ function Workspace({entry,revision}:{entry:string;revision:number}){
  <div hidden={tab!=='analysis'}><AnalysisPanel onComplete={v=>{setAnalysis(v);if(v){setContext(v.request);setProfile(emptyProfile);}}}/></div><div hidden={tab!=='strategy'}><StrategyPanel onComplete={setStrategy}/></div><div hidden={tab!=='finance'}><button className="quiet" type="button" onClick={()=>setTab('advanced')}>Build custom scenarios and sensitivity analysis</button><FinancePanel onComplete={v=>{setAdvanced(null);setFinance(v);}}/></div>
  <div hidden={tab!=='advanced'&&tab!=='market'}>{tab==='market'&&<MarketExplorer/>}<AdvancedFinance initialTab={tab==='market'?'market':'finance'} onFinance={v=>{if(v)setFinance(v.legacy);else if(advanced)setFinance(null);setAdvanced(v);}} onMarket={setMarkets}/>{tab==='market'&&<EvidenceTool/>}</div><div hidden={tab!=='quick'}><Calculators/></div>
  <div hidden={tab!=='decisions'}><StrategyWorkbench strategy={strategy} profile={profile} setProfile={setProfile} request={context} setRequest={setContext} finance={advanced?.request??null} market={markets} openModels={()=>setTab('strategy')} openFinance={()=>setTab('advanced')}/></div>
- <div hidden={tab!=='plan'}><PlanPanel profile={analysis&&JSON.stringify(analysis.request)===JSON.stringify(context)?profile:emptyProfile} analysis={analysis} strategy={strategy} finance={finance} advanced={advanced?.request??null} market={markets}/></div><div hidden={tab!=='history'}><HistoryPanel/></div></main>;
+ <div hidden={tab!=='plan'}>{tab==='plan'&&<ReportStudio/>}<PlanPanel profile={analysis&&JSON.stringify(analysis.request)===JSON.stringify(context)?profile:emptyProfile} analysis={analysis} strategy={strategy} finance={finance} advanced={advanced?.request??null} market={markets}/></div><div hidden={tab!=='history'}><HistoryPanel/></div></main>;
 }

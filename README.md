@@ -75,3 +75,8 @@ Apply Alembic migration `0004_conversations` (included in `alembic upgrade head`
 ## Premium website (F08)
 
 The public homepage and workspace use Glacier & Cobalt liquid-glass styling, a real interactive desktop WebGL hero with accessible fallback, persistent light/dark/system themes and three context-specific branded loaders. See [design blueprint](docs/F08_DESIGN_BLUEPRINT.md) and [verification ledger](docs/F08.md). Use the workspace menu to open project advisor, finance, market data, strategy, scenarios, saved plans and reports. No new backend service is needed.
+
+
+## Professional business reports (F09)
+
+Save a confirmed plan in **Project advisor** or the existing plan tool. Open **Reports**, select a saved snapshot, choose one of seven report types, configure sections/charts/monthly tables, and preview before downloading. Reports use the original saved calculation results, currency, assumptions and evidence, with no extra AI calls. Existing snapshots and the legacy PDF export remain supported. The report ID lets the UI verify that the export corresponds to the preview. See [F09 report architecture, API options, sample generation and limitations](docs/F09.md).
