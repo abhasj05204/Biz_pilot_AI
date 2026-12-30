@@ -5,8 +5,30 @@ const credentials=()=>({email:'f08-'+Date.now()+'-'+Math.random().toString(36).s
 async function register(page:Page,user:ReturnType<typeof credentials>){
  await page.goto('/workspace?register=1');
  await page.getByLabel('Email').fill(user.email);await page.getByLabel('Password').fill(user.password);
- await page.getByRole('button',{name:'Register and sign in'}).click();
+ const loginRequests:string[]=[];
+ const recordLogin=(r:import('@playwright/test').Request)=>{if(r.url().endsWith('/api/v1/auth/login'))loginRequests.push(r.url());};
+ page.on('request',recordLogin);
+ await page.getByRole('button',{name:'Create account',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible();
+ await expect(page.getByRole('status')).toHaveText('Account created successfully. Please sign in to continue.');
+ await expect(page.getByLabel('Email')).toHaveValue(user.email);
+ await expect(page.getByLabel('Password')).toHaveValue('');
+ await expect(page).toHaveURL(/\/workspace$/);
+ await expect(page.getByText('Signed in as '+user.email)).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Open workspace'})).toHaveCount(0);
+ const unauthenticated=await page.evaluate(async()=> (await fetch('/api/v1/auth/me')).status);
+ expect(unauthenticated).toBe(401);
+ expect(loginRequests).toHaveLength(0);
+ await page.getByLabel('Password').fill('Wrong-Password-2026!');
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await expect(page.getByRole('alert')).toContainText('Invalid or expired credentials');
+ await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible();
+ await expect(page.getByText('Signed in as '+user.email)).toHaveCount(0);
+ await page.getByLabel('Password').fill(user.password);
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('button',{name:'Open workspace'}).click();
+ expect(loginRequests).toHaveLength(2);
+ page.off('request',recordLogin);
  await expect(page.getByText('Signed in as '+user.email)).toBeVisible();
 }
 test('real authenticated owner workflow: onboarding, assumptions, strategy, scenarios, snapshot PDF and isolation',async({page,browser,request})=>{
