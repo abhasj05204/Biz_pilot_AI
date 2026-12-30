@@ -11,29 +11,37 @@ export const workspaceLoader=(page:string):LoaderKind=>metallic.has(page)?'metal
 export const usePageTransition=()=>useContext(TransitionContext);
 
 function TransitionLayer({transition,finish}:{transition:Transition;finish:(id:number)=>void}){
+ const [settled,setSettled]=useState(false);
  const [leaving,setLeaving]=useState(false);
  const layer=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   // Let the overlay paint before starting the dwell clock. Wait for the
   // actual letter animations as well, so busy rendering cannot cut them short.
   let active=true,timer=0;
-  const safety=window.setTimeout(()=>{if(active)setLeaving(true);},transition.duration+1000);
+  const safety=window.setTimeout(()=>{if(active)setSettled(true);},transition.duration+1000);
   const frame=requestAnimationFrame(()=>{
    const letters=Array.from(layer.current?.querySelectorAll('.bp-loader-word span')||[]);
    const animations=letters.flatMap(letter=>letter.getAnimations());
    const dwell=new Promise<void>(resolve=>{timer=window.setTimeout(resolve,transition.duration);});
    Promise.all([dwell,Promise.allSettled(animations.map(animation=>animation.finished))]).then(()=>{
-    if(active)setLeaving(true);
+    if(active)setSettled(true);
    });
   });
   return ()=>{active=false;cancelAnimationFrame(frame);window.clearTimeout(timer);window.clearTimeout(safety);};
  },[transition]);
  useEffect(()=>{
+  // Always show the complete wordmark before the fade, even if the
+  // renderer stalled or an individual CSS animation was cancelled.
+  if(!settled)return;
+  const timer=window.setTimeout(()=>setLeaving(true),180);
+  return ()=>window.clearTimeout(timer);
+ },[settled]);
+ useEffect(()=>{
   if(!leaving)return;
   const timer=window.setTimeout(()=>finish(transition.id),180);
   return ()=>window.clearTimeout(timer);
  },[leaving,finish,transition.id]);
- return <div ref={layer} className={'bp-page-transition'+(leaving?' bp-page-transition-exit':'')} data-page-transition={transition.kind} aria-hidden="true">
+ return <div ref={layer} className={'bp-page-transition'+(settled?' bp-page-transition-settled':'')+(leaving?' bp-page-transition-exit':'')} data-page-transition={transition.kind} aria-hidden="true">
   <div className="bp-transition-halo"/>
   <BrandedLoader kind={transition.kind} label={transition.label} decorative/>
  </div>;

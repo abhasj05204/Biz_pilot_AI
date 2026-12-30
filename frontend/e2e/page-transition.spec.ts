@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 
 const overlay=(page:Page)=>page.locator('[data-page-transition]');
-type RecordEntry={kind:string;word:string;delays:number[];start:number;end?:number;fullWord?:string;visibleAtCompletion?:boolean;read?:boolean};
+type RecordEntry={kind:string;word:string;delays:number[];start:number;end?:number;fullWord?:string;visibleAtCompletion?:boolean;animationCount?:number;read?:boolean};
 test.beforeEach(async({page})=>{
  await page.addInitScript(()=>{
   const original=HTMLCanvasElement.prototype.getContext;
@@ -13,19 +13,22 @@ test.beforeEach(async({page})=>{
   (window as typeof window & {transitionRecords:RecordEntry[]}).transitionRecords=records;
   const seen=new Map<Element,RecordEntry>();
   new MutationObserver(()=>{
-   for(const [node,record] of seen)if(!node.isConnected&&record.end===undefined)record.end=performance.now();
+   for(const [node,record] of seen){
+    if(!node.isConnected&&record.end===undefined)record.end=performance.now();
+    if(node.isConnected&&node.classList.contains('bp-page-transition-settled')){
+     const last=node.querySelector('.bp-loader-word span:last-child')!;
+     record.fullWord=getComputedStyle(last).opacity;
+     record.visibleAtCompletion=getComputedStyle(node).opacity!=='0';
+    }
+   }
    document.querySelectorAll<HTMLElement>('[data-page-transition]').forEach(node=>{
     if(seen.has(node))return;
     const letters=Array.from(node.querySelectorAll('.bp-loader-word span'));
-    const last=letters.at(-1)!;
     const record:RecordEntry={kind:node.dataset.pageTransition!,word:letters.map(el=>el.textContent).join(''),start:performance.now(),delays:letters.map(el=>parseFloat(getComputedStyle(el).animationDelay))};
     seen.set(node,record);records.push(record);
-    Promise.all(letters.flatMap(el=>el.getAnimations()).map(a=>a.finished)).then(()=>{
-     record.fullWord=getComputedStyle(last).opacity;
-     record.visibleAtCompletion=node.isConnected&&getComputedStyle(node).opacity!=='0';
-    }).catch(()=>{record.visibleAtCompletion=false;});
+    record.animationCount=letters.flatMap(el=>el.getAnimations()).length;
    });
-  }).observe(document,{childList:true,subtree:true});
+  }).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  });
 });
 async function completed(page:Page,kind:string,duration:number){
@@ -39,6 +42,7 @@ async function completed(page:Page,kind:string,duration:number){
  expect(measured.word).toBe('BIZPILOTAI');
  expect(measured.delays).toEqual([...measured.delays].sort((a,b)=>a-b));
  expect(new Set(measured.delays).size).toBe(9);
+ expect(measured.animationCount).toBe(9);
  expect(measured.fullWord).toBe('1');
  expect(measured.visibleAtCompletion).toBe(true);
  expect(measured.end!-measured.start).toBeGreaterThanOrEqual(duration-50);
