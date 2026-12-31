@@ -81,7 +81,7 @@ def validate(r):
     required={"id","family","source_group","category","industry","region","language","difficulty","kind","provenance","messages"}
     require(required<=r.keys(),"missing metadata")
     require(all(isinstance(r[k],str) and r[k].strip() for k in required-{"provenance","messages"}),"invalid metadata")
-    require(r["category"] in TARGET and r["kind"] in KINDS and r["language"] in {"en","hinglish"},"category/language/kind")
+    require(r["category"] in TARGET and r["kind"] in KINDS and r["language"] in {"en","hinglish","hi"},"category/language/kind")
     require(r["difficulty"] in {"beginner","intermediate","advanced","expert"},"difficulty")
     require(r["provenance"]=={"origin":"original_synthetic","license":"project_owned_original_candidate",
                "evidence":"user_supplied_hypothetical_only","review":"independent_pending"},"unknown provenance/review")

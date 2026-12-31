@@ -35,3 +35,6 @@ python evaluation/evaluate_f02.py
 ```
 
 **Acceptance:** engineering benchmark targets met; dataset and Stage 2 human acceptance gates not met. Draft only. No protected final evaluation, new training, model promotion, Stage 4, or merge.
+
+## Stage 3B continuation
+On the unchanged public benchmark, 799/800 (99.875%) vs 787/800; all 643/643 primary intents and 177/177 numeric references; 12 corrected and zero regressions. Normalized retrieval Recall@5 65/65, compared with prior 59/65. One labeled pricing source remains absent from top-three response evidence despite semantically relevant guidance; label unchanged. 395 answers need subjective review. See `backend/evaluation/stage3b/results/public_comparison.json` and [Stage 3B details](STAGE3B_DATASET_REFINEMENT.md). Raw models and protected holdout untouched.

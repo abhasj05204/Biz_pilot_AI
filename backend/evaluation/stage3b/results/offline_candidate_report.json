@@ -1,0 +1,197 @@
+{
+  "batch_receipts": {
+    "advisory": {
+      "rows": 88,
+      "sha256": "f890a186e2eac500e07abec9a7e8712da302af2dd8e9f1679ed1f3ef5642ffe4"
+    },
+    "conversations": {
+      "rows": 16,
+      "sha256": "7c72d3e811c479331665a83df408725063904d3c45d5cdf07f08d7bb1692fb7a"
+    },
+    "language": {
+      "rows": 16,
+      "sha256": "01ce61016c57664a647b1ae6e2616369a7d5dec4b5e03c3ffc73b8ca66540963"
+    },
+    "missing_tool": {
+      "rows": 12,
+      "sha256": "d090536d1c56cc0b40d57b56a6753285dce35ea321afaaba56e997ac2014669e"
+    },
+    "numeric": {
+      "rows": 38,
+      "sha256": "cf76c4b9d50981e40d5dc9025c7c7879a89f4272f419dc111620de33bd4f683c"
+    },
+    "stage3_seed": {
+      "rows": 75,
+      "sha256": "b86204fa6d90464443273e32e75a5c5a891a8891efb8c67080fd00be9ead11fd"
+    },
+    "tools": {
+      "rows": 6,
+      "sha256": "8c7462a9626cf006bbf26e11898d1b8e0e6199224b8965a20f740cac77735aad"
+    }
+  },
+  "candidate_distribution": {
+    "category": {
+      "adversarial": 18,
+      "business_models": 16,
+      "conversation": 21,
+      "financial": 43,
+      "gtm": 16,
+      "language": 27,
+      "market_sizing": 22,
+      "rag": 17,
+      "reasoning": 27,
+      "strategy": 19,
+      "tool_calling": 25
+    },
+    "difficulty": {
+      "advanced": 44,
+      "intermediate": 207
+    },
+    "industry": {
+      "agriculture": 18,
+      "education": 21,
+      "fintech": 9,
+      "food": 20,
+      "healthcare": 10,
+      "hospitality": 15,
+      "logistics": 21,
+      "manufacturing": 24,
+      "marketplace": 13,
+      "professional_services": 15,
+      "retail": 32,
+      "saas": 19,
+      "service": 6,
+      "software": 20,
+      "wholesale": 8
+    },
+    "kind": {
+      "abstention": 20,
+      "advisory": 122,
+      "clarification": 13,
+      "conversation": 21,
+      "numeric": 65,
+      "tool": 10
+    },
+    "language": {
+      "en": 219,
+      "hi": 12,
+      "hinglish": 20
+    },
+    "region": {
+      "Australia": 9,
+      "Brazil": 8,
+      "Canada": 16,
+      "Chile": 1,
+      "France": 9,
+      "Germany": 14,
+      "India": 108,
+      "Indonesia": 3,
+      "Ireland": 1,
+      "Italy": 2,
+      "Japan": 6,
+      "Kenya": 8,
+      "Mexico": 5,
+      "Netherlands": 1,
+      "Philippines": 1,
+      "Poland": 4,
+      "Portugal": 2,
+      "Singapore": 4,
+      "South Africa": 4,
+      "South Korea": 1,
+      "Spain": 8,
+      "Sweden": 2,
+      "Thailand": 1,
+      "United Arab Emirates": 1,
+      "United Kingdom": 14,
+      "United States": 17,
+      "Vietnam": 1
+    }
+  },
+  "candidate_splits": {
+    "test.jsonl": {
+      "rows": 22,
+      "sha256": "8fb6dbcce0a0038ef539648f70f3628f062ef542c8e4e94e4bedcc2a3bf86907"
+    },
+    "train.jsonl": {
+      "rows": 205,
+      "sha256": "77ca0abfb62f9bac1fa9adc525e60a8d224d10ed092adfb6b32b02102e2c4e65"
+    },
+    "validation.jsonl": {
+      "rows": 24,
+      "sha256": "9b77d5bb8282c4237041ff0f071b5104465b0f48dd2d3893ad7af0d640197288"
+    }
+  },
+  "category_candidate_gaps": {
+    "adversarial": 982,
+    "business_models": 1484,
+    "conversation": 1479,
+    "financial": 2957,
+    "gtm": 1484,
+    "language": 973,
+    "market_sizing": 1978,
+    "rag": 1483,
+    "reasoning": 1973,
+    "strategy": 2981,
+    "tool_calling": 1975
+  },
+  "corrected_labels_applied": 0,
+  "dispositions": {
+    "authored": {
+      "machine_validated": 251
+    },
+    "legacy": {},
+    "malformed_rows": 0
+  },
+  "elapsed_seconds": 3.24,
+  "exact_candidate_cross_split_overlap": 0,
+  "flag_counts": {
+    "factual_or_quantitative_claim_review": 1
+  },
+  "independent_review": "pending",
+  "legacy_recovery": {
+    "scope": "offline_no_Drive"
+  },
+  "legacy_review_queue": 0,
+  "new_stage3b_authored": 176,
+  "normalized_legacy": 0,
+  "numeric_repair_proposals": 0,
+  "numerical_candidates": 65,
+  "original_candidate_count": 251,
+  "previous_owner_audit": {
+    "status": "unavailable"
+  },
+  "protected_holdout_acceptance": "pending",
+  "protected_paths_excluded": true,
+  "public_questions_screened": 1326,
+  "release_gate": "NO TRAINING: review, rights, label adjudication and independent holdout acceptance outstanding.",
+  "schema_validated_candidates": 251,
+  "scope": "offline original candidates only",
+  "similarity": {
+    "historical_exact_primary_cross_split_groups": 0,
+    "lexical": {
+      "cross_split_groups": 0,
+      "historical_eval_near_groups": 0,
+      "near_prompt_groups": 0,
+      "public_near_groups": 0,
+      "status": "completed",
+      "threshold": 0.9
+    },
+    "masked_trigram_peer_pairs": 0,
+    "notice": "Threshold flags are review signals; no semantic match automatically deleted.",
+    "related_components": 0,
+    "scope_truncated": false,
+    "semantic": {
+      "status": "not_run"
+    },
+    "unique": 251
+  },
+  "source_entries": 0,
+  "structured_tool_candidates": 10,
+  "target_total": 20000,
+  "tokenizer_lengths": {
+    "status": "not_run"
+  },
+  "training_approved": 0,
+  "training_approved_gap": 20000,
+  "version": "stage3b-refinement-v1"
+}

@@ -35,3 +35,5 @@ Download `llm/notebooks/BizPilot_Stage3_Dataset_Engineering.ipynb` and open in C
 No new task system, framework, production model or Stage 4 RAG work was introduced. See [audit](STAGE3_DATASET_AUDIT.md) and [evaluation](STAGE3_EVALUATION_REPORT.md).
 
 **Owner receipt received (Dec 31):** see updated [dataset audit](STAGE3_DATASET_AUDIT.md). Both owner similarity screens completed; old data has substantial heuristic near-overlap flags and is quarantined, while the new 75 candidates show no such flags. The token-length counting bug is fixed; rerun only the candidate tokenizer measurement or corrected notebook, not the entire semantic audit. No new training approval or change to the original 20,000 target.
+
+Stage 3B continuation: see [refinement and evaluation](STAGE3B_DATASET_REFINEMENT.md), [V4 dataset format](V4_DATASET_SPECIFICATION.md) and [V4 readiness](V4_TRAINING_READINESS.md). 251 original technical candidates, 0 training-approved; private full recovery and actual semantic/token measurements pending. New CPU notebook exports aggregate-only results.

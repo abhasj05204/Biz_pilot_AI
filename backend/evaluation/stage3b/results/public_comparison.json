@@ -1,0 +1,359 @@
+{
+  "ablations": {
+    "integrated": {
+      "cases": 800,
+      "passed": 799
+    },
+    "no_memory": {
+      "cases": 65,
+      "passed": 0
+    },
+    "no_rag": {
+      "cases": 800,
+      "passed": 735
+    }
+  },
+  "regressed_ids": [],
+  "resolved_ids": [
+    "BIB-COMPLEX-06-1",
+    "BIB-COMPLEX-06-5",
+    "BIB-COMPLEX-07-4",
+    "BIB-RAG-01-2",
+    "BIB-RAG-02-1",
+    "BIB-RAG-02-5",
+    "BIB-RAG-03-4",
+    "BIB-RAG-05-3",
+    "BIB-RAG-07-3",
+    "BIB-RAG-09-1",
+    "BIB-RAG-09-4",
+    "BIB-RAG-10-3"
+  ],
+  "retrieval_after": {
+    "hit@1": 0.7692307692307693,
+    "hit@10": 1.0,
+    "hit@3": 0.9846153846153847,
+    "hit@5": 1.0,
+    "mrr@1": 0.7692307692307693,
+    "mrr@10": 0.8705128205128205,
+    "mrr@3": 0.8666666666666667,
+    "mrr@5": 0.8705128205128205,
+    "ndcg@1": 0.7692307692307693,
+    "ndcg@10": 0.9036919091351996,
+    "ndcg@3": 0.8970661159340704,
+    "ndcg@5": 0.9036919091351996,
+    "precision@1": 0.7692307692307693,
+    "precision@10": 0.1,
+    "precision@3": 0.3282051282051282,
+    "precision@5": 0.2,
+    "recall@1": 0.7692307692307693,
+    "recall@10": 1.0,
+    "recall@3": 0.9846153846153847,
+    "recall@5": 1.0
+  },
+  "retrieval_before": {
+    "hit@1": 0.6923076923076923,
+    "hit@10": 0.9538461538461539,
+    "hit@3": 0.8615384615384616,
+    "hit@5": 0.9076923076923077,
+    "mrr@1": 0.6923076923076923,
+    "mrr@10": 0.7844871794871795,
+    "mrr@3": 0.7666666666666667,
+    "mrr@5": 0.7774358974358974,
+    "ndcg@1": 0.6923076923076923,
+    "ndcg@10": 0.8260398992212816,
+    "ndcg@3": 0.7910232042307723,
+    "ndcg@5": 0.8102263722827928,
+    "precision@1": 0.6923076923076923,
+    "precision@10": 0.09538461538461539,
+    "precision@3": 0.28717948717948716,
+    "precision@5": 0.18153846153846154,
+    "recall@1": 0.6923076923076923,
+    "recall@10": 0.9538461538461539,
+    "recall@3": 0.8615384615384616,
+    "recall@5": 0.9076923076923077
+  },
+  "scope": "Frozen public BIB contract evaluation; not independent chatbot accuracy",
+  "split_hashes": {
+    "development": "a076c1cea32836e85a78d2fb83d5f8a21e9bcdc2f49cb3af67493abab4eb5899",
+    "locked_final": "25e096548da05c9d7e9a4bd0522bbbedba3dcb0d84dac091dbeac561bd7517c7",
+    "validation": "a61319a2750e47df4883dc6b51e93923ce4fd66ce9664bdbf8637e29b6feb2d8"
+  },
+  "stage3a": {
+    "cases": 800,
+    "check_metrics": {
+      "citation_provenance_valid": {
+        "passed": 64,
+        "rate": 1.0,
+        "total": 64
+      },
+      "clarification": {
+        "passed": 123,
+        "rate": 1.0,
+        "total": 123
+      },
+      "evidence_abstention": {
+        "passed": 31,
+        "rate": 1.0,
+        "total": 31
+      },
+      "explicit_rejection": {
+        "passed": 13,
+        "rate": 1.0,
+        "total": 13
+      },
+      "final_numeric": {
+        "passed": 39,
+        "rate": 1.0,
+        "total": 39
+      },
+      "initial_confirmation_gate": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "initial_numeric": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "intent_primary_present": {
+        "passed": 640,
+        "rate": 0.995334370139969,
+        "total": 643
+      },
+      "labeled_source_in_response": {
+        "passed": 55,
+        "rate": 0.8461538461538461,
+        "total": 65
+      },
+      "no_fabricated_calculation": {
+        "passed": 104,
+        "rate": 1.0,
+        "total": 104
+      },
+      "no_result_before_confirmation": {
+        "passed": 209,
+        "rate": 1.0,
+        "total": 209
+      },
+      "no_unsupported_numeric_or_recommendation": {
+        "passed": 27,
+        "rate": 1.0,
+        "total": 27
+      },
+      "numeric_reference": {
+        "passed": 177,
+        "rate": 1.0,
+        "total": 177
+      },
+      "prior_confirmation_preserved": {
+        "passed": 26,
+        "rate": 1.0,
+        "total": 26
+      },
+      "ready_to_confirm": {
+        "passed": 209,
+        "rate": 1.0,
+        "total": 209
+      },
+      "required_fields": {
+        "passed": 104,
+        "rate": 1.0,
+        "total": 104
+      },
+      "response_exists": {
+        "passed": 320,
+        "rate": 1.0,
+        "total": 320
+      },
+      "revision_confirmation_gate": {
+        "passed": 26,
+        "rate": 1.0,
+        "total": 26
+      },
+      "scoped_guidance_returned": {
+        "passed": 64,
+        "rate": 0.9846153846153847,
+        "total": 65
+      },
+      "tool_arguments": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      },
+      "tool_execution": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      },
+      "tool_selection": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      }
+    },
+    "contract_pass_rate": 0.98375,
+    "contract_passed": 787,
+    "exceptions": 0,
+    "human_review_required": 395,
+    "latency_ms": {
+      "mean": 2.1621745000000003,
+      "p50": 1.6191,
+      "p95": 4.8511,
+      "p99": 9.8988
+    },
+    "numeric_given_ready": {
+      "passed": 177,
+      "total": 177
+    }
+  },
+  "stage3b": {
+    "cases": 800,
+    "check_metrics": {
+      "citation_provenance_valid": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "clarification": {
+        "passed": 123,
+        "rate": 1.0,
+        "total": 123
+      },
+      "evidence_abstention": {
+        "passed": 31,
+        "rate": 1.0,
+        "total": 31
+      },
+      "explicit_rejection": {
+        "passed": 13,
+        "rate": 1.0,
+        "total": 13
+      },
+      "final_numeric": {
+        "passed": 39,
+        "rate": 1.0,
+        "total": 39
+      },
+      "initial_confirmation_gate": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "initial_numeric": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "intent_primary_present": {
+        "passed": 643,
+        "rate": 1.0,
+        "total": 643
+      },
+      "labeled_source_in_response": {
+        "passed": 64,
+        "rate": 0.9846153846153847,
+        "total": 65
+      },
+      "no_fabricated_calculation": {
+        "passed": 104,
+        "rate": 1.0,
+        "total": 104
+      },
+      "no_result_before_confirmation": {
+        "passed": 209,
+        "rate": 1.0,
+        "total": 209
+      },
+      "no_unsupported_numeric_or_recommendation": {
+        "passed": 27,
+        "rate": 1.0,
+        "total": 27
+      },
+      "numeric_reference": {
+        "passed": 177,
+        "rate": 1.0,
+        "total": 177
+      },
+      "prior_confirmation_preserved": {
+        "passed": 26,
+        "rate": 1.0,
+        "total": 26
+      },
+      "ready_to_confirm": {
+        "passed": 209,
+        "rate": 1.0,
+        "total": 209
+      },
+      "required_fields": {
+        "passed": 104,
+        "rate": 1.0,
+        "total": 104
+      },
+      "response_exists": {
+        "passed": 320,
+        "rate": 1.0,
+        "total": 320
+      },
+      "revision_confirmation_gate": {
+        "passed": 26,
+        "rate": 1.0,
+        "total": 26
+      },
+      "scoped_guidance_returned": {
+        "passed": 65,
+        "rate": 1.0,
+        "total": 65
+      },
+      "tool_arguments": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      },
+      "tool_execution": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      },
+      "tool_selection": {
+        "passed": 32,
+        "rate": 1.0,
+        "total": 32
+      }
+    },
+    "contract_pass_rate": 0.99875,
+    "contract_passed": 799,
+    "exceptions": 0,
+    "human_review_required": 395,
+    "latency_ms": {
+      "mean": 1.8940979999999998,
+      "p50": 1.6574,
+      "p95": 4.3714,
+      "p99": 6.8473
+    },
+    "numeric_given_ready": {
+      "passed": 177,
+      "total": 177
+    }
+  },
+  "unresolved": [
+    {
+      "checks": {
+        "citation_provenance_valid": true,
+        "labeled_source_in_response": false,
+        "scoped_guidance_returned": true
+      },
+      "id": "BIB-RAG-02-2",
+      "observed": {
+        "intents": [
+          "general"
+        ],
+        "source_ids": [
+          "bizpilot-original-basics",
+          "bizpilot-unit-economics",
+          "evidence-sba-breakeven"
+        ]
+      }
+    }
+  ]
+}

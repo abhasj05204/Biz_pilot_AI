@@ -10,7 +10,7 @@
     "category":{"enum":["strategy","financial","market_sizing","business_models","gtm","reasoning","tool_calling","conversation","rag","language","adversarial"]},
     "industry":{"type":"string","minLength":1},
     "region":{"type":"string","minLength":1},
-    "language":{"enum":["en","hinglish"]},
+    "language":{"enum":["en","hinglish","hi"]},
     "difficulty":{"enum":["beginner","intermediate","advanced","expert"]},
     "kind":{"enum":["numeric","tool","advisory","conversation","abstention","clarification"]},
     "provenance":{"type":"object","required":["origin","license","evidence","review"],"properties":{
@@ -23,7 +23,8 @@
     "spec":{"type":"object"},
     "split":{"enum":["train","validation","test"]},
     "prompt_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
-    "quality_status":{"const":"machine_validated_candidate_independent_review_pending"}
+    "quality_status":{"const":"machine_validated_candidate_independent_review_pending"},
+    "split_group":{"type":"string","pattern":"^[a-f0-9]{64}$"}
   },
   "additionalProperties":false,
   "allOf":[{"if":{"properties":{"kind":{"enum":["numeric","tool"]}}},"then":{"required":["spec"]}}]

@@ -19,6 +19,14 @@ jobs:
       - run: python -m unittest discover -s llm -p test_finance_dataset.py
       - run: python llm/generate_finance_dataset.py finance-dataset
       - run: python llm/stage3/quality.py --public backend/evaluation/bib1000/data --out stage3-candidates
+      - run: python -m pip install 'scikit-learn>=1.4,<2' 'jsonschema>=4.20,<5'
+      - run: python -m unittest discover -s llm -p test_stage3b_refinement.py -v
+      - run: python llm/stage3b/build_notebook.py
+      - run: python llm/stage3b/refine.py --public backend/evaluation/bib1000/data --out stage3b-candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3b-candidate-quality-report
+          path: stage3b-candidates/stage3b_report.json
       - uses: actions/upload-artifact@v4
         with:
           name: stage3-candidate-quality-manifest

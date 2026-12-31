@@ -50,6 +50,21 @@ def classify(query: str) -> list[str]:
             and re.search(r"\b(?:revenue|cash|profit|contribution|break[ -]?even)\b", query)
             and not re.search(r"\b(?:gdp|inflation|market share|competitors?|population)\b", query)):
         return ["general"]
+    # Distinguish operational diagnosis and prioritization trade-offs from a
+    # request to launch an acquisition campaign or set a price.
+    if not re.search(r"\b(?:calculate|compute|exact|latest|market share|gdp|tam|sam|som|runway|profit)\b",query):
+        if (re.search(r"\b(?:should|prioriti[sz]e|which|first)\b",query) and re.search(r"\b(?:or|versus|vs)\b",query)
+                and re.search(r"\b(?:acquir\w*|attract\w*|marketing|acquisition|demand)\b",query)
+                and re.search(r"\b(?:reliability|capacity|completion|fulfillment|quality|cancellations?)\b",query)):
+            return ["general"]
+        if (re.search(r"\b(?:experiment|test|diagnos\w*|investigat\w*)\b",query)
+                and re.search(r"\b(?:why|whether|cause|causes|result from|due to)\b",query)
+                and re.search(r"\b(?:cancellations?|failures?|delays?|returns?|defects?)\b",query)
+                and not re.search(r"\b(?:calculate|launch|market research)\b",query)):
+            return ["general"]
+        if (re.search(r"\bcapacity\b",query) and re.search(r"\b(?:readiness|evidence|limits?|sufficient|enough|support)\b",query)
+                and re.search(r"\b(?:accept\w*|onboard\w*|add\w*|more|multiple|additional|new)\b",query)):
+            return ["growth"]
     hits = []
     for intent, pattern in PATTERNS.items():
         match = re.search(rf"\b(?:{pattern})\b", query)

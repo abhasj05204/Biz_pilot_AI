@@ -132,8 +132,13 @@ def guidance_task(intent, source, payload, request):
     if intent == "strategy" and payload.strategy is not None:
         return RoutedTask(intent=intent, status="recommended", message="Provisional business model comparison.",
                           candidates=recommend(payload.strategy))
+    # A request for what metrics to collect is methodology, not an assertion
+    # that the user wants a live statistic. Never bypass explicit fact/freshness
+    # indicators or market/competitor source requirements.
+    collection_method = bool(re.search(r"\b(?:what|which)\b.{0,120}\b(?:statistics|metrics|measurements|indicators|data)\b.{0,120}\b(?:collect\w*|track\w*|measure\w*|record\w*)\b",source,re.I))
     factual = intent in {"market_research", "competitors"} or factual_request(source) or bool(
-        re.search(r"\b(?:exact|actual|current|latest|statistics|market share|kitna percent)\b", source)
+        re.search(r"\b(?:exact|actual|current|latest|market share|kitna percent)\b", source)
+        or (not collection_method and re.search(r"\bstatistics\b", source))
     )
     try:
         result = evidence(EvidenceRequest(intent="specific_fact" if factual else "general_guidance",
