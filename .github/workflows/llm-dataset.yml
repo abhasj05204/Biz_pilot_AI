@@ -26,6 +26,15 @@ jobs:
       - run: python -m unittest discover -s llm -p test_stage3c_admission.py -v
       - run: python llm/stage3c/build_notebook.py
       - run: python llm/stage3c/pipeline.py --public backend/evaluation/bib1000/data --out stage3c-candidates
+      - run: python -m unittest discover -s llm -p test_stage3d_quality.py -v
+      - run: python llm/stage3d/build_notebook.py
+      - run: python llm/stage3d/run_d.py --public backend/evaluation/bib1000/data --out stage3d-candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3d-candidate-quality-report
+          path: |
+            stage3d-candidates/stage3d_report.json
+            stage3d-candidates/stage3d_manifest.json
       - uses: actions/upload-artifact@v4
         with:
           name: stage3c-candidate-quality-report

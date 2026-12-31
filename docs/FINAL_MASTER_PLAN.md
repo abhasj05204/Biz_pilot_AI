@@ -18,3 +18,6 @@ The three-day target is a tested, demo-ready MVP. Public deployment depends on F
 | F12 | Finish setup, architecture, API, evaluation and demo handover. |
 
 Sequence: day 1 F01–F04, day 2 F05–F09, day 3 F10–F12. Each phase starts from current develop and advances after verification. Further fine-tuning stays on hold pending evaluation. See [progress](FINAL_PROGRESS.md).
+
+## Intelligence follow-on
+Stage2 independent acceptance remains pending; Stage3D is a continuation of the separate draft dataset workstream. See [Stage 3D](STAGE3D_QUALITY_RECOVERY_READINESS.md). The 20,000 approved example target is not met: 629 provisional originals, zero approved. Owner evidence, independent review and rights/quality acceptance are prerequisites before any V4 training, comparison or integration. Product release scope is separate.

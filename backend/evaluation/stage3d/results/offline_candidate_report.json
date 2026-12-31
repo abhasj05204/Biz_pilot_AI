@@ -1,0 +1,298 @@
+{
+  "category_candidate_gap": {
+    "adversarial": 954,
+    "business_models": 1440,
+    "conversation": 1462,
+    "financial": 2912,
+    "gtm": 1438,
+    "language": 969,
+    "market_sizing": 1949,
+    "rag": 1438,
+    "reasoning": 1923,
+    "strategy": 2941,
+    "tool_calling": 1945
+  },
+  "distributions": {
+    "category": {
+      "adversarial": 46,
+      "business_models": 60,
+      "conversation": 38,
+      "financial": 88,
+      "gtm": 62,
+      "language": 31,
+      "market_sizing": 51,
+      "rag": 62,
+      "reasoning": 77,
+      "strategy": 59,
+      "tool_calling": 55
+    },
+    "difficulty": {
+      "advanced": 356,
+      "intermediate": 273
+    },
+    "industry": {
+      "agriculture": 38,
+      "construction": 16,
+      "education": 45,
+      "energy": 13,
+      "financial_services": 1,
+      "fintech": 19,
+      "food": 33,
+      "healthcare": 23,
+      "hospitality": 32,
+      "human_resources": 13,
+      "insurance": 13,
+      "logistics": 39,
+      "manufacturing": 51,
+      "marketplace": 32,
+      "media": 14,
+      "professional_services": 36,
+      "retail": 70,
+      "saas": 40,
+      "service": 27,
+      "software": 39,
+      "waste_management": 13,
+      "wholesale": 22
+    },
+    "kind": {
+      "abstention": 51,
+      "advisory": 360,
+      "clarification": 28,
+      "conversation": 49,
+      "numeric": 115,
+      "tool": 26
+    },
+    "language": {
+      "en": 557,
+      "hi": 30,
+      "hinglish": 42
+    },
+    "region": {
+      "Australia": 30,
+      "Brazil": 26,
+      "Canada": 38,
+      "Chile": 11,
+      "France": 27,
+      "Germany": 31,
+      "India": 190,
+      "Indonesia": 10,
+      "Ireland": 13,
+      "Italy": 9,
+      "Japan": 22,
+      "Kenya": 21,
+      "Mexico": 19,
+      "Morocco": 1,
+      "Netherlands": 8,
+      "Nigeria": 3,
+      "Philippines": 2,
+      "Poland": 13,
+      "Portugal": 10,
+      "Singapore": 14,
+      "South Africa": 15,
+      "South Korea": 3,
+      "Spain": 11,
+      "Sweden": 9,
+      "Thailand": 2,
+      "Turkey": 6,
+      "United Arab Emirates": 7,
+      "United Kingdom": 36,
+      "United States": 31,
+      "Vietnam": 11
+    }
+  },
+  "elapsed_seconds": 4.54,
+  "exact_group_cross_split_overlap": 0,
+  "historical_pair_review": {
+    "status": "not_run"
+  },
+  "legacy_checked": 0,
+  "legacy_contract_families": {},
+  "legacy_corrected_copies": 0,
+  "legacy_dispositions": {},
+  "legacy_quarantine_recovered_for_training": 0,
+  "legacy_reference_candidates": 0,
+  "legacy_reference_lengths": {
+    "status": "not_run"
+  },
+  "legacy_reference_status": {},
+  "legacy_rights_independently_verified": 0,
+  "new_batch_receipts": {
+    "dialogues": {
+      "rows": 8,
+      "sha256": "e1b3797cfce038955dba804848ce60057b3386292f049924b2c35d9869fb49ce"
+    },
+    "numeric": {
+      "rows": 20,
+      "sha256": "c4d46386c7d053780d130e4ced1fa6dc42af19e9fd4e85d218ee8341ad1dc3b9"
+    },
+    "sector_decisions": {
+      "rows": 59,
+      "sha256": "6befd527257346241e0045bddc43361f88000191cee14fa56d6569b487aee9ba"
+    },
+    "tools": {
+      "rows": 6,
+      "sha256": "b7fc0ff9752029f40cb60d0fc2577428ee6f80642fa9405ed7cfec26be938415"
+    }
+  },
+  "new_originals": 93,
+  "new_originals_retained": 93,
+  "new_similarity": {
+    "lexical": {
+      "historical_eval": 0,
+      "peer": 0,
+      "public": 0,
+      "status": "completed"
+    },
+    "peer_pair_decisions": {},
+    "prior_semantic_peer_flags_reconstructed": null,
+    "representative_peer_pairs": 0,
+    "semantic": {
+      "status": "not_run"
+    }
+  },
+  "original_candidate_splits": {
+    "test.jsonl": {
+      "rows": 58,
+      "sha256": "14ba60183f0d03fa6552f5ac4f97968f2b3ce1e7f7377176556b14010c467220"
+    },
+    "train.jsonl": {
+      "rows": 504,
+      "sha256": "c49c6e9e49d9a0f5bbbf59b8ee89197221123d04762488dafba3f01bf19a3a80"
+    },
+    "validation.jsonl": {
+      "rows": 67,
+      "sha256": "da1e17063c6edd9d8c2d439f749f81637dbfa094a4842c224fa1d1265db83571"
+    }
+  },
+  "original_exclusions": {
+    "machine_validated": 629
+  },
+  "prior_batch_receipts": {
+    "advisory": {
+      "rows": 88,
+      "sha256": "f890a186e2eac500e07abec9a7e8712da302af2dd8e9f1679ed1f3ef5642ffe4"
+    },
+    "conversations": {
+      "rows": 16,
+      "sha256": "7c72d3e811c479331665a83df408725063904d3c45d5cdf07f08d7bb1692fb7a"
+    },
+    "language": {
+      "rows": 16,
+      "sha256": "01ce61016c57664a647b1ae6e2616369a7d5dec4b5e03c3ffc73b8ca66540963"
+    },
+    "missing_tool": {
+      "rows": 12,
+      "sha256": "d090536d1c56cc0b40d57b56a6753285dce35ea321afaaba56e997ac2014669e"
+    },
+    "numeric": {
+      "rows": 38,
+      "sha256": "cf76c4b9d50981e40d5dc9025c7c7879a89f4272f419dc111620de33bd4f683c"
+    },
+    "stage3_seed": {
+      "rows": 75,
+      "sha256": "b86204fa6d90464443273e32e75a5c5a891a8891efb8c67080fd00be9ead11fd"
+    },
+    "tools": {
+      "rows": 6,
+      "sha256": "8c7462a9626cf006bbf26e11898d1b8e0e6199224b8965a20f740cac77735aad"
+    }
+  },
+  "prior_originals": 536,
+  "protected_holdout": "not_accessed",
+  "provisional_originals": 629,
+  "release_gate": "NO TRAINING — private rights, subjective assessment, independent acceptance and approved volume remain unresolved",
+  "review_package": {
+    "full": 629,
+    "independently_reviewed": 0,
+    "sample": 55
+  },
+  "scope": "offline authored candidates",
+  "source_integrity": {
+    "changed_or_unavailable": 0,
+    "no_rows": 0,
+    "verified": 0
+  },
+  "stage3c_batch_receipts": {
+    "dialogues": {
+      "rows": 20,
+      "sha256": "9b7786aae00034a4c814e97998ed6799e65caaa444e039829979e8ff79f9cb29"
+    },
+    "dossier_decisions": {
+      "rows": 150,
+      "sha256": "cc9cd56a8bb49f6397aa15c910186a857196d9784a8f1e4683e62491efb4d770"
+    },
+    "numeric": {
+      "rows": 30,
+      "sha256": "ef840ec7652d8899f4d2dc7d22acde5b156a61074f99128cb2f2bbf97eab19ac"
+    },
+    "safeguards": {
+      "rows": 20,
+      "sha256": "d7869445f34e3a24f3378165cbc0acb2e17199c22e789cd93b948c0367a17689"
+    },
+    "specialized": {
+      "rows": 55,
+      "sha256": "28dd23c6575b4ff2e5aac5c9a2b4f84e675eb90fef3cc83eb84a108b93ec4bb2"
+    },
+    "tool_contracts": {
+      "rows": 10,
+      "sha256": "b9194dd395e9e482059d851ce30449f7bac5cf99cb752a0e93099b9746a93f64"
+    }
+  },
+  "target_total": 20000,
+  "tokenizer_lengths": {
+    "status": "not_run"
+  },
+  "training_approved": 0,
+  "training_approved_gap": 20000,
+  "v4_training_plan": {
+    "approved_rows": 0,
+    "blockers": [
+      "approved_training_corpus_and_actual_token_lengths_missing",
+      "actual_gpu_nf4_training_preflight_missing",
+      "independent_acceptance_and_protected_release_authorization_required"
+    ],
+    "candidate_token_observation": {
+      "status": "not_run"
+    },
+    "context_rule": "choose smallest supported bucket covering approved max without target truncation; handle long rows explicitly; candidate 512 observation is not final",
+    "experimental_starting_point": {
+      "early_stopping": "patience 2 validation evaluations; require critical safeguards; select by held validation not train loss",
+      "gradient_accumulation": 16,
+      "gradient_checkpointing": true,
+      "initial_lr": 0.0001,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_rank": 16,
+      "loss": "final assistant only, pad and prefix -100",
+      "lr_sweep": [
+        5e-05,
+        0.0001,
+        0.0002
+      ],
+      "max_epochs_to_compare": 3,
+      "micro_batch_start": 1,
+      "optimizer": "paged_adamw_8bit after native NF4 preflight; test torch AdamW fallback",
+      "packing": false,
+      "quantization": "NF4 double quantization; fp16 compute on T4",
+      "save_state": "adapter, optimizer, scheduler, scaler, trainer state, RNG, immutable dataset and config hashes",
+      "save_total_limit": 3,
+      "scheduler": "cosine",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "warmup_ratio": 0.05
+    },
+    "final_config": null,
+    "gpu_preflight": "record torch CUDA runtime, driver, GPU VRAM, bitsandbytes native binary/version, actual NF4 quantize/dequantize plus single forward/backward in disposable pilot; T4 fp16, no bf16 assumption; resolve mismatch using compatible installed wheel/runtime rather than arbitrary binary override",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "schedule_rule": "updates_per_epoch=ceil(train_rows/(micro_batch*accumulation*world_size)); estimate minutes from measured steady-state step time plus evaluation/checkpoint overhead after GPU preflight",
+    "status": "blocked_no_training",
+    "time_estimate": null,
+    "vram_estimate": null
+  },
+  "version": "stage3d-quality-v1"
+}
