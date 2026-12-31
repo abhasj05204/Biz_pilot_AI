@@ -13,3 +13,7 @@ Required release gates:
 Current integrated public BIB 799/800 is tuning-exposed contract evidence and not raw model correctness. Stage 2 and Stage 3 PRs stay open, unmerged. No Stage 4 implementation.
 
 Owner receipt and full scope limitations: [Stage 3B](STAGE3B_DATASET_REFINEMENT.md#owner-stage-3b-receipt--dec-31). Latest implementation CI 6/6; training-approved 0.
+
+
+## Stage 3C update
+Stage 3C implementation: 536 technical originals and pending owner/private adjudication; 0 training-approved. Future QLoRA plan remains conditional: compare base/V1/V2/V3 under identical frozen eval, choose context/packing and batch after approved-token distribution and GPU preflight; final-turn completion loss masking, no truncation of assistant without review, checkpoint adapter+optimizer+scheduler+RNG with resume, validation-based early stopping and model selection. No fixed LR/epoch/runtime claim before data/hardware measurements. Stage 4 and V4 remain blocked.

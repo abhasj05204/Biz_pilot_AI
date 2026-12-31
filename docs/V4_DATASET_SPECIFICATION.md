@@ -21,3 +21,7 @@ Original candidate quota (not training-approved):
 | Total | 20000 | 251 |
 
 Provisional grouped splits: offline 205/24/22; owner data-aware 207/23/21 (train/validation/test); no final acceptance or inference test split. Do not treat a local split as independent holdout. Source and family groups, related prompt components and template signals inform splitting; deterministic seed and file hashes recorded. Candidate files are saved in review_candidates/ with explicit status; training_approved/train.jsonl empty by design. Owner aggregate receipt verified; 4,425 legacy examples in review queue, 3,141 quarantined, 15,259 merged duplicate, 8,215 malformed. No legacy row independently adjudicated or approved; target must not be padded. Existing sources remain quarantined or review-only; do not add test or unknown split data to training.
+
+
+## Stage 3C update
+Stage 3C offline 536 provisional schema-valid originals (95 numeric, 20 structured tool); grouped splits 430/59/47; 285 new, 0 approved. Owner data-aware split may change after semantic screening. Actual eligible private corpus remains unknown. SFT export is explicitly provisional, no training-ready release.

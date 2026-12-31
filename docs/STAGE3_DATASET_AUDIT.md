@@ -40,3 +40,7 @@ Owner lexical screen (.90) flags 392 unique prompt groups and 128 cross-split gr
 The tokenizer output (min=median=max=2 for every row) is invalid: recent Transformers returns an encoding mapping and the original code counted mapping keys rather than input IDs. Fix explicitly extracts input_ids and validates the flat integer sequence; regression tests cover mappings, lists and invalid batches. Actual token lengths remain pending until the corrected check runs with the real Qwen tokenizer. Do not interpret previous over_1024=0 as verified. Prior head 012a238 had all six GitHub workflows pass.
 
 Stage 3B now supplies private full-response recovery, exact full-context duplicate disposition, reviewer queues and reference proposals; see [Stage 3B](STAGE3B_DATASET_REFINEMENT.md). Previous 15,810 duplicate first-prompt rows are not assumed equivalent to merged full-dialogue duplicates. New owner execution required to measure actual recoveries and dispositions.
+
+
+## Stage 3C update
+Stage 3C uses Stage 3B owner receipt and cached full-response rows rather than repeating recovery. 4,425 review and 3,141 quarantine records scheduled for CPU objective checks; actual private run pending. Source integrity and row-level review evidence preserved.

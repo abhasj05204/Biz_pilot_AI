@@ -38,3 +38,7 @@ python evaluation/evaluate_f02.py
 
 ## Stage 3B continuation
 On the unchanged public benchmark, 799/800 (99.875%) vs 787/800; all 643/643 primary intents and 177/177 numeric references; 12 corrected and zero regressions. Normalized retrieval Recall@5 65/65, compared with prior 59/65. One labeled pricing source remains absent from top-three response evidence despite semantically relevant guidance; label unchanged. 395 answers need subjective review. See `backend/evaluation/stage3b/results/public_comparison.json` and [Stage 3B details](STAGE3B_DATASET_REFINEMENT.md). Raw models and protected holdout untouched.
+
+
+## Stage 3C update
+Stage 3C fresh public rerun 799/800; F10 400/400, challenge 32/32, intent 114/114, 243 PostgreSQL tests. Remaining RAG case expected source rank 4; actual top three relevant; no overfit runtime change. No raw LLM accuracy claim. 395 subjective public reviews pending.

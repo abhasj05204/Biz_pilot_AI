@@ -37,3 +37,7 @@ No new task system, framework, production model or Stage 4 RAG work was introduc
 **Owner receipt received (Dec 31):** see updated [dataset audit](STAGE3_DATASET_AUDIT.md). Both owner similarity screens completed; old data has substantial heuristic near-overlap flags and is quarantined, while the new 75 candidates show no such flags. The token-length counting bug is fixed; rerun only the candidate tokenizer measurement or corrected notebook, not the entire semantic audit. No new training approval or change to the original 20,000 target.
 
 Stage 3B continuation: see [refinement and evaluation](STAGE3B_DATASET_REFINEMENT.md), [V4 dataset format](V4_DATASET_SPECIFICATION.md) and [V4 readiness](V4_TRAINING_READINESS.md). 251 original technical candidates, 0 training-approved; private full recovery and actual semantic/token measurements pending. New CPU notebook exports aggregate-only results.
+
+
+## Stage 3C update
+Stage 3C adds separately versioned private adjudication, 285 new original candidates and final provisional SFT/quality-review exports. See STAGE3C_FINAL_DATASET_PREPARATION.md. Owner execution/independent acceptance and 20k approved target remain blocked.

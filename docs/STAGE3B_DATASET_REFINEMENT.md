@@ -28,3 +28,7 @@ Owner CPU run completed in 225 seconds. Archive CRC, 68 distinct source IDs, per
 - Actual pinned Qwen token IDs on 251 candidates only: 37,499 total, min 94, mean 149.398, median 120, p95 252, max 316; full/prefix/final answer totals reconcile (37,499 = 26,637 + 10,862). Zero over 512. Legacy token lengths remain unmeasured.
 - Implementation head be86cfb: all six GitHub workflows passed, scoring ran 134 tests (114 pass, 20 skipped), and targeted local browser 8/8 passed. Public benchmark remains 799/800; no new raw model inference.
 - Private quality adjudication, rights/provenance, independent review, protected acceptance, and 20k approved example target remain OPEN. Zero approved; no training, promotion, Stage 4, or merge. Begin with the 4,425 review queue, prioritize factual/eval-near and typed reference validation, preserve quarantine, and expand only after quality criteria and review capacity established. No repeat owner run required solely to reproduce the successful screening/measurement. Receipt: `backend/evaluation/stage3b/results/owner_receipt.json`.
+
+
+## Stage 3C update
+Stage 3C continues from verified owner report, adds incremental new-to-prior screening and adjudication pipeline; no rerun of original Stage 3B recovery needed. See STAGE3C_FINAL_DATASET_PREPARATION.md.
