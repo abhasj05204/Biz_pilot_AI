@@ -17,3 +17,5 @@ Owner receipt and full scope limitations: [Stage 3B](STAGE3B_DATASET_REFINEMENT.
 
 ## Stage 3C update
 Stage 3C implementation: 536 technical originals and pending owner/private adjudication; 0 training-approved. Future QLoRA plan remains conditional: compare base/V1/V2/V3 under identical frozen eval, choose context/packing and batch after approved-token distribution and GPU preflight; final-turn completion loss masking, no truncation of assistant without review, checkpoint adapter+optimizer+scheduler+RNG with resume, validation-based early stopping and model selection. No fixed LR/epoch/runtime claim before data/hardware measurements. Stage 4 and V4 remain blocked.
+
+Stage 3C owner screening and candidate-only actual token measurement completed. All 7,566 retained legacy rows untyped for numeric verification; no approved legacy rows. 536 provisional candidates (76,535 tokens, max 355, no >512, 21,407 final assistant loss tokens), 22 semantic peer flags not adjudicated. Full review packet 8,102 rows, zero reviewed/approved. Do not use these provisional data or infer final training length. No release gate relaxed.

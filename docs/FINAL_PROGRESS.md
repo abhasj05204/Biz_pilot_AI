@@ -26,3 +26,5 @@
 
 ## Stage 3C update
 Stage 3C repository implementation and offline validation: 285 new/536 original candidates, 95 numeric and 20 tool, 41 conversation, grouped split 430/59/47, no exact overlap; 0 approved. Public 799/800 unchanged, 243 database backend tests, 8 portable tests, build and 400/32/114 regressions pass. CPU owner notebook required for actual private 4,425 review + 3,141 quarantine objective checks and incremental semantic/tokenizer evidence. Independent review, rights, target and release gates pending; PR #102 draft, no training or Stage 4.
+
+Stage 3C owner receipt verified at aggregate level: 7,566 legacy objective screens, zero recoveries/corrections; 536 provisional originals with 433/58/45 grouped splits, 22 new semantic peer flags, zero new public/historical near flags at .90. Actual Qwen tokenizer median 118/max 355, final assistant-only mask contract verified on candidates; 8,102 review rows, 65 stratified sample, zero reviewed/approved. Implementation c17cebe CI 6/6. Independent review, dataset rights/quality and 20k approved target unresolved; no training, Stage 4 or merge.
