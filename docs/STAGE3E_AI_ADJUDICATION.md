@@ -1,0 +1,10 @@
+# Stage 3E — AI-assisted data review and expansion
+
+Status: implementation and local mock-contract verification; owner GPU inference and independent acceptance pending. Do not merge PR 101/102 or start V4.
+Verified Stage 3D owner receipt: 7,566 legacy decisions (4,425 further review, 3,141 quarantined), 629 provisional originals, zero approved. No legacy answer was established numerically correct. The earlier public integrated benchmark was 799/800, not the fine-tuned model's accuracy.
+
+Stage 3E uses Qwen2.5-3B-Instruct local FP16 inference, without bitsandbytes, with resolved immutable model revision recorded. It reuses B/C/D cached inputs, rehashes source files without normalization rescans, rejects changed receipts, and holds non-training, sensitive, integrity, contamination and other hard-risk rows. It scores a five-dimension rubric with strict JSON, calibration probes, uncertainty and failure flags. No judge output changes a quarantine or releases training data. A time-limited run can resume atomic per-row checks bound to model/software/row/decision identity. Long prompts and invalid JSON remain held, not truncated into scores. Calibration probes are not a benchmark or independent verification.
+
+Sixty distinct fictional briefs across English/Hindi/Hinglish and multiple sectors feed optional local generation and self-review. Exact/public trigram and lexical peer guards screen outputs. Semantic and subjective factual review are not complete; all new candidates remain private review-only and outside SFT splits. The target of 20,000 approved examples is still unmet; no repetitive template inflation. Generation and review by the same model are subject to correlated errors. No real GPU results are reported until owner execution; local mock tests do not establish inference accuracy. Aggregate ZIP contains no raw records.
+
+Run the self-contained notebook with free Colab T4, Run all, and send the aggregate ZIP. Default 45-minute run budget; retry Run all for pending work. No model training or protected holdout access. No paid APIs.

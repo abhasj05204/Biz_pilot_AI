@@ -21,3 +21,6 @@ Sequence: day 1 F01–F04, day 2 F05–F09, day 3 F10–F12. Each phase starts f
 
 ## Intelligence follow-on
 Stage2 independent acceptance remains pending; Stage3D is a continuation of the separate draft dataset workstream. See [Stage 3D](STAGE3D_QUALITY_RECOVERY_READINESS.md). The 20,000 approved example target is not met: 629 provisional originals, zero approved. Owner evidence, independent review and rights/quality acceptance are prerequisites before any V4 training, comparison or integration. Product release scope is separate.
+
+### Stage 3E — AI-assisted adjudication
+Run local GPU judge against eligible private legacy rows and distinct fictional expansion briefs, keeping all results review-only. Record actual calibration and inference receipts; semantic screening and independent acceptance remain gates. No V4 training or merge until acceptance.
