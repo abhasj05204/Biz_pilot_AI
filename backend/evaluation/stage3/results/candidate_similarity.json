@@ -1,0 +1,23 @@
+{
+  "unique_normalized_prompts": 75,
+  "duplicate_prompt_rows": 0,
+  "contradictory_answer_hash_groups": 0,
+  "exact_cross_split_prompt_groups": 0,
+  "exact_public_overlap_groups": 0,
+  "exact_seed_overlap_groups": 0,
+  "template_repetitions": 0,
+  "similarity_scope_limit": 25000,
+  "unique_screened": 75,
+  "scope_truncated": false,
+  "lexical": {
+    "status": "completed",
+    "threshold": 0.9,
+    "near_duplicate_unique_groups": 0,
+    "cross_split_near_groups": 0,
+    "public_near_groups": 0,
+    "seed_near_groups": 0
+  },
+  "semantic": {
+    "status": "not_run"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "approved_files": {
+    "test.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "train.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "validation.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exclusions": {
+    "legacy": {},
+    "original": {
+      "machine_validated": 629
+    }
+  },
+  "private_review_only_legacy": 0,
+  "provisional_files": {
+    "test.jsonl": {
+      "rows": 58,
+      "sha256": "14ba60183f0d03fa6552f5ac4f97968f2b3ce1e7f7377176556b14010c467220"
+    },
+    "train.jsonl": {
+      "rows": 504,
+      "sha256": "c49c6e9e49d9a0f5bbbf59b8ee89197221123d04762488dafba3f01bf19a3a80"
+    },
+    "validation.jsonl": {
+      "rows": 67,
+      "sha256": "da1e17063c6edd9d8c2d439f749f81637dbfa094a4842c224fa1d1265db83571"
+    }
+  },
+  "training_approved": 0,
+  "version": "stage3d-quality-v1"
+}

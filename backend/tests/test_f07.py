@@ -77,7 +77,7 @@ class ConversationBenchmark(TestCase):
             ("profit; price $50; units 90; unit cost ₹20; fixed cost ₹100", "price"),
             ("profit; price ₹50; units 90 per week; unit cost 20; fixed cost 100", "units"),
             ("TAM", "buyers"),("TAM; buyers 200", "annual_spend"),
-            ("TAM; buyers 200; annual spend ₹100", "serviceable_pct"),
+            ("market size; buyers 200; annual spend ₹100", "serviceable_pct"),
             ("TAM; buyers 200; annual spend ₹100; reach 50%", "capture_pct"),
             ("TAM; buyers 200; annual spend 100; reach 120%; capture 10%", "serviceable_pct"),
             ("TAM; buyers -20; annual spend 100; reach 50%; capture 10%", "buyers"),

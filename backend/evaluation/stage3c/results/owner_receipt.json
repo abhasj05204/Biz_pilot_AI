@@ -1,0 +1,362 @@
+{
+  "archive_sha256": "61beee5cf2e1779ca0202d92182afe513a39420c988b84c769e895043abc92a1",
+  "owner_manifest": {
+    "files": {
+      "test.jsonl": {
+        "rows": 45,
+        "sha256": "43fb7e718a8b352992a4d541ee78e015ddd356f62528eb94462b622a59d42e40"
+      },
+      "train.jsonl": {
+        "rows": 433,
+        "sha256": "ad79b7fdbe34cfddd1f836f881e430830f2149ee653697e97a62a7c11c39804e"
+      },
+      "validation.jsonl": {
+        "rows": 58,
+        "sha256": "c0f72f83046b225728131ee110612eb0ed5be8102ff1f4ab6c209ff53a47d03d"
+      }
+    },
+    "review_packet_full": 8102,
+    "scope": "provisional candidate exports only",
+    "training_approved": 0,
+    "version": "stage3c-adjudication-v1"
+  },
+  "owner_report": {
+    "authored_dispositions": {
+      "machine_validated": 536
+    },
+    "candidate_distributions": {
+      "category": {
+        "adversarial": 38,
+        "business_models": 51,
+        "conversation": 30,
+        "financial": 70,
+        "gtm": 54,
+        "language": 31,
+        "market_sizing": 40,
+        "rag": 54,
+        "reasoning": 69,
+        "strategy": 50,
+        "tool_calling": 49
+      },
+      "difficulty": {
+        "advanced": 289,
+        "intermediate": 247
+      },
+      "industry": {
+        "agriculture": 37,
+        "education": 42,
+        "financial_services": 1,
+        "fintech": 19,
+        "food": 33,
+        "healthcare": 22,
+        "hospitality": 32,
+        "logistics": 36,
+        "manufacturing": 51,
+        "marketplace": 32,
+        "professional_services": 35,
+        "retail": 69,
+        "saas": 39,
+        "service": 27,
+        "software": 39,
+        "wholesale": 22
+      },
+      "kind": {
+        "abstention": 43,
+        "advisory": 312,
+        "clarification": 25,
+        "conversation": 41,
+        "numeric": 95,
+        "tool": 20
+      },
+      "language": {
+        "en": 478,
+        "hi": 24,
+        "hinglish": 34
+      },
+      "region": {
+        "Australia": 26,
+        "Brazil": 24,
+        "Canada": 33,
+        "Chile": 8,
+        "France": 21,
+        "Germany": 25,
+        "India": 167,
+        "Indonesia": 9,
+        "Ireland": 11,
+        "Italy": 8,
+        "Japan": 18,
+        "Kenya": 18,
+        "Mexico": 16,
+        "Netherlands": 7,
+        "Philippines": 1,
+        "Poland": 12,
+        "Portugal": 9,
+        "Singapore": 13,
+        "South Africa": 13,
+        "South Korea": 1,
+        "Spain": 9,
+        "Sweden": 8,
+        "Thailand": 2,
+        "Turkey": 5,
+        "United Arab Emirates": 6,
+        "United Kingdom": 30,
+        "United States": 27,
+        "Vietnam": 9
+      }
+    },
+    "candidate_splits": {
+      "test.jsonl": {
+        "rows": 45,
+        "sha256": "43fb7e718a8b352992a4d541ee78e015ddd356f62528eb94462b622a59d42e40"
+      },
+      "train.jsonl": {
+        "rows": 433,
+        "sha256": "ad79b7fdbe34cfddd1f836f881e430830f2149ee653697e97a62a7c11c39804e"
+      },
+      "validation.jsonl": {
+        "rows": 58,
+        "sha256": "c0f72f83046b225728131ee110612eb0ed5be8102ff1f4ab6c209ff53a47d03d"
+      }
+    },
+    "category_candidate_gap": {
+      "adversarial": 962,
+      "business_models": 1449,
+      "conversation": 1470,
+      "financial": 2930,
+      "gtm": 1446,
+      "language": 969,
+      "market_sizing": 1960,
+      "rag": 1446,
+      "reasoning": 1931,
+      "strategy": 2950,
+      "tool_calling": 1951
+    },
+    "conversation_candidates": 41,
+    "corrected_labels_applied": 0,
+    "elapsed_seconds": 93.27,
+    "exact_candidate_cross_split_overlap": 0,
+    "independent_review": "pending",
+    "legacy_approved": 0,
+    "legacy_disposition_after": {
+      "quarantined": 3141,
+      "review_required": 4425
+    },
+    "legacy_disposition_before": {
+      "quarantined": 3141,
+      "review_required": 4425
+    },
+    "legacy_numeric_checks": {
+      "untyped": 7566
+    },
+    "legacy_objective_checked": 7566,
+    "legacy_tokenizer_scope": "no eligible legacy training rows; no measurement asserted",
+    "legacy_tool_calls_validated": 0,
+    "machine_validated_candidates": 536,
+    "new_authored": 285,
+    "new_batch_receipts": {
+      "dialogues": {
+        "rows": 20,
+        "sha256": "9b7786aae00034a4c814e97998ed6799e65caaa444e039829979e8ff79f9cb29"
+      },
+      "dossier_decisions": {
+        "rows": 150,
+        "sha256": "cc9cd56a8bb49f6397aa15c910186a857196d9784a8f1e4683e62491efb4d770"
+      },
+      "numeric": {
+        "rows": 30,
+        "sha256": "ef840ec7652d8899f4d2dc7d22acde5b156a61074f99128cb2f2bbf97eab19ac"
+      },
+      "safeguards": {
+        "rows": 20,
+        "sha256": "d7869445f34e3a24f3378165cbc0acb2e17199c22e789cd93b948c0367a17689"
+      },
+      "specialized": {
+        "rows": 55,
+        "sha256": "28dd23c6575b4ff2e5aac5c9a2b4f84e675eb90fef3cc83eb84a108b93ec4bb2"
+      },
+      "tool_contracts": {
+        "rows": 10,
+        "sha256": "b9194dd395e9e482059d851ce30449f7bac5cf99cb752a0e93099b9746a93f64"
+      }
+    },
+    "new_machine_validated": 285,
+    "numeric_candidates": 95,
+    "numeric_correction_proposals": 0,
+    "prior_authored": 251,
+    "prior_batch_receipts": {
+      "advisory": {
+        "rows": 88,
+        "sha256": "f890a186e2eac500e07abec9a7e8712da302af2dd8e9f1679ed1f3ef5642ffe4"
+      },
+      "conversations": {
+        "rows": 16,
+        "sha256": "7c72d3e811c479331665a83df408725063904d3c45d5cdf07f08d7bb1692fb7a"
+      },
+      "language": {
+        "rows": 16,
+        "sha256": "01ce61016c57664a647b1ae6e2616369a7d5dec4b5e03c3ffc73b8ca66540963"
+      },
+      "missing_tool": {
+        "rows": 12,
+        "sha256": "d090536d1c56cc0b40d57b56a6753285dce35ea321afaaba56e997ac2014669e"
+      },
+      "numeric": {
+        "rows": 38,
+        "sha256": "cf76c4b9d50981e40d5dc9025c7c7879a89f4272f419dc111620de33bd4f683c"
+      },
+      "stage3_seed": {
+        "rows": 75,
+        "sha256": "b86204fa6d90464443273e32e75a5c5a891a8891efb8c67080fd00be9ead11fd"
+      },
+      "tools": {
+        "rows": 6,
+        "sha256": "8c7462a9626cf006bbf26e11898d1b8e0e6199224b8965a20f740cac77735aad"
+      }
+    },
+    "prior_normalized_legacy": 22825,
+    "prior_report_reused": true,
+    "prior_screening_reused": true,
+    "protected_holdout": "not_accessed",
+    "quarantine_recovered": 0,
+    "release_gate": "NO TRAINING: all candidates remain provisional; individual review, rights, protected acceptance and volume unresolved.",
+    "review_package": {
+      "full": 8102,
+      "sample_not_population_approval": true,
+      "stratified_sample": 65
+    },
+    "review_submissions": {
+      "approved": 0,
+      "independence_verified": false,
+      "population": 8102,
+      "reviewed": 0
+    },
+    "scope": "owner private adjudication",
+    "similarity": {
+      "historical_pair_review": {
+        "confirmed_contamination": null,
+        "flagged_group_checks": 2086,
+        "historical_cross_split_neighbor_pairs": 5397,
+        "notes": "Nearest flagged pairs only; not all edges. Individual content/provenance review remains required.",
+        "public_neighbor_pairs": 10,
+        "status": "completed",
+        "top_matches_per_direction": 3
+      },
+      "lexical": {
+        "new_historical_eval_near": 0,
+        "new_historical_train_near": 0,
+        "new_public_near": 0,
+        "new_unique_prompts_with_peer": 0,
+        "status": "completed",
+        "threshold": 0.9
+      },
+      "masked_candidate_peer_pairs": 0,
+      "new_unique_prompts": 285,
+      "previous_semantic_cache_reused": true,
+      "prior_unique_prompts": 7816,
+      "public_unique_prompts": 1189,
+      "related_components": 1127,
+      "semantic": {
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "new_historical_eval_near": 0,
+        "new_historical_train_near": 0,
+        "new_public_near": 0,
+        "new_unique_prompts_with_peer": 22,
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+        "status": "completed",
+        "threshold": 0.9
+      }
+    },
+    "source_integrity": {
+      "empty_no_row_to_verify": 46,
+      "errors": {},
+      "unavailable_or_changed": 0,
+      "verified": 22
+    },
+    "target_total": 20000,
+    "tokenizer_lengths": {
+      "completion_mask_contract": {
+        "final_assistant_loss_tokens": 21407,
+        "masked_prefix_tokens": 55128,
+        "policy": "final assistant only; all prior turns masked, no truncation applied; template suffix included",
+        "right_truncation_would_drop_assistant_tokens": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "rows": 536,
+        "status": "completed",
+        "total_tokens": 76535
+      },
+      "final_answer_including_template_suffix": {
+        "max": 182,
+        "mean": 39.938,
+        "median": 35.0,
+        "min": 18,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 51,
+        "p95": 63,
+        "p99": 161,
+        "rows": 536,
+        "total_tokens": 21407
+      },
+      "full_conversation": {
+        "max": 355,
+        "mean": 142.789,
+        "median": 118.0,
+        "min": 87,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 221,
+        "p95": 248,
+        "p99": 316,
+        "rows": 536,
+        "total_tokens": 76535
+      },
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "prefix_before_final_answer": {
+        "max": 240,
+        "mean": 102.851,
+        "median": 85.0,
+        "min": 65,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 166,
+        "p95": 176,
+        "p99": 218,
+        "rows": 536,
+        "total_tokens": 55128
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "status": "completed",
+      "unit": "input_ids"
+    },
+    "tool_candidates": 20,
+    "training_approved": 0,
+    "training_approved_gap": 20000,
+    "version": "stage3c-adjudication-v1"
+  },
+  "verification": {
+    "aggregate_reconciliation": "passed",
+    "archive_crc": "passed",
+    "implementation_ci": "6/6 successful",
+    "implementation_commit": "c17cebe9db3bfcc7d527886459d0ccceec11bfed",
+    "offline_authored_receipts_and_distributions": "matched",
+    "prior_stage3b_counts": "matched",
+    "private_row_and_split_contents": "not independently inspected",
+    "training_authorized": false
+  }
+}

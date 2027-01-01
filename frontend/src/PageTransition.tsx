@@ -53,6 +53,13 @@ export function PageTransitionProvider({children}:{children:ReactNode}){
   id:0,kind:'cinematic',label:'Opening BizPilot AI',duration:location.pathname.startsWith('/workspace')?2000:2500
  });
  const finish=useCallback((id:number)=>setTransition(current=>current?.id===id?null:current),[]);
+ // Independent deadline at provider level, so a stuck child animation or
+ // suspended paint cannot hold the decorative overlay indefinitely.
+ useEffect(()=>{
+  if(!transition)return;
+  const deadline=window.setTimeout(()=>finish(transition.id),transition.duration+1800);
+  return ()=>window.clearTimeout(deadline);
+ },[transition,finish]);
  const start=useCallback<Start>((kind,label,duration=1500)=>{
   if(window.matchMedia(motionQuery).matches)return;
   setTransition({id:++sequence.current,kind,label,duration});

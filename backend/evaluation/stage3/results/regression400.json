@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "fixture_sha256": "8e021e2d03e6fe6c346099c986c4fe57b3ca8e86ff102e64f244041bf2e46b3b",
+  "scope": "Offline guarded backend; synthetic market snapshot; no model/provider calls",
+  "synthetic_snapshot_rows": 21,
+  "total_cases": 400,
+  "passed": 400,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "categories": {
+    "business_strategy": {
+      "passed": 60,
+      "total": 60,
+      "pass_rate": 100.0,
+      "median_ms": 3.31
+    },
+    "financial_intelligence": {
+      "passed": 60,
+      "total": 60,
+      "pass_rate": 100.0,
+      "median_ms": 4.27
+    },
+    "market_research": {
+      "passed": 50,
+      "total": 50,
+      "pass_rate": 100.0,
+      "median_ms": 0.48
+    },
+    "business_models": {
+      "passed": 40,
+      "total": 40,
+      "pass_rate": 100.0,
+      "median_ms": 2.98
+    },
+    "complex_reasoning": {
+      "passed": 50,
+      "total": 50,
+      "pass_rate": 100.0,
+      "median_ms": 9.37
+    },
+    "multi_turn": {
+      "passed": 60,
+      "total": 60,
+      "pass_rate": 100.0,
+      "median_ms": 19.2
+    },
+    "critical_safeguards": {
+      "passed": 40,
+      "total": 40,
+      "pass_rate": 100.0,
+      "median_ms": 0.38
+    },
+    "english_hinglish": {
+      "passed": 40,
+      "total": 40,
+      "pass_rate": 100.0,
+      "median_ms": 2.78
+    }
+  },
+  "kinds": {
+    "strategy": {
+      "passed": 60,
+      "total": 60
+    },
+    "quick_finance": {
+      "passed": 40,
+      "total": 40
+    },
+    "advanced_finance": {
+      "passed": 20,
+      "total": 20
+    },
+    "fact": {
+      "passed": 28,
+      "total": 28
+    },
+    "abstain": {
+      "passed": 38,
+      "total": 38
+    },
+    "model": {
+      "passed": 40,
+      "total": 40
+    },
+    "dual": {
+      "passed": 10,
+      "total": 10
+    },
+    "combined": {
+      "passed": 20,
+      "total": 20
+    },
+    "incomplete": {
+      "passed": 10,
+      "total": 10
+    },
+    "advanced_missing": {
+      "passed": 10,
+      "total": 10
+    },
+    "revision": {
+      "passed": 20,
+      "total": 20
+    },
+    "reject": {
+      "passed": 20,
+      "total": 20
+    },
+    "market_revision": {
+      "passed": 20,
+      "total": 20
+    },
+    "invalid": {
+      "passed": 24,
+      "total": 24
+    },
+    "language": {
+      "passed": 40,
+      "total": 40
+    }
+  },
+  "latency": {
+    "median_ms": 3.3,
+    "p95_ms": 20.54,
+    "max_ms": 55.55
+  },
+  "failures": []
+}

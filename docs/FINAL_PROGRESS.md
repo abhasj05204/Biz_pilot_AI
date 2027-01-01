@@ -11,5 +11,32 @@
 - F09 professional reporting: [architecture and verification ledger](F09.md). Seven report types, canonical preview and PDF, immutable snapshots, reviewed synthetic PDFs and authenticated workflow. Merged in PR #95; post-merge Foundation CI passed.
 - F10 product refinement, auth, intelligence and data review: see [F10 workstreams and acceptance gate](F10.md). Implementation validation and GitHub delivery are tracked on the PR. Live third-party account/email services are not verified without operator configuration; the production gate remains closed. F11 and F12 remain pending. Nine of twelve phases (75% by equal phase count, not code effort or chatbot accuracy) are verified as of F09. Do not count F10 as unconditionally complete until remaining acceptance gates are resolved.
 
-- Intelligence Stage 1: [audit and owner receipt](STAGE1_INTELLIGENCE_AUDIT.md), PR #100 merged, post-merge Foundation CI passed; inventory scope closed, semantic overlap not yet established.
-- Intelligence Stage 2: [BIB-1000 candidate baseline](STAGE2_BIB1000.md) implemented; 665/800 guarded contract passes, candidate holdout separated, raw GPU model comparison, human review and semantic/diversity validation pending. No training or promotion yet. This is independent of F11/F12 product-release gates.
+## Intelligence improvement stages (separate from the F-series)
+
+- Stage 1 audit verified in PR #100 (develop `6e317b6d76211a1c054f99ffeb2df3a2d873614b`).
+- Stage 2 PR #101 remains open; frozen public benchmark and machine closeout complete, independent acceptance pending. See [closeout](STAGE2_CLOSEOUT.md).
+- Stage 3 separate stacked draft: [engineering](STAGE3_DATASET_ENGINEERING.md), [audit](STAGE3_DATASET_AUDIT.md), [evaluation](STAGE3_EVALUATION_REPORT.md). Public contract 787/800, numerical reference 177/177, all 110 previously blocked numeric cases corrected; old 400/32/114 unchanged regressions pass. 75 original machine-validated candidate examples, zero training-approved; actual private Drive audit and independent acceptance remain open. No merge, no V4 training, no Stage 4.
+
+- Stage 3 owner receipt (Dec 31): 23,455 recognized pairs / 7,645 unique normalized prompts, 15,810 duplicate rows; completed lexical and MiniLM screens, with 1,068 semantic cross-split and 12 public-near flags for legacy data. New 75 candidates: no flags, still zero training-approved. Invalid tokenizer report corrected in code with regression coverage; actual token count, 20k quality target, independent review and protected acceptance remain pending. Previous implementation head 012a238 all 6/6 workflows passed. Draft PR #102 stays unmerged; no V4 or Stage 4.
+
+- Stage 3B: 799/800 public contracts vs 787/800, 12 repaired and no regressions. 251 original technical candidates (176 new), 65 numeric and 10 structured tool labels, 0 training-approved; private recovery/label adjudication, semantic and token measurement, independent review and 20k target outstanding. See [Stage 3B](STAGE3B_DATASET_REFINEMENT.md) and [V4 readiness](V4_TRAINING_READINESS.md). Migrated PostgreSQL 242 tests, F10 400/400, challenge 32/32, F02 114/114, build passed; latest CI will be tracked on draft PR #102. No merges or training.
+
+- Stage 3B owner receipt verified (Dec 31): 31,040 examined, 22,825 normalized, 15,259 duplicate consolidated, 3,141 quarantined, 4,425 review-required, 8,215 malformed rejected. MiniLM and actual Qwen tokenizer completed; 251 candidate-only lengths median 120/max 316; 207/23/21 data-aware grouped splits, zero exact candidate overlap. Full implementation CI 6/6 on be86cfb. Private adjudication, 395 subjective benchmark reviews, 20k approved target (0 approved), independent acceptance remain outstanding; no Stage 4, training or merge. Aggregate evidence in [Stage 3B](STAGE3B_DATASET_REFINEMENT.md).
+
+
+## Stage 3C update
+Stage 3C repository implementation and offline validation: 285 new/536 original candidates, 95 numeric and 20 tool, 41 conversation, grouped split 430/59/47, no exact overlap; 0 approved. Public 799/800 unchanged, 243 database backend tests, 8 portable tests, build and 400/32/114 regressions pass. CPU owner notebook required for actual private 4,425 review + 3,141 quarantine objective checks and incremental semantic/tokenizer evidence. Independent review, rights, target and release gates pending; PR #102 draft, no training or Stage 4.
+
+Stage 3C owner receipt verified at aggregate level: 7,566 legacy objective screens, zero recoveries/corrections; 536 provisional originals with 433/58/45 grouped splits, 22 new semantic peer flags, zero new public/historical near flags at .90. Actual Qwen tokenizer median 118/max 355, final assistant-only mask contract verified on candidates; 8,102 review rows, 65 stratified sample, zero reviewed/approved. Implementation c17cebe CI 6/6. Independent review, dataset rights/quality and 20k approved target unresolved; no training, Stage 4 or merge.
+
+Stage 3D implementation: evidence-bound recovery for three known finance prompt families and confirmed structured inputs, correction copies, private review ledger and prior semantic pair adjudication, 93 new authored cases (629 provisional, 115 numeric / 26 tool / 49 conversations, zero approved). Offline grouped 504/67/58, zero cross-split group overlap, 799/800 public, 244 backend, 400/32/114 regression/challenge/intent, frontend build passed. Actual private 7,566 legacy review, incremental semantic and tokenization await consolidated owner notebook; prior Stage3C receipt CI all six passed. [Stage 3D](STAGE3D_QUALITY_RECOVERY_READINESS.md). No training, protected evaluation or merge.
+
+### Stage 3E (implementation checkpoint)
+Stage 3D owner receipt verified: 7,566 legacy review decisions and 629 original provisional candidates, zero approved. Stage 3E local FP16 AI-review implementation, 60 distinct expansion briefs, resume and mock tests; GPU owner run, semantic clearance, evidence/rights and independent acceptance pending. PR #102 remains draft; Stage 4 blocked.
+
+### Stage 3F implementation checkpoint
+Stage 3E owner completion receipt verified (7,566/7,566, 4,032 valid AI judgments, 393 malformed outputs, 47 new review-only candidates, zero training-approved). Stage 3F: targeted retries and rewrite proposals, evidence-hold pipeline, 32 calibration probes, 35 new authored candidates, semantic cache reuse and gated export/tokenization. Owner execution and independent sign-off remain pending; no merge or V4 training.
+
+## Stage 4 experimental authorization
+
+The owner authorized experimental training on the eligible Stage 3F provisional subset. See [Stage 4 execution and acceptance status](STAGE4_EXPERIMENTAL_V4.md). Owner-side T4 results and independent production acceptance remain pending.

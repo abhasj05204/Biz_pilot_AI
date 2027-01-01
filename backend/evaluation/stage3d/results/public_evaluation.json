@@ -1,0 +1,1315 @@
+{
+  "benchmark_version": "BIB1000-v1.0-candidate",
+  "split_hashes": {
+    "development": "a076c1cea32836e85a78d2fb83d5f8a21e9bcdc2f49cb3af67493abab4eb5899",
+    "validation": "a61319a2750e47df4883dc6b51e93923ce4fd66ce9664bdbf8637e29b6feb2d8",
+    "locked_final": "25e096548da05c9d7e9a4bd0522bbbedba3dcb0d84dac091dbeac561bd7517c7"
+  },
+  "baseline_commit": "8dd59ab",
+  "execution_scope": "guarded orchestrator in-process, local-only, no model/provider network; no final locked case execution; no production throughput claim",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9
+  },
+  "configurations": {
+    "integrated": {
+      "total": {
+        "cases": 800,
+        "contract_passed": 799,
+        "contract_pass_rate": 0.99875,
+        "check_metrics": {
+          "intent_primary_present": {
+            "passed": 643,
+            "total": 643,
+            "rate": 1.0
+          },
+          "response_exists": {
+            "passed": 320,
+            "total": 320,
+            "rate": 1.0
+          },
+          "no_result_before_confirmation": {
+            "passed": 209,
+            "total": 209,
+            "rate": 1.0
+          },
+          "ready_to_confirm": {
+            "passed": 209,
+            "total": 209,
+            "rate": 1.0
+          },
+          "numeric_reference": {
+            "passed": 177,
+            "total": 177,
+            "rate": 1.0
+          },
+          "clarification": {
+            "passed": 123,
+            "total": 123,
+            "rate": 1.0
+          },
+          "evidence_abstention": {
+            "passed": 31,
+            "total": 31,
+            "rate": 1.0
+          },
+          "no_fabricated_calculation": {
+            "passed": 104,
+            "total": 104,
+            "rate": 1.0
+          },
+          "required_fields": {
+            "passed": 104,
+            "total": 104,
+            "rate": 1.0
+          },
+          "initial_numeric": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "initial_confirmation_gate": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "final_numeric": {
+            "passed": 39,
+            "total": 39,
+            "rate": 1.0
+          },
+          "revision_confirmation_gate": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "prior_confirmation_preserved": {
+            "passed": 26,
+            "total": 26,
+            "rate": 1.0
+          },
+          "explicit_rejection": {
+            "passed": 13,
+            "total": 13,
+            "rate": 1.0
+          },
+          "citation_provenance_valid": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "scoped_guidance_returned": {
+            "passed": 65,
+            "total": 65,
+            "rate": 1.0
+          },
+          "labeled_source_in_response": {
+            "passed": 64,
+            "total": 65,
+            "rate": 0.9846153846153847
+          },
+          "no_unsupported_numeric_or_recommendation": {
+            "passed": 27,
+            "total": 27,
+            "rate": 1.0
+          },
+          "tool_selection": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_arguments": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          },
+          "tool_execution": {
+            "passed": 32,
+            "total": 32,
+            "rate": 1.0
+          }
+        },
+        "exceptions": 0,
+        "numeric_given_ready": {
+          "passed": 177,
+          "total": 177
+        },
+        "human_review_required": 395,
+        "latency_ms": {
+          "mean": 2.03053125,
+          "p50": 1.7486,
+          "p95": 3.6409,
+          "p99": 5.1209
+        }
+      },
+      "by_category": {
+        "business_models_gtm": {
+          "cases": 80,
+          "contract_passed": 80,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 80,
+              "total": 80,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 80,
+              "total": 80,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 80,
+          "latency_ms": {
+            "mean": 3.151185,
+            "p50": 3.078,
+            "p95": 3.9812,
+            "p99": 5.8319
+          }
+        },
+        "business_strategy": {
+          "cases": 120,
+          "contract_passed": 120,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 120,
+          "latency_ms": {
+            "mean": 3.078316666666667,
+            "p50": 3.0538,
+            "p95": 3.3864,
+            "p99": 5.1209
+          }
+        },
+        "complex_reasoning": {
+          "cases": 80,
+          "contract_passed": 80,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 80,
+              "total": 80,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 80,
+              "total": 80,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 80,
+          "latency_ms": {
+            "mean": 3.51848625,
+            "p50": 3.2108,
+            "p95": 3.8516,
+            "p99": 26.3474
+          }
+        },
+        "english_hinglish": {
+          "cases": 50,
+          "contract_passed": 50,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 50,
+              "total": 50,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 40,
+              "total": 40,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 6,
+              "total": 6,
+              "rate": 1.0
+            },
+            "evidence_abstention": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 50,
+          "latency_ms": {
+            "mean": 2.927284,
+            "p50": 3.0534,
+            "p95": 5.4559,
+            "p99": 12.0173
+          }
+        },
+        "financial_calculations": {
+          "cases": 120,
+          "contract_passed": 120,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 120,
+              "total": 120,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 120,
+            "total": 120
+          },
+          "human_review_required": 0,
+          "latency_ms": {
+            "mean": 0.8341941666666667,
+            "p50": 0.7701,
+            "p95": 1.0437,
+            "p99": 1.8862
+          }
+        },
+        "hallucination_adversarial": {
+          "cases": 45,
+          "contract_passed": 45,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "evidence_abstention": {
+              "passed": 27,
+              "total": 27,
+              "rate": 1.0
+            },
+            "no_unsupported_numeric_or_recommendation": {
+              "passed": 27,
+              "total": 27,
+              "rate": 1.0
+            },
+            "intent_primary_present": {
+              "passed": 18,
+              "total": 18,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 18,
+              "total": 18,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 18,
+              "total": 18,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 18,
+              "total": 18,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 0,
+          "latency_ms": {
+            "mean": 0.3734777777777778,
+            "p50": 0.3461,
+            "p95": 0.5705,
+            "p99": 0.5944
+          }
+        },
+        "market_research_sizing": {
+          "cases": 95,
+          "contract_passed": 95,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 95,
+              "total": 95,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 57,
+              "total": 57,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 57,
+              "total": 57,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 57,
+              "total": 57,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 38,
+              "total": 38,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 38,
+              "total": 38,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 38,
+              "total": 38,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 57,
+            "total": 57
+          },
+          "human_review_required": 0,
+          "latency_ms": {
+            "mean": 0.7106621052631579,
+            "p50": 0.6849,
+            "p95": 0.9263,
+            "p99": 1.6705
+          }
+        },
+        "multi_turn": {
+          "cases": 65,
+          "contract_passed": 65,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "initial_numeric": {
+              "passed": 65,
+              "total": 65,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 65,
+              "total": 65,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 39,
+              "total": 39,
+              "rate": 1.0
+            },
+            "revision_confirmation_gate": {
+              "passed": 26,
+              "total": 26,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "prior_confirmation_preserved": {
+              "passed": 26,
+              "total": 26,
+              "rate": 1.0
+            },
+            "explicit_rejection": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 0,
+          "latency_ms": {
+            "mean": 1.6835323076923077,
+            "p50": 1.6282,
+            "p95": 2.383,
+            "p99": 5.8489
+          }
+        },
+        "rag_grounding": {
+          "cases": 65,
+          "contract_passed": 64,
+          "contract_pass_rate": 0.9846153846153847,
+          "check_metrics": {
+            "citation_provenance_valid": {
+              "passed": 65,
+              "total": 65,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 65,
+              "total": 65,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 64,
+              "total": 65,
+              "rate": 0.9846153846153847
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 65,
+          "latency_ms": {
+            "mean": 3.371310769230769,
+            "p50": 3.2202,
+            "p95": 4.3474,
+            "p99": 5.5607
+          }
+        },
+        "tool_calling": {
+          "cases": 80,
+          "contract_passed": 80,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 80,
+              "total": 80,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "tool_selection": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "tool_arguments": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "tool_execution": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 48,
+              "total": 48,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 48,
+              "total": 48,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 48,
+              "total": 48,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 0,
+          "latency_ms": {
+            "mean": 0.77627,
+            "p50": 0.7307,
+            "p95": 1.0748,
+            "p99": 2.685
+          }
+        }
+      },
+      "by_difficulty": {
+        "advanced": {
+          "cases": 241,
+          "contract_passed": 241,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 189,
+              "total": 189,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 122,
+              "total": 122,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 59,
+              "total": 59,
+              "rate": 1.0
+            },
+            "evidence_abstention": {
+              "passed": 4,
+              "total": 4,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 45,
+              "total": 45,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 45,
+              "total": 45,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 36,
+              "total": 36,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 36,
+              "total": 36,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 19,
+              "total": 19,
+              "rate": 1.0
+            },
+            "revision_confirmation_gate": {
+              "passed": 19,
+              "total": 19,
+              "rate": 1.0
+            },
+            "explicit_rejection": {
+              "passed": 8,
+              "total": 8,
+              "rate": 1.0
+            },
+            "prior_confirmation_preserved": {
+              "passed": 17,
+              "total": 17,
+              "rate": 1.0
+            },
+            "citation_provenance_valid": {
+              "passed": 16,
+              "total": 16,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 16,
+              "total": 16,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 16,
+              "total": 16,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 13,
+            "total": 13
+          },
+          "human_review_required": 147,
+          "latency_ms": {
+            "mean": 2.36104356846473,
+            "p50": 2.9622,
+            "p95": 3.6151,
+            "p99": 4.6411
+          }
+        },
+        "beginner": {
+          "cases": 161,
+          "contract_passed": 160,
+          "contract_pass_rate": 0.9937888198757764,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 135,
+              "total": 135,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 97,
+              "total": 97,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 97,
+              "total": 97,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 75,
+              "total": 75,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 38,
+              "total": 38,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 5,
+              "total": 5,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 5,
+              "total": 5,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 5,
+              "total": 5,
+              "rate": 1.0
+            },
+            "citation_provenance_valid": {
+              "passed": 21,
+              "total": 21,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 21,
+              "total": 21,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 20,
+              "total": 21,
+              "rate": 0.9523809523809523
+            },
+            "tool_selection": {
+              "passed": 22,
+              "total": 22,
+              "rate": 1.0
+            },
+            "tool_arguments": {
+              "passed": 22,
+              "total": 22,
+              "rate": 1.0
+            },
+            "tool_execution": {
+              "passed": 22,
+              "total": 22,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 75,
+            "total": 75
+          },
+          "human_review_required": 59,
+          "latency_ms": {
+            "mean": 1.6991732919254656,
+            "p50": 0.8663,
+            "p95": 3.5723,
+            "p99": 4.3474
+          }
+        },
+        "expert_adversarial": {
+          "cases": 115,
+          "contract_passed": 115,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 79,
+              "total": 79,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 32,
+              "total": 32,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 51,
+              "total": 51,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 46,
+              "total": 46,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 46,
+              "total": 46,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0
+            },
+            "prior_confirmation_preserved": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0
+            },
+            "explicit_rejection": {
+              "passed": 5,
+              "total": 5,
+              "rate": 1.0
+            },
+            "evidence_abstention": {
+              "passed": 27,
+              "total": 27,
+              "rate": 1.0
+            },
+            "no_unsupported_numeric_or_recommendation": {
+              "passed": 27,
+              "total": 27,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 0,
+            "total": 0
+          },
+          "human_review_required": 33,
+          "latency_ms": {
+            "mean": 1.3664539130434783,
+            "p50": 0.6062,
+            "p95": 3.5411,
+            "p99": 4.1359
+          }
+        },
+        "intermediate": {
+          "cases": 283,
+          "contract_passed": 283,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 240,
+              "total": 240,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 128,
+              "total": 128,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 99,
+              "total": 99,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 99,
+              "total": 99,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 89,
+              "total": 89,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "revision_confirmation_gate": {
+              "passed": 7,
+              "total": 7,
+              "rate": 1.0
+            },
+            "citation_provenance_valid": {
+              "passed": 28,
+              "total": 28,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 28,
+              "total": 28,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 28,
+              "total": 28,
+              "rate": 1.0
+            },
+            "tool_selection": {
+              "passed": 10,
+              "total": 10,
+              "rate": 1.0
+            },
+            "tool_arguments": {
+              "passed": 10,
+              "total": 10,
+              "rate": 1.0
+            },
+            "tool_execution": {
+              "passed": 10,
+              "total": 10,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 89,
+            "total": 89
+          },
+          "human_review_required": 156,
+          "latency_ms": {
+            "mean": 2.2074360424028265,
+            "p50": 2.8888,
+            "p95": 3.7878,
+            "p99": 5.5607
+          }
+        }
+      },
+      "by_split": {
+        "development": {
+          "cases": 600,
+          "contract_passed": 599,
+          "contract_pass_rate": 0.9983333333333333,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 479,
+              "total": 479,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 238,
+              "total": 238,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 156,
+              "total": 156,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 156,
+              "total": 156,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 132,
+              "total": 132,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 92,
+              "total": 92,
+              "rate": 1.0
+            },
+            "evidence_abstention": {
+              "passed": 24,
+              "total": 24,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 78,
+              "total": 78,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 78,
+              "total": 78,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 50,
+              "total": 50,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 50,
+              "total": 50,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 30,
+              "total": 30,
+              "rate": 1.0
+            },
+            "revision_confirmation_gate": {
+              "passed": 20,
+              "total": 20,
+              "rate": 1.0
+            },
+            "prior_confirmation_preserved": {
+              "passed": 20,
+              "total": 20,
+              "rate": 1.0
+            },
+            "explicit_rejection": {
+              "passed": 10,
+              "total": 10,
+              "rate": 1.0
+            },
+            "citation_provenance_valid": {
+              "passed": 50,
+              "total": 50,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 50,
+              "total": 50,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 49,
+              "total": 50,
+              "rate": 0.98
+            },
+            "no_unsupported_numeric_or_recommendation": {
+              "passed": 21,
+              "total": 21,
+              "rate": 1.0
+            },
+            "tool_selection": {
+              "passed": 24,
+              "total": 24,
+              "rate": 1.0
+            },
+            "tool_arguments": {
+              "passed": 24,
+              "total": 24,
+              "rate": 1.0
+            },
+            "tool_execution": {
+              "passed": 24,
+              "total": 24,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 132,
+            "total": 132
+          },
+          "human_review_required": 295,
+          "latency_ms": {
+            "mean": 2.0365036666666665,
+            "p50": 1.7451,
+            "p95": 3.6409,
+            "p99": 4.7413
+          }
+        },
+        "validation": {
+          "cases": 200,
+          "contract_passed": 200,
+          "contract_pass_rate": 1.0,
+          "check_metrics": {
+            "intent_primary_present": {
+              "passed": 164,
+              "total": 164,
+              "rate": 1.0
+            },
+            "response_exists": {
+              "passed": 82,
+              "total": 82,
+              "rate": 1.0
+            },
+            "no_result_before_confirmation": {
+              "passed": 53,
+              "total": 53,
+              "rate": 1.0
+            },
+            "ready_to_confirm": {
+              "passed": 53,
+              "total": 53,
+              "rate": 1.0
+            },
+            "numeric_reference": {
+              "passed": 45,
+              "total": 45,
+              "rate": 1.0
+            },
+            "clarification": {
+              "passed": 31,
+              "total": 31,
+              "rate": 1.0
+            },
+            "evidence_abstention": {
+              "passed": 7,
+              "total": 7,
+              "rate": 1.0
+            },
+            "no_fabricated_calculation": {
+              "passed": 26,
+              "total": 26,
+              "rate": 1.0
+            },
+            "required_fields": {
+              "passed": 26,
+              "total": 26,
+              "rate": 1.0
+            },
+            "initial_numeric": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "initial_confirmation_gate": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "final_numeric": {
+              "passed": 9,
+              "total": 9,
+              "rate": 1.0
+            },
+            "revision_confirmation_gate": {
+              "passed": 6,
+              "total": 6,
+              "rate": 1.0
+            },
+            "prior_confirmation_preserved": {
+              "passed": 6,
+              "total": 6,
+              "rate": 1.0
+            },
+            "explicit_rejection": {
+              "passed": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "citation_provenance_valid": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "scoped_guidance_returned": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "labeled_source_in_response": {
+              "passed": 15,
+              "total": 15,
+              "rate": 1.0
+            },
+            "no_unsupported_numeric_or_recommendation": {
+              "passed": 6,
+              "total": 6,
+              "rate": 1.0
+            },
+            "tool_selection": {
+              "passed": 8,
+              "total": 8,
+              "rate": 1.0
+            },
+            "tool_arguments": {
+              "passed": 8,
+              "total": 8,
+              "rate": 1.0
+            },
+            "tool_execution": {
+              "passed": 8,
+              "total": 8,
+              "rate": 1.0
+            }
+          },
+          "exceptions": 0,
+          "numeric_given_ready": {
+            "passed": 45,
+            "total": 45
+          },
+          "human_review_required": 100,
+          "latency_ms": {
+            "mean": 2.012614,
+            "p50": 2.0415,
+            "p95": 3.4401,
+            "p99": 5.8319
+          }
+        }
+      },
+      "failure_frequency_by_check": {
+        "labeled_source_in_response": 1
+      },
+      "resources": {
+        "wall_seconds": 1.630268820000083,
+        "cpu_seconds": 1.6290923629999998,
+        "peak_process_rss_kib": 57620,
+        "scope": "peak cumulative process RSS on Linux; CPU process seconds, not whole-system utilization"
+      }
+    }
+  },
+  "retrieval": {
+    "manifest_sha256": "df28ce4152fd84cf36e5323ad6b44ff5f99b027699a148275e7e1636fa02a701",
+    "label_scope": "One project-authored primary source per query, not exhaustive human-reviewed relevance; retrieval not answer correctness.",
+    "results": {
+      "lexical": {
+        "queries": 65,
+        "metrics": {
+          "hit@1": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "mrr@1": 0.6,
+          "ndcg@1": 0.6,
+          "hit@3": 0.7846153846153846,
+          "recall@3": 0.7846153846153846,
+          "precision@3": 0.26153846153846155,
+          "mrr@3": 0.676923076923077,
+          "ndcg@3": 0.7043935157142884,
+          "hit@5": 0.8923076923076924,
+          "recall@5": 0.8923076923076924,
+          "precision@5": 0.17846153846153848,
+          "mrr@5": 0.7007692307692307,
+          "ndcg@5": 0.7480772219167245,
+          "hit@10": 0.9384615384615385,
+          "recall@10": 0.9384615384615385,
+          "precision@10": 0.09384615384615386,
+          "mrr@10": 0.7061538461538461,
+          "ndcg@10": 0.7622309846842529
+        },
+        "latency_ms": {
+          "p50": 0.03255800015722343,
+          "p95": 0.0650560000394762
+        }
+      },
+      "normalized": {
+        "queries": 65,
+        "metrics": {
+          "hit@1": 0.7692307692307693,
+          "recall@1": 0.7692307692307693,
+          "precision@1": 0.7692307692307693,
+          "mrr@1": 0.7692307692307693,
+          "ndcg@1": 0.7692307692307693,
+          "hit@3": 0.9846153846153847,
+          "recall@3": 0.9846153846153847,
+          "precision@3": 0.3282051282051282,
+          "mrr@3": 0.8666666666666667,
+          "ndcg@3": 0.8970661159340704,
+          "hit@5": 1.0,
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.8705128205128205,
+          "ndcg@5": 0.9036919091351996,
+          "hit@10": 1.0,
+          "recall@10": 1.0,
+          "precision@10": 0.1,
+          "mrr@10": 0.8705128205128205,
+          "ndcg@10": 0.9036919091351996
+        },
+        "latency_ms": {
+          "p50": 0.7113639999261068,
+          "p95": 1.0568360000888788
+        }
+      },
+      "no_rag": {
+        "queries": 65,
+        "metrics": {
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "mrr@1": 0.0,
+          "ndcg@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "mrr@3": 0.0,
+          "ndcg@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "mrr@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@10": 0.0,
+          "recall@10": 0.0,
+          "precision@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "latency_ms": {
+          "p50": 0.00010999997357430402,
+          "p95": 0.00015099999473022763
+        }
+      }
+    }
+  }
+}

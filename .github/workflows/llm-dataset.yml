@@ -1,7 +1,7 @@
 name: LLM dataset validation
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, "intelligence/stage2-bib1000"]
     paths:
       - 'llm/**'
       - '.github/workflows/llm-dataset.yml'
@@ -18,6 +18,44 @@ jobs:
           python-version: '3.13'
       - run: python -m unittest discover -s llm -p test_finance_dataset.py
       - run: python llm/generate_finance_dataset.py finance-dataset
+      - run: python llm/stage3/quality.py --public backend/evaluation/bib1000/data --out stage3-candidates
+      - run: python -m pip install 'scikit-learn>=1.4,<2' 'jsonschema>=4.20,<5'
+      - run: python -m unittest discover -s llm -p test_stage3b_refinement.py -v
+      - run: python llm/stage3b/build_notebook.py
+      - run: python llm/stage3b/refine.py --public backend/evaluation/bib1000/data --out stage3b-candidates
+      - run: python -m unittest discover -s llm -p test_stage3c_admission.py -v
+      - run: python llm/stage3c/build_notebook.py
+      - run: python llm/stage3c/pipeline.py --public backend/evaluation/bib1000/data --out stage3c-candidates
+      - run: python -m unittest discover -s llm -p test_stage3d_quality.py -v
+      - run: python llm/stage3d/build_notebook.py
+      - run: python -m unittest discover -s llm -p test_stage3e_adjudication.py -v
+      - run: python llm/stage3e/build_notebook.py
+      - run: python -m unittest discover -s llm -p test_stage3f_remediation.py -v
+      - run: python llm/stage3f/build_notebook.py
+      - run: python -m pip install fastapi pydantic-settings
+      - run: python -m unittest discover -s llm -p test_stage4_experimental.py -v
+      - run: python llm/stage4/build_notebook.py
+      - run: python llm/stage3d/run_d.py --public backend/evaluation/bib1000/data --out stage3d-candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3d-candidate-quality-report
+          path: |
+            stage3d-candidates/stage3d_report.json
+            stage3d-candidates/stage3d_manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3c-candidate-quality-report
+          path: stage3c-candidates/stage3c_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3b-candidate-quality-report
+          path: stage3b-candidates/stage3b_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-candidate-quality-manifest
+          path: |
+            stage3-candidates/manifest.json
+            stage3-candidates/quarantine.json
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-finance-instructions

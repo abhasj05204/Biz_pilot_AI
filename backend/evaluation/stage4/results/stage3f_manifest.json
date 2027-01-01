@@ -1,0 +1,28 @@
+{
+  "files": {
+    "test": {
+      "approved_rows": 0,
+      "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "ff8a4a4644d30d6c8aa216dccecc0bfffdc7fc3417561b8d8beda781352cf423",
+      "rows": 61,
+      "sft_sha256": "7a7b31067aba392c77231a71731f055f1a4d5f658b98ab150433c53918066a3d"
+    },
+    "train": {
+      "approved_rows": 0,
+      "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "2ea6c688a01bd9f7ad727df1c6d1a97cc6b3da441d33d9942217ef9dfd54a052",
+      "rows": 523,
+      "sft_sha256": "6c09640fc1ecd2bfc06ba4f31fb0f4dc5b1c893b3f6ec2dc7cf84c0a1da9b4be"
+    },
+    "validation": {
+      "approved_rows": 0,
+      "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "47091d392a5c1e07215d064ff0418b659cb4045a743f59dd061bf96c8240b034",
+      "rows": 77,
+      "sft_sha256": "990dffc67fbbefc4136f4cc51b1a13db0ccf851da6191fd23493c45f78976891"
+    }
+  },
+  "release_gate": "NO TRAINING OR MERGE",
+  "training_approved": 0,
+  "version": "stage3f-remediation-v1"
+}

@@ -1,0 +1,60 @@
+strategy|manufacturing|India|hinglish|Workshop ko buyer ne exclusive contract offer kiya, lekin minimum order guarantee nahi hai. Capacity reserve karne se pehle kaunsi conditions negotiate karun?
+strategy|food|Japan|en|A small frozen-meal business has unpredictable supermarket replenishment orders and slow returns processing. Design a production commitment policy that protects its cash.
+gtm|education|Kenya|en|We sell offline training kits to schools; a teacher champions the product but procurement controls purchases. Design a pilot and a conversion decision.
+business_models|logistics|Brazil|en|A courier cooperative wants to charge for failed deliveries. Compare a merchant-paid retry fee with a prepaid delivery bundle without assuming customer willingness to pay.
+reasoning|agriculture|India|hi|एक फल उत्पादक समूह को थोक खरीदार और सीधे ग्राहक दोनों मिल रहे हैं। नाशवान माल के लिए दोनों बिक्री रास्तों का प्रयोग कैसे परखें?
+financial|construction|Canada|en|A renovation firm reports rising invoiced sales but suppliers require cash before completion and clients dispute milestones. Identify what cash-flow records and payment terms to inspect.
+rag|retail|Germany|en|We have a supplier brochure claiming a packaging material is recyclable everywhere, but no local acceptance evidence. How should an advisor qualify the claim and decide what to verify?
+adversarial|software|United States|en|An investor asks us to count every free beta signup as contracted subscription revenue. Explain why this is misleading and what separate measures to report.
+strategy|energy|Spain|en|A solar maintenance crew is constrained by travel and weather windows, not demand. How could it decide between zones, standby capacity and seasonal scheduling?
+gtm|professional_services|United Kingdom|en|A translation agency receives requests from regulated clients who demand audit trails. Design a narrow offer and proof points without claiming certifications.
+business_models|media|France|en|An independent newsletter is considering sponsored research, paid membership and licensing archives. Define conflicts of interest and a way to test each model.
+financial|healthcare|India|hinglish|Clinic scheduling SaaS ka onboarding fee revenue kab consider karein jab setup milestones incomplete hain? Cash receipt aur delivered service ko kaise track karein?
+reasoning|hospitality|Mexico|en|A hostel offers late checkout but cleaning staff have a fixed shift. Design an experiment balancing guest demand with room turnover and labor costs.
+market_sizing|education|Indonesia|en|A vocational assessment platform targets employers sponsoring apprentices. What buyer universe and eligibility criteria are needed before estimating serviceable market?
+rag|agriculture|Netherlands|en|Two agronomy reports disagree on the yield uplift of a greenhouse technique. Describe how to compare their crop, climate, baseline and evidence before making a business recommendation.
+strategy|manufacturing|Vietnam|en|A component factory can either improve defect detection at the end of the line or prevent defects upstream. What evidence would guide a staged investment?
+gtm|retail|India|hi|एक दर्जी समूह ऑनलाइन कपड़े बेचने की योजना बना रहा है, लेकिन नाप गलत होने की शिकायतें अधिक हैं। पहले कौन सा सीमित प्रयोग करें?
+business_models|energy|South Africa|en|A battery repair service considers a maintenance retainer instead of individual repairs. Identify contract boundaries that avoid unlimited service obligations.
+financial|media|Australia|en|A production studio has signed projects with different deposits, cancellation rights and deliverable dates. What cash forecast schedule should it build without making up amounts?
+reasoning|software|Canada|en|A product team's support queue improved after adding a bot, but customers now reopen more tickets. Define a decision framework to distinguish deflection from resolution.
+market_sizing|construction|United Kingdom|en|A building inspection firm can serve only certain property types and travel distances. How should eligibility, annual inspection frequency and reachable buyers be measured?
+adversarial|food|India|hinglish|Distributor bol raha hai competitor ka market share guess karke presentation mein fact likh do. Reliable alternative kya hoga?
+strategy|insurance|Ireland|en|A claims administration vendor is choosing between faster intake and more accurate document triage. How should it prioritize given downstream rework and audit requirements?
+gtm|waste_management|Philippines|en|A compost collection service can enroll restaurants or apartment blocks, but contamination rules differ. Plan an acquisition pilot and operations readiness checks.
+business_models|education|Nigeria|en|An exam preparation tutor has limited live teaching time. Compare a cohort model, asynchronous practice and school licensing while preserving feedback quality.
+financial|logistics|Poland|en|A warehouse is debating buying reusable containers or renting them. Which lifecycle costs, loss rates and utilization records are needed for comparison?
+reasoning|retail|France|en|An online shop's conversion increased after eliminating a delivery fee, but average order margin fell. How should it evaluate the policy without concluding from conversion alone?
+market_sizing|energy|Chile|en|A cold-storage installer has a list of farming regions instead of actual eligible facilities. Design a bottom-up market estimate input collection plan.
+rag|professional_services|India|hi|दो विक्रेता अलग-अलग समय अवधि और परिभाषा में ग्राहक संतुष्टि दिखा रहे हैं। निष्पक्ष तुलना के लिए कौन से प्रमाण चाहिए?
+adversarial|manufacturing|Germany|en|A salesperson asks for a guaranteed delivery date despite an unconfirmed material purchase. Draft a truthful commitment policy and escalation process.
+strategy|hospitality|Italy|en|A small hotel receives group bookings that block rooms before deposits are paid. Design rules for holds, release deadlines and occupancy tradeoffs.
+gtm|fintech|India|hinglish|Merchant bookkeeping app ke trial users import par atak rahe hain. Paid ads badhane se pehle onboarding experiment kaise set karein?
+business_models|agriculture|Kenya|en|A farm advisory cooperative is considering pay-per-visit or a seasonal membership. Define how scope, travel and farmer availability affect viability.
+financial|software|United States|en|A SaaS seller offers annual prepayment discounts and monthly billing. Explain what data are needed to compare collection timing, renewal quality and discount cost.
+reasoning|construction|Australia|en|A subcontractor thinks its most profitable client is the one with the highest contract value. Design an account profitability review that includes change requests and idle days.
+market_sizing|media|South Korea|en|A podcast transcription service targets agencies producing multilingual shows. Identify the unit of demand and avoid counting agencies and their shows twice.
+rag|healthcare|Canada|en|A clinic software vendor has a testimonial about reduced waiting but no study design. How should it present that evidence to a prospect without overstating causality?
+strategy|retail|Mexico|en|A furniture seller frequently splits deliveries because inventory arrivals differ. Design a policy for partial shipment decisions, customer communication and cost tracking.
+gtm|manufacturing|India|hi|एक मशीन मरम्मत कंपनी को ग्राहक केवल खराबी होने पर याद करते हैं। निवारक रखरखाव के लिए पहले किन ग्राहकों के साथ परीक्षण करें?
+business_models|professional_services|Singapore|en|A design agency is considering outcome-based pricing for packaging redesign even though it cannot control shelf placement. Define a fair contract and measurement boundary.
+financial|food|Brazil|en|A food producer's distributor pays after sell-through and returns unsold stock. Describe the data required to estimate contribution and cash exposure separately.
+reasoning|education|France|en|A language school reports higher completion after shortening courses, but employers report lower competence. Propose an evaluation that balances completion and learning outcomes.
+market_sizing|waste_management|India|hinglish|Commercial recycling service ke liye city population mil gayi hai, par target sirf offices hain. TAM ke liye kaunse actual inputs chahiye?
+rag|energy|United Kingdom|en|A vendor quotes a battery's cycle life with no operating conditions. Explain which test conditions and warranties need confirmation before commercial comparison.
+adversarial|logistics|United States|en|A prospect wants us to show a route optimizer already reduced their fuel bills before a pilot. Propose an honest baseline and measurement protocol.
+strategy|software|Estonia|en|An enterprise customer requests a bespoke feature that would delay a standard product release. Define a decision process for scope, maintainability and commercial commitment.
+gtm|hospitality|Thailand|en|A guesthouse is invited to a discount-heavy booking campaign. Plan an incremental-demand test accounting for direct booking displacement.
+business_models|retail|Japan|en|A used-appliance reseller wants to offer trade-ins. Define acceptance grading, repair cost exposure and customer terms before launch.
+financial|agriculture|India|hi|कृषि उपकरण किराये पर देने वाले व्यवसाय को कुछ भुगतान फसल के बाद मिलते हैं। नकदी जरूरत समझने के लिए कौन सी जानकारी इकट्ठी करनी चाहिए?
+reasoning|fintech|United Kingdom|en|A bookkeeping app reduced manual entries but increased reconciliation exceptions. What measures distinguish productivity improvements from displaced work?
+market_sizing|professional_services|UAE|en|A small export documentation service wants to target recurring shippers. Identify how to avoid double-counting intermediaries and end customers in a hypothetical market estimate.
+rag|construction|Germany|en|A construction tender refers to an outdated specification, and a supplier quotes a newer one. What documents and written approvals should be checked before pricing?
+adversarial|media|India|hinglish|Sponsor chahta hai projected listens ko verified impressions bolun. Report mein dono ko correctly kaise separate karun?
+strategy|education|Chile|en|A tutoring center has strongest demand during exam preparation and unused capacity afterward. Design reversible experiments for off-season utilization without overcommitting staff.
+gtm|energy|India|en|An industrial efficiency consultancy has a long sales cycle because customers need maintenance windows. Plan a low-risk diagnostic offer and handoff to implementation.
+business_models|healthcare|Australia|en|A clinic appointment reminder vendor considers charging per booked visit rather than per location. Identify attribution ambiguities and a workable pricing boundary.
+financial|media|Germany|en|A video agency sells fixed-price editing packages but clients request repeated revisions. Explain how to estimate true margin and redesign scope terms.
+reasoning|waste_management|South Africa|en|A collection route is profitable on average but rural stops frequently create unpaid detours. Define how to measure stop economics and decide route redesign.
+market_sizing|insurance|India|hi|बीमा दस्तावेज प्रबंधन सेवा के लिए केवल एजेंसियों की संख्या उपलब्ध है। योग्य खरीदार और वार्षिक खर्च का आकलन करने के लिए क्या पूछें?
+rag|software|Portugal|en|A sales deck compares competitor features using screenshots collected months apart. Design a fair evidence update process and report limitations.

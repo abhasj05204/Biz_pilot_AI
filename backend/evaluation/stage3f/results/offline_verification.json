@@ -1,0 +1,43 @@
+{
+  "calibration_development_probes": 32,
+  "local_tests": {
+    "backend": 244,
+    "challenge": {
+      "passed": 32,
+      "total": 32
+    },
+    "frontend_build": "pass",
+    "intent": {
+      "passed": 114,
+      "total": 114
+    },
+    "public_integrated": {
+      "passed": 799,
+      "total": 800
+    },
+    "regression": {
+      "passed": 400,
+      "total": 400
+    },
+    "stage3_dataset": 43,
+    "stage3f_targeted": 13
+  },
+  "new_authored": 35,
+  "new_cases_with_no_nonsemantic_flags": 35,
+  "original_calibration_replay_probes": 3,
+  "owner_gpu": "pending",
+  "prior_originals": 629,
+  "rag_sources_hash_verified": 28,
+  "scope": "offline authored candidate and public lexical checks only; no owner legacy rows or real semantic run",
+  "screen": {
+    "flag_counts": {
+      "semantic_pending": 35
+    },
+    "new_rows": 35,
+    "semantic": {
+      "status": "not_run"
+    },
+    "unflagged": 0
+  },
+  "training_approved": 0
+}

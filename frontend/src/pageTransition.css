@@ -1,8 +1,8 @@
 .bp-page-transition{
  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
- overflow:hidden;isolation:isolate;background:var(--bp-bg);
+ overflow:hidden;isolation:isolate;background:var(--bp-bg);pointer-events:none;
  background:radial-gradient(ellipse at 50% 43%,var(--bp-glow),transparent 62%),var(--bp-bg);
- animation:bp-transition-enter 120ms ease-out both;
+ animation:bp-transition-enter 120ms ease-out both,bp-transition-watchdog 1ms steps(1,end) 6s forwards;
 }
 .bp-transition-halo{
  position:absolute;width:min(70vw,660px);aspect-ratio:1;border-radius:50%;z-index:-1;
@@ -17,6 +17,8 @@
 .bp-page-transition[data-page-transition=metal] .bp-transition-halo{background:radial-gradient(circle,#c9953930,transparent 66%);box-shadow:0 0 80px #c995391a,inset 0 0 48px #c9953920}
 .bp-page-transition-settled .bp-loader-word span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;background-position:0 0!important}
 .bp-page-transition-exit{animation:bp-transition-exit 180ms ease-in both;pointer-events:none}
+/* A purely decorative layer must never keep a page visually blocked if animation timers stall. */
+@keyframes bp-transition-watchdog{to{visibility:hidden}}
 @keyframes bp-transition-enter{from{opacity:0}to{opacity:1}}
 @keyframes bp-transition-exit{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.bp-page-transition{display:none}}
