@@ -1,0 +1,42 @@
+name: Local demo release
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  authenticated-docker-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Launch actual stack
+        run: python demo.py --no-browser
+      - name: Exercise real authenticated API through web proxy
+        run: python scripts/demo_smoke.py
+      - name: Disposable stack backup, restore and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > /tmp/bizpilot-demo.dump
+          test -s /tmp/bizpilot-demo.dump
+          docker compose exec -T db sh -c 'createdb -U "$POSTGRES_USER" bizpilot_release_restore_check'
+          docker compose exec -T db sh -c 'pg_restore --exit-on-error -U "$POSTGRES_USER" -d bizpilot_release_restore_check' < /tmp/bizpilot-demo.dump
+          docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d bizpilot_release_restore_check -At -c "SELECT count(*) FROM conversation_projects"' | grep -x 1
+          docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d bizpilot_release_restore_check -At -c "SELECT count(*) FROM saved_plans"' | grep -x 1
+          docker compose restart api db
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/ready; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/ready
+          docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -c "SELECT count(*) FROM saved_plans"' | grep -x 1
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down -v

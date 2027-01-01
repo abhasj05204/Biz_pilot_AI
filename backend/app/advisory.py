@@ -70,7 +70,7 @@ def local_option(query):
 
 def render(topic, turns, option):
     query = " ".join(turns)
-    hindi = bool(re.search(r"\b(kaise|mera|meri|batao|kya|chahiye|karo|karu|mujhe|hai|liye|badha)\b", query, re.I))
+    hindi = bool(re.search(r"[\u0900-\u097f]", query) or re.search(r"\b(kaise|mera|meri|batao|kya|chahiye|karo|karu|mujhe|hai|liye|badha)\b", query, re.I))
     advice = OPTIONS[topic][option][int(hindi)]
     return " ".join(filter(None, (advice, contextual_test(turns, hindi))))
 

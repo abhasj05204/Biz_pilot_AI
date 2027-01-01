@@ -1,4 +1,5 @@
 """Run python demo.py from a checkout with Docker Desktop running."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,9 @@ def check():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-browser", action="store_true", help="Verify the stack without opening a browser")
+    args = parser.parse_args()
     os.chdir(ROOT)
     configure(ROOT)
     subprocess.run(["docker", "compose", "up", "--build", "-d"], check=True)
@@ -54,7 +58,8 @@ def main():
         else:
             print("API, database readiness, workspace HTML and auth proxy passed.", SITE)
             print("Sign in, analyze Meal subscription, save, reopen and export PDF.")
-            webbrowser.open(SITE)
+            if not args.no_browser:
+                webbrowser.open(SITE)
             return
 
 
@@ -63,3 +68,4 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         sys.exit(f"Launch failed. Check Docker Desktop and .env. {error}")
+

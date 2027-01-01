@@ -1,6 +1,7 @@
 """Conservative retrieval normalization for the existing local knowledge index."""
 import re
 from .retrieval import tokens
+from .language import normalize_hindi
 
 # Phrase-level translations, not a claim of general multilingual understanding.
 PHRASES = {
@@ -15,11 +16,35 @@ PHRASES = {
 }
 STOP = frozenset("""a an the is are was were be been being how what which where when why who do does did can could should would will i we my our me us you your for of on to in at by from with and or as about please tell give show help need want business question plan information ka ki ke ko se aur hai hain tha thi kaise kya karu karo chahiye batao mein me liye mujhe mera meri""".split())
 
+# Small domain vocabulary for morphology and conceptual synonyms. These
+# expand the query across all sources, not source-specific answer mappings.
+CONCEPTS = (
+    (r"\b(?:person|people|individual)\b.{0,45}\b(?:paying|pays|purchasing)\b", "buyer customer end user"),
+    (r"\b(?:one[- ]off|one[- ]time|single purchase|discrete purchase)\b", "direct sales discrete purchases"),
+    (r"\b(?:periodically|recurring benefit|repeating benefit|recurring payment)\b", "subscriptions recurring value"),
+    (r"\b(?:refunds?|discounts?|discounting)\b", "pricing payment fees refunds discounts"),
+    (r"\b(?:per[- ]order contribution|list price|unit contribution)\b", "selling price variable fulfillment costs contribution margin payment fees refunds discounts"),
+    (r"\b(?:invoice|invoiced|receivables)\b.{0,65}\b(?:later|delay|cash|collection|credit)\b", "cash collected collection delays working capital"),
+    (r"\b(?:fragile|breakable|perishable)\b.{0,35}\b(?:stock|inventory|goods|items)\b", "physical inventory risk quality control spoilage delivery reliability"),
+    (r"\b(?:damaged|returned|rejected|unsold)\b.{0,50}\b(?:stock|merchandise|purchases|clothing|goods|items|inventory)\b", "retail damaged stock returns stock turnover return rates"),
+    (r"\b(?:subcontractors?|subcontracting|outsourced service)\b", "subcontractor costs delivery hours utilization service fees"),
+    (r"\b(?:timeliness|punctuality|timely delivery)\b", "on time delivery delivery windows"),
+    (r"\b(?:order again|reorder|reorders|buy again)\b", "repeat orders repeat purchase renewal"),
+)
 def normalize_query(query):
-    q = query.casefold()
+    q = normalize_hindi(query.casefold())
     for phrase, replacement in sorted(PHRASES.items(), key=lambda p: -len(p[0])):
         q = re.sub(r"\b"+re.escape(phrase)+r"\b",replacement,q)
-    return " ".join(t for t in tokens(q) if t not in STOP)
+    concepts = [extra for pattern, extra in CONCEPTS if re.search(pattern, q)]
+    # Retain original vocabulary; deduplicate expansion terms to avoid inflated
+    # term frequencies and preserve ordinary ranking where no concept matches.
+    original = [t for t in tokens(q) if t not in STOP]
+    seen = set(original)
+    for extra in concepts:
+        for term in tokens(extra):
+            if term not in seen and term not in STOP:
+                original.append(term); seen.add(term)
+    return " ".join(original)
 
 def factual_request(query):
     # Explicit freshness/date or a named numerical market fact is never inferred
