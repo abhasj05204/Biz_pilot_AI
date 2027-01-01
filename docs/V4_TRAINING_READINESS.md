@@ -24,3 +24,7 @@ Stage3D conditional plan from `llm/stage3d/plan.py`: pinned base, T4 FP16 NF4 do
 
 ### Stage 3F checkpoint
 Stage3E completed 7,566 dispositions and 4,032 valid AI reviews; 47 new AI review-only examples, 629 original provisional rows and zero approved. Stage3F implements targeted remediation and actual owner tokenizer checks. Conditional rank/LR/batch/epoch schedule remains in llm/stage3d/plan.py. Colab records observed hardware and optional native NF4 quant/dequant, not actual backward-pass readiness. No approved dataset, independent acceptance or Stage2 release, no V4 model execution.
+
+## Stage 4 experimental authorization
+
+The owner authorized experimental training on the eligible Stage 3F provisional subset. See [Stage 4 execution and acceptance status](STAGE4_EXPERIMENTAL_V4.md). Owner-side T4 results and independent production acceptance remain pending.

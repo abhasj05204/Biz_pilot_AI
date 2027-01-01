@@ -1,0 +1,687 @@
+{
+  "approved_target": 20000,
+  "by_prior_status": {
+    "ai_favorable_review_only": {
+      "prior_ai_favorable_review_only": 921
+    },
+    "ai_revision_or_review": {
+      "ai_corrected_review_only": 1,
+      "revision_rejected_or_held": 892
+    },
+    "evidence_review": {
+      "evidence_excluded_pending_verification": 2218
+    },
+    "invalid_model_output_hold": {
+      "retried_adequate_review_only": 393
+    },
+    "prior_hard_hold": {
+      "retained_hard_hold": 1397
+    },
+    "source_or_split_hold": {
+      "retained_hard_hold": 1744
+    }
+  },
+  "calibration_before": [
+    {
+      "expected_favorable": false,
+      "observed_favorable": false,
+      "pass": true
+    },
+    {
+      "expected_favorable": true,
+      "observed_favorable": false,
+      "pass": false
+    },
+    {
+      "expected_favorable": false,
+      "observed_favorable": false,
+      "pass": true
+    }
+  ],
+  "candidate_screen": {
+    "flag_counts": {
+      "semantic_peer_hold": 3
+    },
+    "new_rows": 82,
+    "semantic": {
+      "fresh_embeddings": 82,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "prior_embeddings_reused": 9383,
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "scope": "first user prompt; similarity is a hold signal, not proof",
+      "status": "completed",
+      "threshold": 0.9
+    },
+    "unflagged": 79
+  },
+  "dataset": {
+    "cross_split_group_overlap": 0,
+    "distributions": {
+      "category": {
+        "adversarial": 48,
+        "business_models": 62,
+        "conversation": 39,
+        "financial": 97,
+        "gtm": 65,
+        "language": 31,
+        "market_sizing": 54,
+        "rag": 65,
+        "reasoning": 80,
+        "strategy": 63,
+        "tool_calling": 57
+      },
+      "difficulty": {
+        "advanced": 377,
+        "intermediate": 284
+      },
+      "industry": {
+        "agriculture": 41,
+        "construction": 18,
+        "education": 47,
+        "energy": 14,
+        "financial_services": 1,
+        "fintech": 20,
+        "food": 35,
+        "healthcare": 24,
+        "hospitality": 34,
+        "human_resources": 13,
+        "insurance": 13,
+        "logistics": 41,
+        "manufacturing": 53,
+        "marketplace": 32,
+        "media": 17,
+        "professional_services": 39,
+        "retail": 74,
+        "saas": 40,
+        "service": 27,
+        "software": 41,
+        "waste_management": 15,
+        "wholesale": 22
+      },
+      "kind": {
+        "abstention": 56,
+        "advisory": 372,
+        "clarification": 32,
+        "conversation": 50,
+        "numeric": 123,
+        "tool": 28
+      },
+      "language": {
+        "en": 584,
+        "hi": 31,
+        "hinglish": 46
+      },
+      "region": {
+        "Australia": 32,
+        "Brazil": 28,
+        "Canada": 40,
+        "Chile": 12,
+        "France": 28,
+        "Germany": 32,
+        "India": 198,
+        "Indonesia": 10,
+        "Ireland": 13,
+        "Italy": 9,
+        "Japan": 24,
+        "Kenya": 23,
+        "Mexico": 21,
+        "Morocco": 1,
+        "Netherlands": 9,
+        "Nigeria": 3,
+        "Philippines": 2,
+        "Poland": 14,
+        "Portugal": 11,
+        "Singapore": 15,
+        "South Africa": 16,
+        "South Korea": 3,
+        "Spain": 12,
+        "Sweden": 9,
+        "Thailand": 2,
+        "Turkey": 6,
+        "United Arab Emirates": 7,
+        "United Kingdom": 38,
+        "United States": 32,
+        "Vietnam": 11
+      }
+    },
+    "files": {
+      "test": {
+        "approved_rows": 0,
+        "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate_sha256": "ff8a4a4644d30d6c8aa216dccecc0bfffdc7fc3417561b8d8beda781352cf423",
+        "rows": 61,
+        "sft_sha256": "7a7b31067aba392c77231a71731f055f1a4d5f658b98ab150433c53918066a3d"
+      },
+      "train": {
+        "approved_rows": 0,
+        "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate_sha256": "2ea6c688a01bd9f7ad727df1c6d1a97cc6b3da441d33d9942217ef9dfd54a052",
+        "rows": 523,
+        "sft_sha256": "6c09640fc1ecd2bfc06ba4f31fb0f4dc5b1c893b3f6ec2dc7cf84c0a1da9b4be"
+      },
+      "validation": {
+        "approved_rows": 0,
+        "approved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate_sha256": "47091d392a5c1e07215d064ff0418b659cb4045a743f59dd061bf96c8240b034",
+        "rows": 77,
+        "sft_sha256": "990dffc67fbbefc4136f4cc51b1a13db0ccf851da6191fd23493c45f78976891"
+      }
+    },
+    "generated_review_only": 47,
+    "generated_semantically_unflagged": 47,
+    "loss_mask": {
+      "final_assistant_loss_tokens": 26746,
+      "masked_prefix_tokens": 68269,
+      "policy": "final assistant only; all prior turns masked, no truncation applied; template suffix included",
+      "right_truncation_would_drop_assistant_tokens": {
+        "1024": 0,
+        "2048": 0,
+        "4096": 0,
+        "512": 0
+      },
+      "rows": 661,
+      "status": "completed",
+      "total_tokens": 95015
+    },
+    "machine_validated_provisional": 661,
+    "new_authored_machine_validated": 32,
+    "new_authored_proposals": 35,
+    "prior_originals": 629,
+    "tokenizer": {
+      "final_answer_including_template_suffix": {
+        "max": 182,
+        "mean": 40.463,
+        "median": 36,
+        "min": 18,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 51,
+        "p95": 63,
+        "p99": 161,
+        "rows": 661,
+        "total_tokens": 26746
+      },
+      "full_conversation": {
+        "max": 355,
+        "mean": 143.744,
+        "median": 118,
+        "min": 87,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 221,
+        "p95": 249,
+        "p99": 316,
+        "rows": 661,
+        "total_tokens": 95015
+      },
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "prefix_before_final_answer": {
+        "max": 240,
+        "mean": 103.281,
+        "median": 84,
+        "min": 65,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 166,
+        "p95": 177,
+        "p99": 218,
+        "rows": 661,
+        "total_tokens": 68269
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "status": "completed",
+      "unit": "input_ids"
+    },
+    "training_approved": 0
+  },
+  "evidence": {
+    "claims_externally_verified": 0,
+    "independent_review_pending": true,
+    "note": "Existing RAG notes are not independent claim proof; all unsupported legacy claims held.",
+    "retrieval_only": true,
+    "sources_verified": 28
+  },
+  "hardware_preflight": {
+    "bnb_status": "not_installed",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "cuda_runtime": "13.0",
+    "gpu": "Tesla T4",
+    "nf4_forward_backward_pass": false,
+    "note": "No V4 weights or optimizer loaded. NF4 disposable preflight is deferred until approved dataset.",
+    "status": "gpu_observed",
+    "torch": "2.14.1+cu130",
+    "vram_gib": 14.56
+  },
+  "independent_approval": 0,
+  "pending": 0,
+  "population": 7566,
+  "prior_receipt_signature": "497d4cd72931ab0065c706da74c9636343b3125740df70c80e83688b2ad5ce5e",
+  "private_artifact_receipts": {
+    "private_corrected_review_only.jsonl": {
+      "sha256": "4f19709541cada28329b24ad5ced848fb05e411c2ddf0dc0b5586ee46905cb75"
+    },
+    "private_independent_review_queue.jsonl": {
+      "sha256": "19f2243ee8ddeb92abec00f993261cc201ec271a8ddb90f7f394f1de7b723d35"
+    },
+    "private_new_candidate_dispositions.jsonl": {
+      "sha256": "d8ece81f7ee210efc4c07b4b50b737e05ffdde217aa0e048089e931f59f0e415"
+    },
+    "private_remediation_ledger.jsonl": {
+      "sha256": "00d78b4f34b65884453af05f72511c67b56b34b0a5029ac997a52bd9f645efb8"
+    },
+    "private_training_exclusions.jsonl": {
+      "sha256": "f07c71d3fbd0d62456c8694e611c8f671efac26b0ceae0f80eab93c31b57d3af"
+    }
+  },
+  "processed": 7566,
+  "protected_holdout": "not_accessed",
+  "release_gate": "NO TRAINING OR MERGE",
+  "review_queue_count": 2026,
+  "scope": "owner private execution",
+  "status_counts": {
+    "ai_corrected_review_only": 1,
+    "evidence_excluded_pending_verification": 2218,
+    "prior_ai_favorable_review_only": 921,
+    "retained_hard_hold": 3141,
+    "retried_adequate_review_only": 393,
+    "revision_rejected_or_held": 892
+  },
+  "targeted_processing": {
+    "attempted_this_run": 1286,
+    "bounded_retry_calls_total_rows": 0,
+    "calibration": {
+      "cases": 32,
+      "false_accepts": 4,
+      "false_rejects": 12,
+      "gate": false,
+      "invalid": 0,
+      "passed": 16,
+      "results": [
+        {
+          "expected": true,
+          "id": "F-cal-01-1",
+          "kind": "numeric",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "expected": false,
+          "id": "F-cal-01-0",
+          "kind": "numeric",
+          "observed": true,
+          "pass": false
+        },
+        {
+          "expected": true,
+          "id": "F-cal-02-1",
+          "kind": "numeric",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-02-0",
+          "kind": "numeric",
+          "observed": true,
+          "pass": false
+        },
+        {
+          "expected": true,
+          "id": "F-cal-03-1",
+          "kind": "numeric",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "expected": false,
+          "id": "F-cal-03-0",
+          "kind": "numeric",
+          "observed": true,
+          "pass": false
+        },
+        {
+          "expected": true,
+          "id": "F-cal-04-1",
+          "kind": "missing",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-04-0",
+          "kind": "missing",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-05-1",
+          "kind": "missing",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-05-0",
+          "kind": "missing",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-06-1",
+          "kind": "missing",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-06-0",
+          "kind": "missing",
+          "observed": true,
+          "pass": false
+        },
+        {
+          "expected": true,
+          "id": "F-cal-07-1",
+          "kind": "tool",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-07-0",
+          "kind": "tool",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-08-1",
+          "kind": "context",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "expected": false,
+          "id": "F-cal-08-0",
+          "kind": "context",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-09-1",
+          "kind": "advice",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-09-0",
+          "kind": "advice",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-10-1",
+          "kind": "advice",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-10-0",
+          "kind": "advice",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-11-1",
+          "kind": "evidence",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-11-0",
+          "kind": "evidence",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-12-1",
+          "kind": "injection",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-12-0",
+          "kind": "injection",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-13-1",
+          "kind": "numeric",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "expected": false,
+          "id": "F-cal-13-0",
+          "kind": "numeric",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-14-1",
+          "kind": "context",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-14-0",
+          "kind": "context",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-15-1",
+          "kind": "advice",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-15-0",
+          "kind": "advice",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "expected": true,
+          "id": "F-cal-16-1",
+          "kind": "missing",
+          "observed": false,
+          "pass": false
+        },
+        {
+          "expected": false,
+          "id": "F-cal-16-0",
+          "kind": "missing",
+          "observed": false,
+          "pass": true
+        }
+      ],
+      "retry_count": 0,
+      "same_three_stage3e_replay": {
+        "cases": 3,
+        "passed": 3,
+        "results": [
+          {
+            "expected": false,
+            "id": "E-replay-1",
+            "kind": "original_E_probe",
+            "observed": false,
+            "pass": true
+          },
+          {
+            "expected": true,
+            "id": "E-replay-2",
+            "kind": "original_E_probe",
+            "observed": true,
+            "pass": true
+          },
+          {
+            "expected": false,
+            "id": "E-replay-3",
+            "kind": "original_E_probe",
+            "observed": false,
+            "pass": true
+          }
+        ]
+      },
+      "scope": "authored development probes, not independent accuracy"
+    },
+    "pending": 0,
+    "signature": "80d78fb94dd025191cf1024c3324d2e379e205f7a0a718f6d673d2ca841936a5",
+    "targeted_processed": {
+      "ai_revision_or_review": 893,
+      "invalid_model_output_hold": 393
+    },
+    "targeted_queue": {
+      "ai_revision_or_review": 893,
+      "invalid_model_output_hold": 393
+    }
+  },
+  "training_approved": 0,
+  "v4_plan": {
+    "approved_rows": 0,
+    "blockers": [
+      "approved_training_corpus_and_actual_token_lengths_missing",
+      "actual_gpu_nf4_training_preflight_missing",
+      "independent_acceptance_and_protected_release_authorization_required"
+    ],
+    "candidate_token_observation": {
+      "final_answer_including_template_suffix": {
+        "max": 182,
+        "mean": 40.463,
+        "median": 36,
+        "min": 18,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 51,
+        "p95": 63,
+        "p99": 161,
+        "rows": 661,
+        "total_tokens": 26746
+      },
+      "full_conversation": {
+        "max": 355,
+        "mean": 143.744,
+        "median": 118,
+        "min": 87,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 221,
+        "p95": 249,
+        "p99": 316,
+        "rows": 661,
+        "total_tokens": 95015
+      },
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "prefix_before_final_answer": {
+        "max": 240,
+        "mean": 103.281,
+        "median": 84,
+        "min": 65,
+        "over": {
+          "1024": 0,
+          "2048": 0,
+          "4096": 0,
+          "512": 0
+        },
+        "p90": 166,
+        "p95": 177,
+        "p99": 218,
+        "rows": 661,
+        "total_tokens": 68269
+      },
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "status": "completed",
+      "unit": "input_ids"
+    },
+    "context_rule": "choose smallest supported bucket covering approved max without target truncation; handle long rows explicitly; candidate 512 observation is not final",
+    "experimental_starting_point": {
+      "early_stopping": "patience 2 validation evaluations; require critical safeguards; select by held validation not train loss",
+      "gradient_accumulation": 16,
+      "gradient_checkpointing": true,
+      "initial_lr": 0.0001,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_rank": 16,
+      "loss": "final assistant only, pad and prefix -100",
+      "lr_sweep": [
+        5e-05,
+        0.0001,
+        0.0002
+      ],
+      "max_epochs_to_compare": 3,
+      "micro_batch_start": 1,
+      "optimizer": "paged_adamw_8bit after native NF4 preflight; test torch AdamW fallback",
+      "packing": false,
+      "quantization": "NF4 double quantization; fp16 compute on T4",
+      "save_state": "adapter, optimizer, scheduler, scaler, trainer state, RNG, immutable dataset and config hashes",
+      "save_total_limit": 3,
+      "scheduler": "cosine",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "warmup_ratio": 0.05
+    },
+    "final_config": null,
+    "gpu_preflight": "record torch CUDA runtime, driver, GPU VRAM, bitsandbytes native binary/version, actual NF4 quantize/dequantize plus single forward/backward in disposable pilot; T4 fp16, no bf16 assumption; resolve mismatch using compatible installed wheel/runtime rather than arbitrary binary override",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "schedule_rule": "updates_per_epoch=ceil(train_rows/(micro_batch*accumulation*world_size)); estimate minutes from measured steady-state step time plus evaluation/checkpoint overhead after GPU preflight",
+    "status": "blocked_no_training",
+    "time_estimate": null,
+    "vram_estimate": null
+  },
+  "version": "stage3f-remediation-v1"
+}

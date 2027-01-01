@@ -27,3 +27,7 @@ Run local GPU judge against eligible private legacy rows and distinct fictional 
 
 ### Stage 3F — final readiness, no automatic release
 Execute targeted remediation from the complete Stage 3E receipts, maintain immutable legacy holds and independent review queue, verify source rights and evidence, and screen new authored and generated proposals against prior cached public/historical neighbors. Keep approved exports empty until actual acceptance. Select V4 configuration only from approved corpus lengths and real measured hardware pilot.
+
+## Stage 4 experimental authorization
+
+The owner authorized experimental training on the eligible Stage 3F provisional subset. See [Stage 4 execution and acceptance status](STAGE4_EXPERIMENTAL_V4.md). Owner-side T4 results and independent production acceptance remain pending.

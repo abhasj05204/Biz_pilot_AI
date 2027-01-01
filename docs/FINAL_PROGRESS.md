@@ -36,3 +36,7 @@ Stage 3D owner receipt verified: 7,566 legacy review decisions and 629 original 
 
 ### Stage 3F implementation checkpoint
 Stage 3E owner completion receipt verified (7,566/7,566, 4,032 valid AI judgments, 393 malformed outputs, 47 new review-only candidates, zero training-approved). Stage 3F: targeted retries and rewrite proposals, evidence-hold pipeline, 32 calibration probes, 35 new authored candidates, semantic cache reuse and gated export/tokenization. Owner execution and independent sign-off remain pending; no merge or V4 training.
+
+## Stage 4 experimental authorization
+
+The owner authorized experimental training on the eligible Stage 3F provisional subset. See [Stage 4 execution and acceptance status](STAGE4_EXPERIMENTAL_V4.md). Owner-side T4 results and independent production acceptance remain pending.
