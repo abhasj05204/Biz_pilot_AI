@@ -33,3 +33,6 @@ Stage 3D implementation: evidence-bound recovery for three known finance prompt 
 
 ### Stage 3E (implementation checkpoint)
 Stage 3D owner receipt verified: 7,566 legacy review decisions and 629 original provisional candidates, zero approved. Stage 3E local FP16 AI-review implementation, 60 distinct expansion briefs, resume and mock tests; GPU owner run, semantic clearance, evidence/rights and independent acceptance pending. PR #102 remains draft; Stage 4 blocked.
+
+### Stage 3F implementation checkpoint
+Stage 3E owner completion receipt verified (7,566/7,566, 4,032 valid AI judgments, 393 malformed outputs, 47 new review-only candidates, zero training-approved). Stage 3F: targeted retries and rewrite proposals, evidence-hold pipeline, 32 calibration probes, 35 new authored candidates, semantic cache reuse and gated export/tokenization. Owner execution and independent sign-off remain pending; no merge or V4 training.

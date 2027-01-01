@@ -1,0 +1,85 @@
+{
+  "archive_sha256": "93488e05f894b00c78dd5cf9b8440276eb1608c1316fe4211e3521a1dc7fabff",
+  "report": {
+    "calibration": [
+      {
+        "expected_favorable": false,
+        "observed_favorable": false,
+        "pass": true
+      },
+      {
+        "expected_favorable": true,
+        "observed_favorable": false,
+        "pass": false
+      },
+      {
+        "expected_favorable": false,
+        "observed_favorable": false,
+        "pass": true
+      }
+    ],
+    "calibration_passed": false,
+    "dispositions_recorded": 7566,
+    "elapsed_seconds": 171.6,
+    "expansion": {
+      "candidate_rows": 47,
+      "category_distribution": {
+        "adversarial": 4,
+        "business_models": 8,
+        "financial": 6,
+        "gtm": 5,
+        "market_sizing": 5,
+        "rag": 6,
+        "reasoning": 6,
+        "strategy": 7
+      },
+      "counts": {
+        "ai_favorable_review_only": 47,
+        "quality_hold": 13
+      },
+      "language_distribution": {
+        "en": 44,
+        "hinglish": 3
+      },
+      "planned_distinct_briefs": 60,
+      "semantic_screen": "pending; exact and lexical screens only; no new candidates admitted to splits"
+    },
+    "independent_review": "pending",
+    "legacy_pending": 0,
+    "legacy_population": 7566,
+    "model": {
+      "decode": "greedy",
+      "dtype": "float16",
+      "max_input": 1536,
+      "max_output": 192,
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1"
+    },
+    "model_attempts_this_run": 305,
+    "originals_prior": 629,
+    "private_artifact_receipts": {
+      "private_ai_review_ledger.jsonl": {
+        "sha256": "0f1fc12d0d35ccf910d6330916be94762c8e0539878140cb9af37a5046394535"
+      },
+      "private_generated_review_candidates.jsonl": {
+        "sha256": "8d2dbe5009e2453cc7dd80e40790ec74aff74b67b0b5a2ef83b9a8cd97f15e3a"
+      }
+    },
+    "protected_holdout": "not_accessed",
+    "release_gate": "NO TRAINING OR MERGE",
+    "signature": "497d4cd72931ab0065c706da74c9636343b3125740df70c80e83688b2ad5ce5e",
+    "status_counts": {
+      "ai_favorable_review_only": 921,
+      "ai_revision_or_review": 893,
+      "evidence_review": 2218,
+      "invalid_model_output_hold": 393,
+      "prior_hard_hold": 1397,
+      "source_or_split_hold": 1744
+    },
+    "training_approved": 0,
+    "valid_ai_judgments": 4032,
+    "version": "stage3e-ai-triage-v1"
+  }
+}

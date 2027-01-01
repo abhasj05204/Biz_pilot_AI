@@ -24,3 +24,6 @@ Stage2 independent acceptance remains pending; Stage3D is a continuation of the 
 
 ### Stage 3E — AI-assisted adjudication
 Run local GPU judge against eligible private legacy rows and distinct fictional expansion briefs, keeping all results review-only. Record actual calibration and inference receipts; semantic screening and independent acceptance remain gates. No V4 training or merge until acceptance.
+
+### Stage 3F — final readiness, no automatic release
+Execute targeted remediation from the complete Stage 3E receipts, maintain immutable legacy holds and independent review queue, verify source rights and evidence, and screen new authored and generated proposals against prior cached public/historical neighbors. Keep approved exports empty until actual acceptance. Select V4 configuration only from approved corpus lengths and real measured hardware pilot.

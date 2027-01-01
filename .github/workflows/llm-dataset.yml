@@ -30,6 +30,8 @@ jobs:
       - run: python llm/stage3d/build_notebook.py
       - run: python -m unittest discover -s llm -p test_stage3e_adjudication.py -v
       - run: python llm/stage3e/build_notebook.py
+      - run: python -m unittest discover -s llm -p test_stage3f_remediation.py -v
+      - run: python llm/stage3f/build_notebook.py
       - run: python llm/stage3d/run_d.py --public backend/evaluation/bib1000/data --out stage3d-candidates
       - uses: actions/upload-artifact@v4
         with:
