@@ -73,3 +73,28 @@ DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 def normalize_hindi(text: str) -> str:
     # Normalize digits before checking boundaries, including attached units.
     return PATTERN.sub(lambda m: ALIASES[m.group()].lower(), text.translate(DIGITS))
+
+
+
+def response_language(query):
+    if re.search(r"[\u0900-\u097f]", query):
+        return "hi"
+    if re.search(r"\b(?:kaise|mera|meri|mere|batao|kya|chahiye|karo|karu|mujhe|hai|liye|badha|kitna|kitni|laun)\b", query, re.I):
+        return "hinglish"
+    return "en"
+
+
+def localize_calculator_message(status, intent, message, language):
+    texts = {
+        "hi": {
+            "clarify": "दिए गए इनपुट जाँचें और खाली या गलत मान सुधारें।",
+            "confirm": "गणना से पहले इन मानों की पुष्टि करें।",
+            "calculated": "पुष्ट मानों से गणना की गई है। यह अनुमान है, वास्तविक बाजार आँकड़ा नहीं।",
+        },
+        "hinglish": {
+            "clarify": "Listed inputs check karo aur missing ya galat values correct karo.",
+            "confirm": "Calculation se pehle in assumptions ko confirm karo.",
+            "calculated": "Confirmed inputs se calculation hui hai. Yeh estimate hai, actual market statistic nahi.",
+        },
+    }
+    return texts.get(language, {}).get(status, message)
