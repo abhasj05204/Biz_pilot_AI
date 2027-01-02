@@ -2,6 +2,7 @@
 import re
 
 from pydantic import BaseModel, ConfigDict, StrictInt, Field
+from .language import response_language
 
 PROMPTS = {
     "financial": "Use only confirmed calculator results. Ask for missing inputs. Never estimate cash or costs.",
@@ -61,7 +62,7 @@ class Choice(BaseModel):
 def topic_for(intent, query):
     if intent == "strategy" and re.search(r"pric(?:e|ing)|monetiz|daam|kimat|keemat", query, re.I):
         return "pricing"
-    return intent
+    return "general" if intent in {"competitors", "market_research"} else intent
 
 
 def local_option(query):
@@ -69,10 +70,52 @@ def local_option(query):
 
 
 def render(topic, turns, option):
-    query = " ".join(turns)
-    hindi = bool(re.search(r"[\u0900-\u097f]", query) or re.search(r"\b(kaise|mera|meri|batao|kya|chahiye|karo|karu|mujhe|hai|liye|badha)\b", query, re.I))
+    query = turns[-1]
+    lang = response_language(query)
+    hindi = lang != "en"
+    specific = targeted_advice(query, turns[0] if len(turns) > 1 else "", lang)
+    if specific:
+        return specific
     advice = OPTIONS[topic][option][int(hindi)]
     return " ".join(filter(None, (advice, contextual_test(turns, hindi))))
+
+
+def targeted_advice(query, profile, lang):
+    """Bounded, actionable advice; proposals are not observed facts."""
+    q = query.lower()
+    context = (q + " " + profile.lower())
+    food = bool(re.search(r"cloud kitchen|meal|tiffin|lunch|food order", q))
+    software = bool(re.search(r"software|saas|booking app|pay.per.booking", q))
+    compare = bool(re.search(r"compare|versus|\bvs\b|trade.off", q))
+    en = hi = roman = ""
+    if compare and re.search(r"subscription", q):
+        if software:
+            en = "Subscription: predictable recurring revenue but requires ongoing workflow value and support. Pay-per-booking: lower commitment, but volatile revenue and dependence on completed bookings. Pilot both with repair businesses; compare margin after support, repeat bookings, retention and willingness to pay. Treat this as a separate software scenario if the saved project is different."
+        elif food:
+            en = "Meal subscriptions improve demand planning and repeat revenue but create menu, cancellation and fulfilment obligations. One-off orders offer flexibility and discovery but less predictable demand. Test both with comparable office workers; compare contribution per meal after packaging and delivery, renewals, waste and on-time delivery."
+        else:
+            en = "Subscription provides recurring revenue only when buyers receive recurring value; one-off or pay-per-use reduces upfront commitment but increases revenue variability. Pilot both with comparable buyers; compare contribution, retention, cancellation and support costs."
+        roman = "Subscription mein recurring demand aur predictable revenue test karo; one-off/pay-per-use mein commitment kam hai par revenue uncertain hai. Dono pilots ka contribution, repeat purchases aur support cost compare karo."
+        hi = "सदस्यता में नियमित मूल्य और आय का परीक्षण करें। एक बार की खरीद में प्रतिबद्धता कम है लेकिन आय अनिश्चित है। दोनों के योगदान, दोबारा खरीद और सेवा लागत की तुलना करें।"
+    elif compare and re.search(r"swiggy|zomato|whatsapp|delivery platform", q):
+        en = "Compare aggregator discovery and delivery support against direct WhatsApp orders: direct orders give more customer relationship control but require your own acquisition, payments and delivery coordination. Compare Swiggy and Zomato using their actual written fee schedules, visibility, service coverage and cancellation terms. Pilot each channel and measure net contribution per fulfilled order and repeat orders; no commission rate is assumed."
+        roman = "Swiggy aur Zomato discovery aur delivery support de sakte hain; direct WhatsApp orders mein customer relationship control zyada hai, par marketing aur delivery khud manage karni hogi. Actual fee schedules lekar net contribution aur repeat orders compare karo."
+        hi = "एग्रीगेटर और सीधे ऑर्डर में ग्राहक पहुँच, वास्तविक शुल्क, वितरण और दोबारा खरीद की तुलना करें। कोई शुल्क दर अनुमानित नहीं है।"
+    elif re.search(r"(?:estimate|research|validate|measure).{0,80}demand", q):
+        en = "Define the target segment and reachable geography. Count eligible buyers using dated sources, validate purchase frequency through interviews or paid preorders, and multiply reachable buyers by observed conversion and annual purchase frequency. Run low/base/high scenarios, document every assumption and uncertainty, and replace estimates with measured orders. Without surveys or transactions, label demand as a hypothesis, not a verified statistic."
+        roman = "Target buyers aur area define karo. Dated sources se eligible buyers count karo, paid preorders se conversion aur repeat frequency validate karo. Low/base/high estimates banao; survey ya transactions ke bina demand ko hypothesis batao."
+        hi = "लक्षित ग्राहक और क्षेत्र तय करें। स्रोतों से ग्राहक संख्या और भुगतान वाले परीक्षण से खरीद दर जाँचें। कम, मध्यम और अधिक अनुमान बनाएँ; बिना साक्ष्य इसे परिकल्पना कहें।"
+    elif re.search(r"expand|second delivery zone|scal(?:e|ing)", q) and re.search(r"cloud kitchen|meal|tiffin|delivery zone", context):
+        en = "Before expansion, measure orders per cook-hour, peak kitchen throughput, spare capacity, and delivery time in the existing zone. Week 1: cap second-zone preorders within measured spare capacity and batch deliveries. Week 2: repeat only if order contribution after packaging/delivery is positive and service quality is at least the baseline. Stop or reduce the pilot if either zone exceeds measured capacity, on-time delivery falls, waste rises or contribution turns negative. These are proposed gates, not measured performance."
+        roman = "Pehle cook-hour capacity, peak orders aur delivery time measure karo. Week 1 mein spare capacity tak second-zone preorders lo; week 2 mein positive contribution aur baseline service quality ho tab repeat karo. Capacity exceed, delays, waste ya loss par pilot roko."
+        hi = "पहले रसोई क्षमता और वितरण समय मापें। पहले सप्ताह अतिरिक्त क्षमता तक सीमित ऑर्डर लें। दूसरे सप्ताह तभी जारी रखें जब योगदान सकारात्मक और सेवा गुणवत्ता पहले जैसी हो। क्षमता, देरी, बर्बादी या हानि बिगड़े तो रोकें।"
+    elif food and re.search(r"risk|jokhim", q):
+        en = "Track orders per cook-hour and late deliveries for capacity risk; cap orders at measured throughput. Track spoilage and missed temperatures for waste and hygiene; use batch logs and food-safety checks. Track repeat orders and cancellation rates for demand risk; use preorders and stop adding capacity until demand is demonstrated."
+        roman = "Cook-hour capacity aur late deliveries track karo; measured capacity par orders cap karo. Waste, hygiene aur cancellation logs rakho; repeat demand validate hone tak expansion mat karo."
+        hi = "रसोई क्षमता, देर से वितरण, बर्बादी, स्वच्छता और रद्द ऑर्डर मापें। क्षमता के अनुसार ऑर्डर सीमित करें।"
+    if not en:
+        return None
+    return {"en": en, "hinglish": roman, "hi": hi}[lang]
 
 
 def contextual_test(context, hindi):
@@ -81,13 +124,13 @@ def contextual_test(context, hindi):
         (r"salon|appointment|clinic|alterations|tailor",
          "Offer a bookable slot and track attended appointments separately from enquiries.",
          "Booking slot offer karo aur enquiries se alag actual visits gino."),
-        (r"delivery|courier|milk|dairy|tiffin|lunch",
+        (r"cloud kitchen|meal|food order|delivery|courier|milk|dairy|tiffin|lunch",
          "Start with a single delivery route and track orders per stop, spoilage and repeat orders.",
          "Ek delivery route par har stop ke orders, wastage aur repeat orders track karo."),
-        (r"factory|b2b|supplier|export|manufacturer",
+        (r"factory|supplier|export|manufacturer",
          "Ask the purchasing lead to approve a sample and measure time from approval to a paid order.",
          "Purchase team se sample approve karao aur paid order tak ka time track karo."),
-        (r"software|app\\b|saas|subscription",
+        (r"software|app\b|saas",
          "Track the first completed customer task and whether that same account returns without prompting.",
          "Pehla task complete hone ke baad dekho ki customer khud wapas aata hai ya nahi."),
         (r"school|hostel|tuition|tutor|coaching",
@@ -99,3 +142,4 @@ def contextual_test(context, hindi):
             if re.search(pattern, turn, re.I):
                 return hinglish if hindi else english
     return ""
+

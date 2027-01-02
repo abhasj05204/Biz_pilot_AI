@@ -1,20 +1,23 @@
 """Authenticated entry point for routing user questions to existing services."""
 import re
+from decimal import Decimal
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError, TypeAdapter
 
 from .advisory import OPTIONS, PROMPTS, local_option, render, topic_for
 from .config import get_settings
 from .llm import CompatibleProvider, ProviderError
 from .market_data import parse_question
-from .guidance_search import factual_request
+from .guidance_search import factual_request, qualitative_request
 from .calculators import FinancialCall, MarketCall, calculate
+from .financial_analysis import Amount, Count
 from .guarded_routes import EvidenceRequest, ScopedEvidenceResponse, evidence
 from .intent_routing import COUNT, FIELDS, FOLLOW, classify, clean, extract, sections
 from .metric_calculations import requested_metrics, required_fields, validate_inputs, results
 from .strategy import StrategyInput, recommend, Candidate
+from .language import response_language, localize_calculator_message
 
 router = APIRouter(prefix="/api/v1/guarded", tags=["guarded tools"])
 Query = Annotated[str, Field(min_length=1, max_length=2000)]
@@ -118,10 +121,10 @@ def calculator_task(intent, source, payload):
     (metrics, parsed), details = checked_inputs(intent, source, payload.history)
     if details["missing"] or details["issues"]:
         return RoutedTask(intent=intent, status="clarify",
-                          message="Provide or correct the listed inputs.", **details)
+                          message=localize_calculator_message("clarify", intent, "Provide or correct the listed inputs.", response_language(payload.query)), **details)
     if not payload.confirmed:
         return RoutedTask(intent=intent, status="confirm",
-                          message="Confirm these inputs before calculating.", **details)
+                          message=localize_calculator_message("confirm", intent, "Confirm these inputs before calculating.", response_language(payload.query)), **details)
     return RoutedTask(intent=intent, status="calculated", message=(
         "Operating metrics from confirmed inputs; standard amounts monthly, annual-prefixed metrics yearly." if intent == "financial" else
         "Annual market estimates from confirmed assumptions, not observed statistics."),
@@ -136,10 +139,10 @@ def guidance_task(intent, source, payload, request):
     # that the user wants a live statistic. Never bypass explicit fact/freshness
     # indicators or market/competitor source requirements.
     collection_method = bool(re.search(r"\b(?:what|which)\b.{0,120}\b(?:statistics|metrics|measurements|indicators|data)\b.{0,120}\b(?:collect\w*|track\w*|measure\w*|record\w*)\b",source,re.I))
-    factual = intent in {"market_research", "competitors"} or factual_request(source) or bool(
+    factual = not qualitative_request(source) and (intent in {"market_research", "competitors"} or factual_request(source) or bool(
         re.search(r"\b(?:exact|actual|current|latest|market share|kitna percent)\b", source)
         or (not collection_method and re.search(r"\bstatistics\b", source))
-    )
+    ))
     try:
         result = evidence(EvidenceRequest(intent="specific_fact" if factual else "general_guidance",
                                           query=source[:4000]), request)
@@ -157,7 +160,7 @@ def guidance_task(intent, source, payload, request):
     topic = topic_for(intent, source)
     if factual or result.status in {"verified_facts", "needs_verified_evidence"} or topic not in OPTIONS:
         return task
-    context = " ".join([*payload.history, payload.query])
+    context = payload.query
     option = local_option(context)
     task.origin = "local"
     if payload.use_ai and not payload.confirmed:
@@ -175,8 +178,30 @@ def guidance_task(intent, source, payload, request):
                 task.origin = "provider"
             except (ProviderError, ValueError):
                 pass
-    task.recommendation = render(topic, [*payload.history, payload.query], option)
+    task.recommendation = render(topic, [*payload.history[:1], payload.query], option)
     return task
+
+
+def cac_handoff(query, currency=None):
+    """Conservative prefill for a complete, explicit CAC-only prompt.
+    Unrecognized or mixed wording falls back to the existing structured form.
+    """
+    q = clean(query).strip(" .?!")
+    match = re.fullmatch(r"(?:ad spend|acquisition spend)\s*(?:[:=]\s*)?(inr|usd|eur|gbp|₹|\$|€|£)\s*(\d+(?:\.\d{1,2})?)\s*[,;]\s*acquired\s+(\d+)\s+(?:new )?customers\s*[,;]\s*(?:calculate|compute)\s+(?:cac|customer acquisition cost)", q)
+    if not match:
+        return None
+    code = {"₹":"INR", "$":"USD", "€":"EUR", "£":"GBP"}.get(match[1], match[1].upper())
+    try:
+        spend = TypeAdapter(Amount).validate_python(Decimal(match[2]))
+        count = TypeAdapter(Count).validate_python(int(match[3]))
+        if count == 0 or (currency and currency != code):
+            raise ValueError("Invalid count or currency")
+    except (ValueError, ValidationError):
+        return RoutedTask(intent="financial_analysis", status="clarify",
+                          message="Enter a positive customer count and valid spend in the project currency in Advanced finance.")
+    return RoutedTask(intent="financial_analysis", status="clarify",
+        message="Review the prefilled acquisition spend and new customer count in Advanced finance. Complete the remaining required assumptions and confirm there; CAC is spend divided by new customers.",
+        inputs={"acquisition_spend":format(spend,"f"), "new_customers":str(count)}, currency=code)
 
 
 @router.post("/route", response_model=list[RoutedTask])
@@ -184,6 +209,9 @@ def route_question(payload: RouteRequest, request: Request):
     # Preserve complete comparison questions rather than splitting on "and".
     if parse_question(payload.query):
         return [guidance_task("market_research", payload.query, payload, request)]
+    cac = cac_handoff(payload.query)
+    if cac:
+        return [cac]
     # Advanced financial metrics have additional assumptions. Never answer them
     # with the legacy operating-profit calculation or a generative substitute.
     if re.search(r"\b(?:net profit|gross profit|gross margin|net margin|roi|return on investment|payback|cac|ltv|unit economics|mrr|arr|churn|working capital|sensitivity|24.month|36.month|top.down|bottom.up|funding shortfall|financial projection|scenario analysis)\b", clean(payload.query)):
@@ -209,3 +237,4 @@ def route_question(payload: RouteRequest, request: Request):
         calculator_task(intent, source, payload) if intent in FIELDS else guidance_task(intent, source, payload, request)
         for intent, source in tasks.items()
     ]
+

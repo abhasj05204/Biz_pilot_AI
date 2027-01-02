@@ -47,6 +47,9 @@ def parse_question(query):
     A recognizer, not an open-ended extraction model. Never drop extra qualifiers.
     """
     q = normal(query).rstrip("?! ")
+    # Only strip a tightly bounded provenance request, never a geography,
+    # time qualifier, or an additional requested statistic.
+    q = re.sub(r"[?.]\s*(?:give|include|provide)(?: the)? historical world bank indicator, year, value and source\.?$", "", q)
     m = re.fullmatch(rf"compare ({METRIC}) (?:of|in|for) ({COUNTRY}) (?:and|vs\.?|versus|aur) ({COUNTRY}) (?:in|for) ({YEAR})", q)
     if m:
         return MarketQuestion(ALIASES[m[1]], (m[2], m[3]), int(m[4]))
@@ -121,3 +124,4 @@ def lookup(path, question):
 
 def market_answer(path, query):
     return lookup(path, parse_question(query))
+

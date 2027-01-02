@@ -46,10 +46,22 @@ def normalize_query(query):
                 original.append(term); seen.add(term)
     return " ".join(original)
 
+def qualitative_request(query):
+    """Explicit methodology/comparison, not actual observed values."""
+    # Remove only explicit instructions to avoid inventing figures. A positive
+    # request for current rates or actual market share still wins.
+    q = re.sub(r"\b(?:without|do not|don't|never) (?:invent(?:ing)?|fabricat(?:e|ing)|mak(?:e|ing) up) (?:any )?(?:current |latest |actual )?(?:commission )?(?:rates|figures|numbers|statistics|data|sources)\b", "", query, flags=re.I)
+    if re.search(r"\b(?:exact|actual|current|latest|today|market share|gdp|population|inflation|unemployment|how (?:many|much)|(?:in|for|during) (?:19|20)\d{2})\b", q, re.I):
+        return False
+    return bool(re.search(r"\b(?:compare|versus|tradeoffs?|trade-offs?|qualitative|how (?:do|can|should) (?:i|we) (?:estimate|research|validate|measure)|methodology|what (?:metrics|data) (?:should|can))\b", q, re.I))
+
+
 def factual_request(query):
+    if qualitative_request(query):
+        return False
     # Explicit freshness/date or a named numerical market fact is never inferred
     # from methodology passages. This is a conservative guard, not full NLP.
-    return bool(re.search(r"\b(?:latest|current (?:market|gdp|inflation|population|unemployment|statistics|figures|rates)|today|right now|real[- ]time|verified (?:rates?|data|figures?|competitors?)|actual (?:market|sales|gdp|revenue|population)|market share|publication date|(?:sales|turnover|revenue|market size) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover|market size) (?:of|for|at)|(?:in|for|during|year)\s+(?:19[6-9]\d|20\d\d)|kitna percent)\b",query,re.I))
+    return bool(re.search(r"\b(?:latest|current (?:market|gdp|inflation|population|unemployment|statistics|figures|(?:commission )?rates)|today|right now|real[- ]time|verified (?:rates?|data|figures?|competitors?)|actual (?:market|sales|gdp|revenue|population)|market share|publication date|(?:sales|turnover|revenue|market size) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover|market size) (?:of|for|at)|(?:in|for|during|year)\s+(?:19[6-9]\d|20\d\d)|kitna percent)\b",query,re.I))
 
 def search_guidance(index, query, k=3):
     normalized = normalize_query(query)
@@ -72,3 +84,4 @@ def search_guidance(index, query, k=3):
         if len(result) >= k:
             break
     return result
+

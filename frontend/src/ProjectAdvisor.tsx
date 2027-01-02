@@ -12,7 +12,7 @@ import AdvancedFinance, { type AdvancedSelection } from './AdvancedFinance';
 
 type Metrics = Record<string,string|number|null>;
 type Assumptions = {confirmed:Record<string,string>;pending:Record<string,string>;issues:Record<string,string>};
-type Task={intent:string;status:string;message:string;inputs:Record<string,string>;missing:string[];issues:Record<string,string>;result:Metrics|null;recommendation?:string;origin?:string;evidence?:{evidence:Grounded['evidence'];facts:HistoricalFact[]}};
+type Task={intent:string;status:string;message:string;inputs:Record<string,string>;missing:string[];issues:Record<string,string>;result:Metrics|null;currency?:string;recommendation?:string;origin?:string;evidence?:{evidence:Grounded['evidence'];facts:HistoricalFact[]}};
 type AdvancedResult={currency:string;base:{metrics:Metrics;break_even_units:number|null;risks:{code:string;message:string;mitigation:string}[];projection:{months:{month:number;revenue:string;operating_cash_flow:string;closing_cash:string}[]}};scenarios:{name:string;metrics:Metrics;break_even_units:number|null}[];sensitivity:{name:string;field:string;closing_cash_delta:string;operating_profit_delta:string}[];limitations:string[]};
 type MarketResult={currency:string;results:{name:string;geography:string;estimates:Metrics;evidence:HistoricalFact|null}[];limitations:string[]};
 type Answer={tasks:Task[];finance:AdvancedResult|null;market:MarketResult|null;decision:Decisions|null;note:string;current_finance:Metrics|null;current_market:Metrics|null};
@@ -63,6 +63,9 @@ export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:str
  });}
  const pending=project&&[project.state.financial,project.state.market_size].some(a=>Object.keys(a.pending).length||Object.keys(a.issues).length);
  const last=project?.state.turns.at(-1);
+ const invalid=project&&[project.state.financial,project.state.market_size].some(a=>Object.keys(a.issues).length>0);
+ const cac=last?.answer.tasks.find(t=>t.intent==='financial_analysis'&&t.inputs.acquisition_spend&&t.inputs.new_customers&&t.currency);
+ const cacPrefill=cac&&cac.currency?{inputs:{acquisition_spend:cac.inputs.acquisition_spend,new_customers:cac.inputs.new_customers},currency:cac.currency}:undefined;
  return <div className="project-advisor"><header><h1>Project advisor</h1><p>Ask business questions, retain confirmed assumptions and resume a project. Your previous answers are snapshots, not current forecasts.</p></header>
  <div className="advisor-layout">
  <div className="advisor-project-list report"><h2>Business projects</h2><button type="button" className="project-new" disabled={busy} onClick={()=>{setProject(null);setDraft(setup());setEditor(true);setQuery('');setOpened(null);setAdvanced(false);}}><Plus/>New project</button>
@@ -78,7 +81,7 @@ export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:str
  <section className="report"><h3>Project memory</h3>{(['financial','market_size'] as const).map(key=>{const a=project.state[key];return <details key={key} open={!!Object.keys(a.pending).length}><summary>{label(key)} assumptions</summary>{Object.keys(a.confirmed).length>0&&<Table title="Confirmed (previous values if revision pending)" values={a.confirmed}/>}
  {Object.keys(a.pending).length>0&&<Table title="Pending changes" values={a.pending}/>}
  {Object.entries(a.issues).map(([k,v])=><p key={k}>{label(k)}: {v}</p>)}{!Object.keys(a.confirmed).length&&!Object.keys(a.pending).length&&<p>No inputs confirmed.</p>}</details>})}
- {pending&&<><button type="button" disabled={busy||!!query.trim()} onClick={()=>void send('confirm')}>Confirm project assumptions</button><button type="button" disabled={busy} onClick={()=>void send('reject')}>Reject pending revisions</button></>}
+ {pending&&<>{invalid&&<p role="status">Correct invalid or conflicting assumptions before confirming, or reject pending revisions.</p>}<button type="button" disabled={busy||!!query.trim()||!!invalid} onClick={()=>void send('confirm')}>Confirm project assumptions</button><button type="button" disabled={busy} onClick={()=>void send('reject')}>Reject pending revisions</button></>}
  {last?.answer.current_finance&&<Table title="Current operating metrics" values={last.answer.current_finance}/>}
  {last?.answer.current_market&&<Table title="Current market estimates" values={last.answer.current_market}/>}</section>
  <section className="report"><h3>Conversation</h3>{project.state.turns.length===0&&<p>Ask your first business question. You can also supply explicit context, e.g. “buyer: office workers; stage: early”.</p>}
@@ -86,9 +89,10 @@ export default function ProjectAdvisor({initialProjectId}:{initialProjectId?:str
  <div className="advisor-starters" aria-label="Suggested questions">{["Calculate my monthly operating profit","Plan a go-to-market strategy","What risks should I validate first?"].map(q=><button type="button" key={q} disabled={busy} onClick={()=>setQuery(q)}>{q}</button>)}</div><form className="advisor-composer" onSubmit={e=>{e.preventDefault();void send('ask',{query,use_ai:useAI});}}><label>Project question<textarea required maxLength={2000} rows={3} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Calculate monthly profit, or ask for a go-to-market strategy."/></label>
  <label><input type="checkbox" checked={useAI} onChange={e=>setUseAI(e.target.checked)}/>Allow configured optional AI to choose guarded advice</label><button type="submit" className="primary" disabled={busy||!query.trim()}><Send/>Send project message</button></form></section>
  <section className="report"><h3>Advanced calculation inputs</h3><p>Use confirmed structured inputs for projections, CAC/LTV, scenarios, ROI and sizing. The form is a preview until you attach its confirmed result to the project using its currency.</p><button type="button" onClick={()=>setAdvanced(!advanced)}>{advanced?'Hide':'Open'} advanced project inputs</button>
- {advanced&&<><AdvancedFinance key={project.id} onFinance={setFinance} onMarket={setMarket}/><button type="button" disabled={busy||!finance} onClick={()=>void send('finance',{finance:finance?.request})}>Attach confirmed finance</button><button type="button" disabled={busy||!market} onClick={()=>void send('market',{market})}>Attach confirmed market sizing</button></>}</section>
+ {advanced&&<><AdvancedFinance key={project.id} prefill={cacPrefill} onFinance={setFinance} onMarket={setMarket}/><button type="button" disabled={busy||!finance} onClick={()=>void send('finance',{finance:finance?.request})}>Attach confirmed finance</button><button type="button" disabled={busy||!market} onClick={()=>void send('market',{market})}>Attach confirmed market sizing</button></>}</section>
  <section className="report"><h3>Saved project plans</h3><p>Save a complete confirmed advanced-finance plan and strategy profile. Revisions create new immutable snapshots.</p><button type="button" disabled={busy||!!pending||!project.state.project.strategy||!project.state.advanced_finance} onClick={()=>void run(async()=>{accept(await post<Project>('conversations/'+project.id+'/plans',{version:project.version}));setOpened(null);})}>Save current project plan</button>
  {project.state.saved_plan_ids.map((id,i)=><div key={id}><button type="button" disabled={busy} onClick={()=>void run(async()=>setOpened(await request<{id:string;plan:Plan}>('/'+project.id+'/plans/'+id)))}>Open snapshot {i+1}</button> <button type="button" disabled={busy} onClick={()=>void run(()=>downloadSaved(id))}>Download PDF {i+1}</button></div>)}
  {opened&&<article className="report-document"><h4>{opened.plan.title} · saved snapshot</h4><p>{opened.plan.grounded.analysis.summary}</p><p>Closing cash: {opened.plan.projection.closing_cash}</p><StrategyDecisions data={opened.plan.decision_brief}/><button type="button" onClick={()=>setOpened(null)}>Close snapshot</button><ReportStudio key={opened.id} snapshotId={opened.id}/></article>}</section>
  </>}</div></div></div>;
 }
+

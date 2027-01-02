@@ -6,27 +6,27 @@ from .language import normalize_hindi
 
 PATTERNS = {
     "market_size": r"tam\b|\bsam\b|\bsom\b|addressable market|market siz(?:e|ing)|bazaar ka size|market kitna bada",
-    "financial": r"profit|revenue(?! model)|contribution(?: margin| per unit)|break[ -]?even|runway|cash burn|cash flow|financial|munafa|kamai|kitna kama|kharcha",
-    "competitors": r"competit(?:ors?|ion|ive landscape)|competes with|substitutes?|rivals?|pratidvandvi",
-    "market_research": r"market research|market (?:data|trends?|demand|statistics|share)|industry (?:data|trends?|statistics)|demand for|\bgdp\b|inflation|population|unemployment|household consumption|jansankhya|abaadi|mehangai|mahangai|berozgari|bazaar ki jankari|(?:sales|turnover) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover) (?:of|for|at)",
-    "gtm": r"go[ -]to[ -]market|\bgtm\b|launch|customer acquisition|(?:win|find|get|acquire|attract|reach) (?:new|more|initial|potential|first) (?:clients?|customers?|buyers?)|pehle customers|first customers|market entry|grahak kaise (?:layen|laayen|laaye|laen|laana|lauen)|enter the .{1,40} market",
+    "financial": r"profit|revenue(?! model)|contribution(?: margin| per unit)|break[ -]?even|runway|cash burn|cash flow|how long (?:can|could|will) (?:i|we|the business) (?:operate|survive|last)|financial|munafa|kamai|kitna kama|kharcha",
+    "competitors": r"compare .{1,100}(?:swiggy|zomato|whatsapp|channels)|competit(?:ors?|ion|ive landscape)|competes with|substitutes?|rivals?|pratidvandvi",
+    "market_research": r"market research|market (?:data|trends?|demand|statistics|share)|industry (?:data|trends?|statistics)|demand for|estimate .{0,80} demand|\bgdp\b|inflation|population|unemployment|household consumption|jansankhya|abaadi|mehangai|mahangai|berozgari|bazaar ki jankari|(?:sales|turnover) of .{1,120} (?:this|last|past) (?:day|week|month|quarter|year)|(?:this|last|past|previous) (?:day|week|month|quarter|year)(?:'s)? (?:sales|turnover) (?:of|for|at)",
+    "gtm": r"go[ -]to[ -]market|\bgtm\b|launch|customer acquisition|(?:win|find|get|acquire|attract|reach) (?:new|more|initial|potential|first) (?:clients?|customers?|buyers?)|pehle (?:\d+ )?(?:customers|grahak)|first (?:\d+ )?customers|(?:get|acquire|attract|find|reach|win) (?:the )?(?:first )?\d+ (?:customers|clients|buyers)|customers kaise (?:laun|laoon|lau|layen|laayen)|market entry|grahak kaise (?:layen|laayen|laaye|laen|laana|lauen)|enter the .{1,40} market",
     "growth": r"scal(?:e|ing)|expan(?:d(?:ing|ed|s)?|sion)|growth strategy|grow (?:my|our|the)|(?:business|vyapar|karobar) (?:ko )?kaise (?:aage )?badh(?:a(?:na|un|oon|u|aye|yen|ayein)?|aye|ayen|ayein)|grow without",
     "risk": r"risks?|\bswot\b|exposure|mitigat(?:e|ion)|jokhim|khatre",
-    "strategy": r"pricing|(?:how (?:should|would|can|do) (?:we|i|you|they) price)|business (?:plan|model|strategy)|monetiz(?:e|ation)|pricing strategy|vyapar ki yojana|business ka plan|revenue model|subscription model|commission model|earn money|(?:daam|kimat|keemat) (?:kaise|test|tay|kitna rakh)",
+    "strategy": r"pricing|(?:how (?:should|would|can|do) (?:we|i|you|they) price)|business (?:plan|model|strategy)|monetiz(?:e|ation)|pricing strategy|vyapar ki yojana|business ka plan|revenue model|subscription model|commission model|compare .{0,100}(?:subscription|pay.per.booking|one.off)|subscription.{0,80}(?:versus|vs\.?|one.off|pay.per.booking)|earn money|(?:daam|kimat|keemat) (?:kaise|test|tay|kitna rakh)",
 }
 FIELDS = {
     "financial": {
         "units": r"(?:(?:monthly|yearly|annual|mahine ke|saal ke) )?(?:units(?: sold)?|orders(?: sold)?|order volume|sales volume|units bikte hain)",
-        "price": r"(?:(?:selling|unit) )?price(?: per unit)?|bikri daam",
-        "variable_cost": r"variable cost(?: per unit)?|unit cost|per unit cost|prati unit kharcha",
-        "fixed_cost": r"(?:(?:monthly|yearly|annual|mahine ka|saal ka) )?(?:fixed costs?|overhead)|pakka kharcha",
+        "price": r"(?:(?:selling|unit) )?price(?: per (?:unit|order|meal|item|product))?|average order value|aov|bikri daam",
+        "variable_cost": r"variable cost(?:(?: per |/)(?:unit|order|meal|item|product))?|unit cost|per unit cost|cost per order|prati unit kharcha",
+        "fixed_cost": r"(?:(?:monthly|yearly|annual|mahine ka|saal ka) )?(?:fixed costs?|fixed expenses?|overhead)|pakka kharcha",
         "cash": r"(?:available |initial )?cash(?: balance| available)?|nakad",
     },
     "market_size": {
         "buyers": r"(?:potential )?(?:buyers|customers)|kharidaar",
         "annual_spend": r"(?:(?:annual|yearly|monthly|saalana|mahine ka) )?spend(?: per buyer)?|saalana kharch",
-        "serviceable_pct": r"serviceable(?: share| percentage)?|reachable share|reach|pahunch",
-        "capture_pct": r"(?:expected )?capture(?: share| percentage| rate)?|obtainable share",
+        "serviceable_pct": r"serviceable(?: share| percentage| pct| market)?|reachable share|reach|pahunch",
+        "capture_pct": r"(?:expected )?capture(?: share| percentage| pct| rate)?|obtainable share",
     },
 }
 MONEY = r"₹|\$|€|£|\binr\b|\busd\b|\beur\b|\bgbp\b|\brs\b\.?"
@@ -142,7 +142,7 @@ def extract(query: str, intent: str) -> tuple[dict, dict, dict]:
         pattern = label + rf"\s*(?:[:=]\s*|(?:is|are|hai|hain|to|of)\s+)?{value}"
         # Inspect every explicit mention so incompatible repeats are never overwritten.
         matches = list(re.finditer(pattern, query))
-        if field in COUNT | SHARE:
+        if field in COUNT | SHARE | {"cash"}:
             # "285 units sold", "640 potential buyers", "18% serviceable share".
             reverse = (rf"(?<![\w.,])(?:(?P<before>{MONEY})\s*)?"
                        rf"(?P<number>{NUMBER})(?!\d|[.,]\d)(?:\s*(?P<scale>{SCALE})\b)?"
@@ -188,3 +188,4 @@ def extract(query: str, intent: str) -> tuple[dict, dict, dict]:
             if currency:
                 currencies[field] = currency
     return values, currencies, issues
+

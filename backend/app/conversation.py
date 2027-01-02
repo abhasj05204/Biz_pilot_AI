@@ -6,10 +6,11 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
 from fastapi import HTTPException, Request
 from .calculators import OperatingInputs, FinancialCall, MarketCall, calculate, operating_values
 from .financial_analysis import AnalysisRequest, Assumptions as AdvancedAssumptions, MarketRequest, financial_analysis, market_analysis
-from .intent_routes import RoutedTask, RouteRequest, group, guidance_task
+from .intent_routes import RoutedTask, RouteRequest, group, guidance_task, cac_handoff
 from .intent_routing import clean, extract, FIELDS, COUNT, FOLLOW
 from .metric_calculations import requested_metrics, required_fields, validate_inputs, results, FINANCE, MARKET, REQUIRED
 from .market_data import parse_question
+from .language import response_language, localize_calculator_message
 from .intelligence import AnalysisInput
 from .strategy import StrategyInput
 from .strategy_brief import Profile, DecisionBrief, build_decisions
@@ -118,6 +119,8 @@ def stage_values(a, source, intent, currency):
         issues["assumptions"] = "Supply explicit values for additional assumptions or reject the pending revision; unknown values cannot be confirmed."
     if intent == "financial" and re.search(r"\b(?:runway|cash burn|cash flow)\b", source):
         a.require_cash = True
+    _, invalid = validate_inputs(values)
+    issues.update(invalid)
     for k, v in values.items():
         a.issues.pop(k, None)
         if currencies.get(k, currency) != currency:
@@ -274,6 +277,17 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
     if payload.action == "ask":
         if not q or payload.finance or payload.market:
             raise HTTPException(422, "Send a nonempty question, or use the typed finance/market action.")
+        if re.fullmatch(r"(?:confirm|confirm (?:inputs|assumptions)|yes confirm|reject|reject (?:inputs|assumptions|pending revisions))[.!]?", q):
+            # Typed acknowledgements never implicitly mutate a staged revision.
+            # A dedicated explicit action remains the sole confirmation boundary.
+            has_pending = any(a.pending or a.issues for a in (state.financial, state.market_size))
+            message = ("Use Confirm project assumptions or Reject pending revisions to review the staged changes."
+                       if has_pending else "No assumptions await confirmation or rejection.")
+            answer.tasks.append(RoutedTask(intent="general", status="clarify", message=message))
+            answer.current_finance = current(state, "financial")
+            answer.current_market = current(state, "market_size")
+            state.turns.append(Turn(action=payload.action, query=payload.query, answer=answer))
+            return state
         profile_changes=explicit_profile(state,payload.query)
         if profile_changes:
             changes["profile"]=profile_changes
@@ -304,7 +318,8 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
         # Named calculator fields can be a follow-up even after an independent task.
         # Do not treat a vague 'same' as permission to change any assumption.
         if set(tasks) == {"general"}:
-            matches = [i for i in QUICK if any(extract(q, i))]
+            matches = [i for i in QUICK if any(extract(q, i)) and
+                       (i != "market_size" or i in state.last_intents or re.search(r"\b(?:potential buyers|annual spend|serviceable|capture)\b", q))]
             if len(matches) == 1:
                 tasks = {matches[0]: q}
             elif len(matches) > 1:
@@ -331,11 +346,17 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
             if intent in group(source):
                 a.metrics = metrics
             changes[intent] = stage_values(a, source, intent, p.currency)
-            answer.tasks.append(quick_task(intent, a, p.currency))
+            task = quick_task(intent, a, p.currency)
+            task.message = localize_calculator_message(task.status, intent, task.message, response_language(payload.query))
+            answer.tasks.append(task)
         if "financial_analysis" in tasks:
-            answer.finance = advanced_result(state)
-            answer.tasks.append(RoutedTask(intent="financial_analysis", status="calculated" if answer.finance else "clarify",
-                message="Confirmed advanced finance results." if answer.finance else "Enter and confirm the advanced finance assumptions in the project form. No missing inputs were inferred."))
+            cac = cac_handoff(q, p.currency)
+            if cac:
+                answer.tasks.append(cac)
+            else:
+                answer.finance = advanced_result(state)
+                answer.tasks.append(RoutedTask(intent="financial_analysis", status="calculated" if answer.finance else "clarify",
+                    message="Confirmed advanced finance results." if answer.finance else "Enter and confirm the advanced finance assumptions in the project form. No missing inputs were inferred."))
         if "market_analysis" in tasks:
             answer.market = available_market(state)
             answer.tasks.append(RoutedTask(intent="market_analysis",status="calculated" if answer.market else "clarify",
@@ -415,3 +436,4 @@ def orchestrate(state: State, payload: TurnInput, request: Request) -> State:
         answer.note += " Pending or conflicting assumptions are not used as confirmed results."
     state.turns.append(Turn(action=payload.action,query=payload.query,answer=answer,changes=changes))
     return state
+

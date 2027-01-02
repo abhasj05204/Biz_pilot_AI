@@ -44,10 +44,24 @@ def check():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-browser", action="store_true", help="Verify the stack without opening a browser")
+    parser.add_argument("--market-snapshot", type=Path, help="Absolute path to the reviewed F04 market.sqlite3 (optional)")
     args = parser.parse_args()
     os.chdir(ROOT)
     configure(ROOT)
-    subprocess.run(["docker", "compose", "up", "--build", "-d"], check=True)
+    compose = ["docker", "compose"]
+    env = os.environ.copy()
+    if args.market_snapshot:
+        from backend.app.market_data import lookup, parse_question
+        path = args.market_snapshot.resolve(strict=True)
+        if not path.is_file():
+            raise ValueError("Market snapshot must be a reviewed SQLite file.")
+        question = parse_question("population of India in 2022")
+        facts, detail = lookup(path, question)
+        if not facts:
+            raise ValueError(f"Market snapshot verification failed: {detail}")
+        env["BIZPILOT_MARKET_SNAPSHOT_HOST"] = str(path)
+        compose += ["-f", "compose.yaml", "-f", "compose.market.override.yaml"]
+    subprocess.run([*compose, "up", "--build", "-d"], check=True, env=env)
     for attempt in range(60):
         try:
             check()
@@ -57,6 +71,12 @@ def main():
             time.sleep(2)
         else:
             print("API, database readiness, workspace HTML and auth proxy passed.", SITE)
+            if args.market_snapshot:
+                subprocess.run([*compose, "exec", "-T", "api", "python", "-c",
+                    "from app.config import get_settings; from app.market_data import market_answer; "
+                    "facts, detail = market_answer(get_settings().market_snapshot_path, 'population of India in 2022'); "
+                    "assert facts, detail; print('Reviewed historical market evidence is accessible in the API container.')"],
+                    check=True, env=env)
             print("Sign in, analyze Meal subscription, save, reopen and export PDF.")
             if not args.no_browser:
                 webbrowser.open(SITE)
@@ -68,4 +88,5 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         sys.exit(f"Launch failed. Check Docker Desktop and .env. {error}")
+
 

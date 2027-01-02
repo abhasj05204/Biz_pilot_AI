@@ -40,9 +40,9 @@ function Metrics({result,currency}:{result:Evaluation;currency:string}){
  </>;
 }
 export type AdvancedSelection={request:Record<string,unknown>;legacy:FinanceRequest};
-function Finance({onComplete}:{onComplete:(v:AdvancedSelection|null)=>void}){
- const [model,setModel]=useState('product'),[currency,setCurrency]=useState('INR'),[horizon,setHorizon]=useState(12);
- const [values,setValues]=useState<Values>({}),[variants,setVariants]=useState<Variant[]>([]),[confirmed,setConfirmed]=useState(false),[result,setResult]=useState<Analysis>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
+function Finance({onComplete,prefill}:{onComplete:(v:AdvancedSelection|null)=>void;prefill?:{inputs:Values;currency:string}}){
+ const [model,setModel]=useState('product'),[currency,setCurrency]=useState(prefill?.currency??'INR'),[horizon,setHorizon]=useState(12);
+ const [values,setValues]=useState<Values>(prefill?.inputs??{}),[variants,setVariants]=useState<Variant[]>([]),[confirmed,setConfirmed]=useState(false),[result,setResult]=useState<Analysis>(),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const fields=[...core,...optional,...(model==='subscription'?[['monthly_churn_pct','Monthly subscriber churn (%)']] as const:[]),...(['marketplace','commission'].includes(model)?[['take_rate_pct','Transaction take rate (%)']] as const:[])];
  const validKeys=new Set<string>(fields.map(([k])=>k));
  const filter=(v:Values)=>Object.fromEntries(Object.entries(v).filter(([k])=>validKeys.has(k)));
@@ -103,4 +103,5 @@ function Market({onComplete}:{onComplete:(v:Record<string,unknown>|null)=>void})
  {busy&&<BrandedLoader kind="metal" label="Calculating confirmed inputs" compact/>}{error&&<p role="alert">{error}</p>}{result&&<div aria-live="polite">{result.results.map((r,i)=><article key={i} className="market-size-result glass-panel"><h3>{r.name} · {r.geography}</h3>{Object.entries(r.estimates).map(([k,v])=><div key={k} className="market-size-row"><strong>{k.toUpperCase()}: {result.currency} {v}</strong><div className="market-size-track" aria-hidden="true"><div style={{width:Number(r.estimates.tam)>0?Math.min(100,Math.max(0,Number(v)/Number(r.estimates.tam)*100))+'%':'0%'}}/></div></div>)}{r.evidence&&<MarketFacts facts={[r.evidence]}/>}</article>)}<ul>{result.limitations.map(x=><li key={x}>{x}</li>)}</ul></div>}
  </section>;
 }
-export default function AdvancedFinance({onFinance,onMarket,initialTab='finance'}:{onFinance:(v:AdvancedSelection|null)=>void;onMarket:(v:Record<string,unknown>|null)=>void;initialTab?:'finance'|'market'}){const [tab,setTab]=useState(initialTab);useEffect(()=>setTab(initialTab),[initialTab]);return <section><nav><button aria-pressed={tab==='finance'} onClick={()=>setTab('finance')}>Financial projections</button><button aria-pressed={tab==='market'} onClick={()=>setTab('market')}>Market sizing methods</button></nav><div hidden={tab!=='finance'}><Finance onComplete={onFinance}/></div><div hidden={tab!=='market'}><Market onComplete={onMarket}/></div></section>}
+export default function AdvancedFinance({onFinance,onMarket,initialTab='finance',prefill}:{onFinance:(v:AdvancedSelection|null)=>void;onMarket:(v:Record<string,unknown>|null)=>void;initialTab?:'finance'|'market';prefill?:{inputs:Values;currency:string}}){const [tab,setTab]=useState(initialTab);useEffect(()=>setTab(initialTab),[initialTab]);return <section><nav><button aria-pressed={tab==='finance'} onClick={()=>setTab('finance')}>Financial projections</button><button aria-pressed={tab==='market'} onClick={()=>setTab('market')}>Market sizing methods</button></nav><div hidden={tab!=='finance'}><Finance onComplete={onFinance} prefill={prefill}/></div><div hidden={tab!=='market'}><Market onComplete={onMarket}/></div></section>}
+
