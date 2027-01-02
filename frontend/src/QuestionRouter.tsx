@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
 };
 const label = (key: string) => labels[key] ?? key.replaceAll('_', ' ');
 
-export default function QuestionRouter({onAdvanced,onStrategy}:{onAdvanced?:()=>void;onStrategy?:(q:string)=>void}) {
+export default function QuestionRouter({onAdvanced,onStrategy}:{onAdvanced?:(prefill?:{inputs:Record<string,string>;currency:string})=>void;onStrategy?:(q:string)=>void}) {
   const [useAI, setUseAI] = useState(false);
   const [query, setQuery] = useState('');
   const [turns, setTurns] = useState<string[]>([]);
@@ -82,7 +82,7 @@ export default function QuestionRouter({onAdvanced,onStrategy}:{onAdvanced?:()=>
       {tasks.map(task => <section key={task.intent}>
         <h3>{label(task.intent)}</h3>
         <p>{task.message}</p>
-        {task.intent === "financial_analysis" && onAdvanced && <button type="button" onClick={onAdvanced}>Open advanced finance</button>}
+        {task.intent === "financial_analysis" && onAdvanced && <button type="button" onClick={()=>onAdvanced(task.currency&&task.inputs.acquisition_spend&&task.inputs.new_customers?{inputs:{acquisition_spend:task.inputs.acquisition_spend,new_customers:task.inputs.new_customers},currency:task.currency}:undefined)}>Open advanced finance</button>}
         {onStrategy && ['strategy','competitors','market_research','gtm','risk','growth'].includes(task.intent) && <button type="button" onClick={()=>onStrategy(submitted?.query??turns[turns.length-1]??'')}>Open strategy brief</button>}
         {task.recommendation && <div>
           <strong>Suggested next step ({task.origin})</strong>
@@ -112,3 +112,4 @@ export default function QuestionRouter({onAdvanced,onStrategy}:{onAdvanced?:()=>
         onClick={() => void send(submitted, true)}>Confirm and calculate</button>}
   </section>;
 }
+
