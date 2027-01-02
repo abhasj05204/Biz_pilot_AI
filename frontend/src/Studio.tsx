@@ -189,6 +189,7 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
   const [entryRevision, setEntryRevision] = useState(0);
   const [tab, select] = useState("Overview"),
     [rows, list] = useState<RecordRow[]>([]),
+    [historyLoaded, setHistoryLoaded] = useState(false),
     [query, search] = useState(""),
     [offset, move] = useState(0);
   const {dark,preference,setPreference}=useTheme();
@@ -223,15 +224,18 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
     }
   }
   function load(skip = 0) {
+    setHistoryLoaded(false);
     return run(async () => {
       const r = await apiFetch("/api/v1/saved-plans?limit=20&offset=" + skip);
       if (!r.ok) throw Error("History requires a connected database.");
       list(await r.json());
       move(skip);
+      setHistoryLoaded(true);
     });
   }
   useEffect(() => {
     if (page === "Saved plans") void load();
+    else setHistoryLoaded(false);
   }, [page]);
   function generate(b: Brief) {
     return run(async () => {
@@ -683,8 +687,8 @@ export default function Studio({ manual }: { manual: (entry:string,revision:numb
                 value={query}
                 onChange={(e) => search(e.target.value)}
               />
-              {busy && <p>Working…</p>}
-              {!busy && !rows.length && !error && <p>No plans on this page.</p>}
+              {(busy || (!historyLoaded && !error)) && <p role="status">Loading saved plans…</p>}
+              {historyLoaded && !busy && !rows.length && !error && <p>No plans on this page.</p>}
               {rows
                 .filter((r) =>
                   (r.title + " " + r.geography)
@@ -1031,3 +1035,4 @@ function Results({
     </section>
   );
 }
+
