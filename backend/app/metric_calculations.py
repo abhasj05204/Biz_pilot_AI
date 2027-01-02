@@ -33,7 +33,7 @@ PATTERNS = {
         "profit": r"\b(?:operating profit|profit|munafa)\b",
         "contribution": r"\bcontribution(?: margin| per unit)?\b",
         "break_even_units": r"\bbreak[ -]?even\b",
-        "runway_months": r"\b(?:runway|cash burn|cash flow)\b",
+        "runway_months": r"\b(?:runway|cash burn|cash flow|how long (?:can|could|will) (?:i|we|the business) (?:operate|survive|last))\b",
     },
     "market_size": {"tam": r"\b(?:tam|total addressable market)\b",
                     "sam": r"\b(?:sam|serviceable addressable market)\b",
@@ -59,7 +59,7 @@ def requested_metrics(intent: str, query: str) -> list[str]:
     # A TAM-only shorthand accompanied by downstream market-share inputs is
     # ambiguous: the user may be asking for the complete funnel. Require the
     # complete funnel rather than silently discarding their assumptions.
-    if metrics == ["tam"] and re.search(r"\b(?:reachable share|serviceable (?:share|percentage)|reach|capture|obtainable share)\b", query):
+    if metrics == ["tam"] and re.search(r"\b(?:reachable share|serviceable (?:share|percentage|pct|market)|reach|capture|obtainable share)\b", query):
         return []
     return metrics
 
@@ -115,3 +115,4 @@ def results(intent, metrics, values, *, include_margin=True, full_if_available=T
     return {m: display(tam if m == "tam" else tam * values["serviceable_pct"] / 100
                        if m == "sam" else tam * values["serviceable_pct"] * values["capture_pct"] / 10000)
             for m in metrics}
+
