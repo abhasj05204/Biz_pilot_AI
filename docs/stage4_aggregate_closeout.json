@@ -1,0 +1,82 @@
+{
+  "source_zip_sha256": "a1f18edcb15655816bbdc4c9e932113cfead70dca638a9e8e27bf853621294de",
+  "dataset_eligible": {
+    "test": 59,
+    "train": 518,
+    "validation": 71
+  },
+  "training": {
+    "step": 99,
+    "epoch": 3,
+    "elapsed_seconds": 1244.8912466699999,
+    "history": [
+      {
+        "epoch": 1,
+        "validation_loss": 2.8569742164141694
+      },
+      {
+        "epoch": 2,
+        "validation_loss": 2.7157704665696145
+      },
+      {
+        "epoch": 3,
+        "validation_loss": 2.704966254245398
+      }
+    ]
+  },
+  "models": {
+    "Base_Qwen": {
+      "rows": 59,
+      "objective_correct": 0,
+      "objective_total": 15,
+      "structured_valid": 0,
+      "subjective_pending": 44,
+      "unsupported_claim_signal_count": 40,
+      "critical_signal_count": 0,
+      "median_generation_seconds": 6.329710171999977
+    },
+    "V1": {
+      "rows": 59,
+      "objective_correct": 0,
+      "objective_total": 15,
+      "structured_valid": 0,
+      "subjective_pending": 44,
+      "unsupported_claim_signal_count": 5,
+      "critical_signal_count": 0,
+      "median_generation_seconds": 2.253545092999957
+    },
+    "V2": {
+      "rows": 59,
+      "objective_correct": 0,
+      "objective_total": 15,
+      "structured_valid": 0,
+      "subjective_pending": 44,
+      "unsupported_claim_signal_count": 9,
+      "critical_signal_count": 0,
+      "median_generation_seconds": 4.6410167149997505
+    },
+    "V3": {
+      "rows": 59,
+      "objective_correct": 0,
+      "objective_total": 15,
+      "structured_valid": 0,
+      "subjective_pending": 44,
+      "unsupported_claim_signal_count": 31,
+      "critical_signal_count": 0,
+      "median_generation_seconds": 12.823744610000176
+    },
+    "V4": {
+      "rows": 59,
+      "objective_correct": 3,
+      "objective_total": 15,
+      "structured_valid": 15,
+      "subjective_pending": 44,
+      "unsupported_claim_signal_count": 1,
+      "critical_signal_count": 0,
+      "median_generation_seconds": 2.3947337170000083
+    }
+  },
+  "model_promotion": "experimental only",
+  "protected_evaluation_accessed": false,
+  "scope": "Automated claim and critical signals are heuristics, not verified hallucination or safeguard rates."
+}

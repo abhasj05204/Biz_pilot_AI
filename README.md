@@ -4,6 +4,8 @@ A founder describes a business, adjusts assumptions, compares five revenue model
 
 ## Run locally with Docker Desktop
 
+**Quick demo:** With Docker Desktop running, use `python demo.py` from the repository root. See the [final demo and viva handover](docs/FINAL_DEMO_HANDOVER.md) for verification, limitations and rollback. Keep your existing .env and database credentials.
+
 From a fresh checkout in PowerShell, create a local configuration if needed.
 
 ```powershell

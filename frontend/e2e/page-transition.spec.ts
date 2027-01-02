@@ -124,3 +124,12 @@ test('manual toolkit section navigation uses appropriate variants without replay
   await expect(overlay(page)).toHaveCount(0);
  }
 });
+
+
+test('decorative transition never intercepts an actionable report control',async({page})=>{
+ await page.route('**/api/v1/**',route=>route.fulfill({json:route.request().url().endsWith('/auth/mode')?{required:false}:[]}));
+ await page.goto('/workspace?view=overview',{waitUntil:'domcontentloaded'});
+ await expect(overlay(page)).toHaveCSS('pointer-events','none');
+ await completed(page,'cinematic',2000);
+ await expect(overlay(page)).toHaveCount(0);
+});
