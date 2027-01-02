@@ -62,6 +62,10 @@ The standard Playwright suite requires a disposable local API with auth disabled
 
 Ask BizPilot supports exact annual national WDI indicators when a reviewed
 snapshot is configured. Without one, factual requests safely abstain.
+For the authenticated Docker demo with an owner-reviewed WDI SQLite file, run
+`python demo.py --market-snapshot "C:\path\to\market.sqlite3"`. The launcher verifies
+India population 2022 both before mounting and from the API container. Do not
+commit the private snapshot. Repeat this flag on subsequent demo launches.
 See [F04 evidence setup and evaluation](docs/F04.md) for the CPU-only Drive
 notebook, source scope, configuration and test results. Market data is not
 a current city-level market forecast.
@@ -86,3 +90,4 @@ Save a confirmed plan in **Project advisor** or the existing plan tool. Open **R
 ## F10 product refinement and account security
 
 The Glacier/Cobalt design now extends liquid-glass depth, dimensional icons and consistent controls across the workspace. See [F10](docs/F10.md) for the acceptance ledger and actual synthetic benchmark results. Registration still requires explicit sign-in. Password visibility, optional verification/recovery email and Google/Apple sign-in are implemented; third-party controls are disabled unless configured. Apply migration 0005 automatically using `docker compose up --build -d`; retain your existing PostgreSQL volume and credentials. Follow [account setup](docs/F10_AUTHENTICATION.md) to configure OAuth origin, provider secrets and encrypted SMTP outbox privately. No live third-party service is claimed verified without credentials. Production deployment remains blocked; do not start public service in development mode.
+
